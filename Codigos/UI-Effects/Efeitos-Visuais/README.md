@@ -12,6 +12,6 @@ Efeitos classificados nesta categoria.
 | [Chromatic Aberration](./Chromatic-Aberration/README.md) | [TXT](./Chromatic-Aberration/Chromatic-Aberration.txt) | [JS](./Chromatic-Aberration/Chromatic-Aberration.js) | [GIF](./Chromatic-Aberration/preview.gif) |
 
 ## Referências anteriores
-- [Circuit Flow](../../Circuit-Flow/)
+- [Circuit Flow](../../Circuit-Flow/README.md) — [TXT](../../Circuit-Flow/Circuit-Flow.txt) · [JS](../../Circuit-Flow/Circuit-Flow.js) · [GIF](../../Circuit-Flow/preview.gif)
 
 [Voltar ao catálogo](../README.md)

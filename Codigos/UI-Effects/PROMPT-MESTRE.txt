@@ -53,3 +53,5 @@ Entregue um plano breve e código integrado; execute os testes disponíveis e re
 - Volumetric-Clouds: Simular nuvens ou névoa tridimensional suave como cenário.
 - Floating-Elements: Criar leve flutuação em objetos e ilustrações decorativas.
 - Distortion-Transition: Criar transição visual com deformação breve de imagens.
+- Circuit-Flow: Conectar componentes reais por trilhas eletrônicas organizadas e pulsos luminosos adaptados ao design. 
+- Cursor-Swarm: Distribuir tarefas de construção visual entre cursores independentes que aparecem, executam e desaparecem. Exige a fonte original para integração fiel.

@@ -448,9 +448,9 @@
       "description": "Trilhas eletrônicas e pulsos que conectam componentes reais da interface.",
       "folder": "Codigos/Circuit-Flow",
       "prompt": "Codigos/Circuit-Flow/Circuit-Flow.txt",
-      "doc": "Codigos/Circuit-Flow/como-usar.txt",
-      "js": null,
-      "preview": null
+      "doc": "Codigos/Circuit-Flow/README.md",
+      "js": "Codigos/Circuit-Flow/Circuit-Flow.js",
+      "preview": "Codigos/Circuit-Flow/preview.gif"
     },
     {
       "id": "Cursor-Swarm",
@@ -459,9 +459,9 @@
       "description": "Múltiplos cursores que simulam a construção de componentes da interface.",
       "folder": "Codigos/Cursor-Swarm",
       "prompt": "Codigos/Cursor-Swarm/Cursor-Swarm.txt",
-      "doc": "Codigos/Cursor-Swarm/Como-usar.txt",
-      "js": null,
-      "preview": null
+      "doc": "Codigos/Cursor-Swarm/README.md",
+      "js": "Codigos/Cursor-Swarm/Cursor-Swarm.js",
+      "preview": "Codigos/Cursor-Swarm/preview.gif"
     }
   ]
 }

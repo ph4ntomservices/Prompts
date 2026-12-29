@@ -1,6 +1,6 @@
 # Syntex Websites Effects — catálogo
 
-Coleção de 40 efeitos com prompts, documentação, referências JS e GIFs, além de dois projetos anteriores. A organização por pastas permite que a interface web detecte novos efeitos no GitHub.
+Coleção de 42 efeitos com prompts, documentação, referências JS e GIFs, incluindo Circuit Flow e Cursor Swarm. A organização por pastas permite que a interface web detecte novos efeitos no GitHub.
 
 | Categoria | Efeitos |
 | --- | --- |
@@ -20,4 +20,4 @@ Coleção de 40 efeitos com prompts, documentação, referências JS e GIFs, al�
 - [Guia para contribuir](../../CONTRIBUTING.md)
 - [Página inicial do repositório](../../README.md)
 
-Os arquivos JS são especificações de implementação para IA, não motores de efeitos executáveis. Os GIFs são demonstrações ilustrativas. Os efeitos Circuit Flow e Cursor Swarm preservam os arquivos originalmente publicados e não possuem GIF/JS individual nesta versão.
+Os arquivos JS são especificações de implementação para IA, não motores de efeitos executáveis. Os GIFs são demonstrações ilustrativas. Circuit Flow e Cursor Swarm preservam os prompts e guias originalmente publicados e possuem README, referência JS e GIF individuais.

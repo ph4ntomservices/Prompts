@@ -50,7 +50,10 @@ function discover(tree, snapshot){
     const candidates=[folder+"/"+id+".js",folder+"/README.md",folder+"/preview.gif"];
     groups.set(folder,{id,name:meta?.name||titleFor(id),category,description:meta?.description||"Novo efeito disponível no GitHub. Consulte o prompt para conhecer os detalhes.",folder,prompt:path,js:files.has(candidates[0])?candidates[0]:null,doc:files.has(candidates[1])?candidates[1]:null,preview:files.has(candidates[2])?candidates[2]:null});
   }
-  for(const x of LEGACY)if(files.has(x.prompt))groups.set(x.folder,{...x,doc:files.has(x.doc)?x.doc:null});
+  for(const x of LEGACY)if(files.has(x.prompt)){
+    const doc=x.folder+"/README.md", js=x.folder+"/"+x.id+".js", preview=x.folder+"/preview.gif";
+    groups.set(x.folder,{...x,doc:files.has(doc)?doc:files.has(x.doc)?x.doc:null,js:files.has(js)?js:null,preview:files.has(preview)?preview:null});
+  }
   return [...groups.values()];
 }
 async function fetchSnapshot(){
