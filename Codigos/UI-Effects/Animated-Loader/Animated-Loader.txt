@@ -1,0 +1,31 @@
+# ANIMATED LOADER — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO
+
+Atue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.
+
+## Objetivo
+Comunicar carregamento real com animação curta e leve.
+
+## Implementação específica
+Use spinner CSS ou skeleton sem simular progresso; relacione estado à operação real, aria-busy e status, substitua por conteúdo ou erro.
+
+## Integração e requisitos obrigatórios
+1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. 
+2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.
+3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.
+4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.
+5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.
+6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.
+7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.
+
+## Configuração
+Exponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.
+
+## Critérios de aceitação
+- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.
+- Teste resposta rápida, timeout, cancelamento e falha.
+- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.
+- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.
+- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.
+
+## Entrega
+Implemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada.
