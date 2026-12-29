@@ -847,6 +847,138 @@
       "doc": "Codigos/UI-Effects/Design/Liquid-Glass-Controls/README.md",
       "js": "Codigos/UI-Effects/Design/Liquid-Glass-Controls/Liquid-Glass-Controls.js",
       "preview": "Codigos/UI-Effects/Design/Liquid-Glass-Controls/preview.gif"
+    },
+    {
+      "id": "Icon-Menu-Close",
+      "name": "Icon Menu to Close",
+      "category": "Interacao",
+      "description": "Ícone de menu de três linhas que se transforma em X quando aberto.",
+      "folder": "Codigos/UI-Effects/Interacao/Icon-Menu-Close",
+      "prompt": "Codigos/UI-Effects/Interacao/Icon-Menu-Close/Icon-Menu-Close.txt",
+      "doc": "Codigos/UI-Effects/Interacao/Icon-Menu-Close/README.md",
+      "js": "Codigos/UI-Effects/Interacao/Icon-Menu-Close/Icon-Menu-Close.js",
+      "preview": "Codigos/UI-Effects/Interacao/Icon-Menu-Close/preview.gif"
+    },
+    {
+      "id": "Icon-Play-Pause",
+      "name": "Icon Play to Pause",
+      "category": "Interacao",
+      "description": "Triângulo de reprodução se transforma em duas barras de pausa.",
+      "folder": "Codigos/UI-Effects/Interacao/Icon-Play-Pause",
+      "prompt": "Codigos/UI-Effects/Interacao/Icon-Play-Pause/Icon-Play-Pause.txt",
+      "doc": "Codigos/UI-Effects/Interacao/Icon-Play-Pause/README.md",
+      "js": "Codigos/UI-Effects/Interacao/Icon-Play-Pause/Icon-Play-Pause.js",
+      "preview": "Codigos/UI-Effects/Interacao/Icon-Play-Pause/preview.gif"
+    },
+    {
+      "id": "Icon-Add-to-List",
+      "name": "Icon Add to List",
+      "category": "Interacao",
+      "description": "Ícone de mais se transforma em confirmação de item adicionado.",
+      "folder": "Codigos/UI-Effects/Interacao/Icon-Add-to-List",
+      "prompt": "Codigos/UI-Effects/Interacao/Icon-Add-to-List/Icon-Add-to-List.txt",
+      "doc": "Codigos/UI-Effects/Interacao/Icon-Add-to-List/README.md",
+      "js": "Codigos/UI-Effects/Interacao/Icon-Add-to-List/Icon-Add-to-List.js",
+      "preview": "Codigos/UI-Effects/Interacao/Icon-Add-to-List/preview.gif"
+    },
+    {
+      "id": "Icon-Copy-Feedback",
+      "name": "Icon Copy Feedback",
+      "category": "Interacao",
+      "description": "Ícone de copiar vira um check após copiar ao clipboard.",
+      "folder": "Codigos/UI-Effects/Interacao/Icon-Copy-Feedback",
+      "prompt": "Codigos/UI-Effects/Interacao/Icon-Copy-Feedback/Icon-Copy-Feedback.txt",
+      "doc": "Codigos/UI-Effects/Interacao/Icon-Copy-Feedback/README.md",
+      "js": "Codigos/UI-Effects/Interacao/Icon-Copy-Feedback/Icon-Copy-Feedback.js",
+      "preview": "Codigos/UI-Effects/Interacao/Icon-Copy-Feedback/preview.gif"
+    },
+    {
+      "id": "Icon-Download-Feedback",
+      "name": "Icon Download Feedback",
+      "category": "Interacao",
+      "description": "Seta de download desce e vira sinal de conclusão.",
+      "folder": "Codigos/UI-Effects/Interacao/Icon-Download-Feedback",
+      "prompt": "Codigos/UI-Effects/Interacao/Icon-Download-Feedback/Icon-Download-Feedback.txt",
+      "doc": "Codigos/UI-Effects/Interacao/Icon-Download-Feedback/README.md",
+      "js": "Codigos/UI-Effects/Interacao/Icon-Download-Feedback/Icon-Download-Feedback.js",
+      "preview": "Codigos/UI-Effects/Interacao/Icon-Download-Feedback/preview.gif"
+    },
+    {
+      "id": "Icon-Send-Feedback",
+      "name": "Icon Send Feedback",
+      "category": "Interacao",
+      "description": "Ícone de avião de papel sai do botão e dá lugar a uma confirmação.",
+      "folder": "Codigos/UI-Effects/Interacao/Icon-Send-Feedback",
+      "prompt": "Codigos/UI-Effects/Interacao/Icon-Send-Feedback/Icon-Send-Feedback.txt",
+      "doc": "Codigos/UI-Effects/Interacao/Icon-Send-Feedback/README.md",
+      "js": "Codigos/UI-Effects/Interacao/Icon-Send-Feedback/Icon-Send-Feedback.js",
+      "preview": "Codigos/UI-Effects/Interacao/Icon-Send-Feedback/preview.gif"
+    },
+    {
+      "id": "Icon-Pin-Toggle",
+      "name": "Icon Pin Toggle",
+      "category": "Interacao",
+      "description": "Alfinete inclinado gira até a posição vertical ao fixar.",
+      "folder": "Codigos/UI-Effects/Interacao/Icon-Pin-Toggle",
+      "prompt": "Codigos/UI-Effects/Interacao/Icon-Pin-Toggle/Icon-Pin-Toggle.txt",
+      "doc": "Codigos/UI-Effects/Interacao/Icon-Pin-Toggle/README.md",
+      "js": "Codigos/UI-Effects/Interacao/Icon-Pin-Toggle/Icon-Pin-Toggle.js",
+      "preview": "Codigos/UI-Effects/Interacao/Icon-Pin-Toggle/preview.gif"
+    },
+    {
+      "id": "Icon-Bookmark-Toggle",
+      "name": "Icon Bookmark Toggle",
+      "category": "Interacao",
+      "description": "Marcador de favoritos muda de contorno a preenchido com pulso breve.",
+      "folder": "Codigos/UI-Effects/Interacao/Icon-Bookmark-Toggle",
+      "prompt": "Codigos/UI-Effects/Interacao/Icon-Bookmark-Toggle/Icon-Bookmark-Toggle.txt",
+      "doc": "Codigos/UI-Effects/Interacao/Icon-Bookmark-Toggle/README.md",
+      "js": "Codigos/UI-Effects/Interacao/Icon-Bookmark-Toggle/Icon-Bookmark-Toggle.js",
+      "preview": "Codigos/UI-Effects/Interacao/Icon-Bookmark-Toggle/preview.gif"
+    },
+    {
+      "id": "Icon-Delete-Feedback",
+      "name": "Icon Delete Feedback",
+      "category": "Interacao",
+      "description": "Tampa de lixeira levanta e o botão recebe feedback de remoção.",
+      "folder": "Codigos/UI-Effects/Interacao/Icon-Delete-Feedback",
+      "prompt": "Codigos/UI-Effects/Interacao/Icon-Delete-Feedback/Icon-Delete-Feedback.txt",
+      "doc": "Codigos/UI-Effects/Interacao/Icon-Delete-Feedback/README.md",
+      "js": "Codigos/UI-Effects/Interacao/Icon-Delete-Feedback/Icon-Delete-Feedback.js",
+      "preview": "Codigos/UI-Effects/Interacao/Icon-Delete-Feedback/preview.gif"
+    },
+    {
+      "id": "Icon-Refresh-Spin",
+      "name": "Icon Refresh Spin",
+      "category": "Interacao",
+      "description": "Setas circulares giram durante uma atualização.",
+      "folder": "Codigos/UI-Effects/Interacao/Icon-Refresh-Spin",
+      "prompt": "Codigos/UI-Effects/Interacao/Icon-Refresh-Spin/Icon-Refresh-Spin.txt",
+      "doc": "Codigos/UI-Effects/Interacao/Icon-Refresh-Spin/README.md",
+      "js": "Codigos/UI-Effects/Interacao/Icon-Refresh-Spin/Icon-Refresh-Spin.js",
+      "preview": "Codigos/UI-Effects/Interacao/Icon-Refresh-Spin/preview.gif"
+    },
+    {
+      "id": "Icon-Mute-Toggle",
+      "name": "Icon Mute Toggle",
+      "category": "Interacao",
+      "description": "Microfone ganha traço diagonal animado ao silenciar.",
+      "folder": "Codigos/UI-Effects/Interacao/Icon-Mute-Toggle",
+      "prompt": "Codigos/UI-Effects/Interacao/Icon-Mute-Toggle/Icon-Mute-Toggle.txt",
+      "doc": "Codigos/UI-Effects/Interacao/Icon-Mute-Toggle/README.md",
+      "js": "Codigos/UI-Effects/Interacao/Icon-Mute-Toggle/Icon-Mute-Toggle.js",
+      "preview": "Codigos/UI-Effects/Interacao/Icon-Mute-Toggle/preview.gif"
+    },
+    {
+      "id": "Icon-Visibility-Toggle",
+      "name": "Icon Show to Hide",
+      "category": "Interacao",
+      "description": "Ícone de olho aberto transita para pálpebra fechada.",
+      "folder": "Codigos/UI-Effects/Interacao/Icon-Visibility-Toggle",
+      "prompt": "Codigos/UI-Effects/Interacao/Icon-Visibility-Toggle/Icon-Visibility-Toggle.txt",
+      "doc": "Codigos/UI-Effects/Interacao/Icon-Visibility-Toggle/README.md",
+      "js": "Codigos/UI-Effects/Interacao/Icon-Visibility-Toggle/Icon-Visibility-Toggle.js",
+      "preview": "Codigos/UI-Effects/Interacao/Icon-Visibility-Toggle/preview.gif"
     }
   ]
 }

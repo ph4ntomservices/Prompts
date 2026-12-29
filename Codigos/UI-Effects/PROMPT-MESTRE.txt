@@ -90,3 +90,15 @@ Entregue um plano breve e código integrado; execute os testes disponíveis e re
 - Spiral-Gallery: Cartões de imagens em hélice tridimensional rotativa.
 - Letter-Portal: Zoom dentro de uma letra usada como máscara para revelar uma cena.
 - Liquid-Glass-Controls: Controles de vidro líquido com refração simulada, reflexo e transparência.
+- Icon-Menu-Close: Ícone de menu de três linhas que se transforma em X quando aberto.
+- Icon-Play-Pause: Triângulo de reprodução se transforma em duas barras de pausa.
+- Icon-Add-to-List: Ícone de mais se transforma em confirmação de item adicionado.
+- Icon-Copy-Feedback: Ícone de copiar vira um check após copiar ao clipboard.
+- Icon-Download-Feedback: Seta de download desce e vira sinal de conclusão.
+- Icon-Send-Feedback: Ícone de avião de papel sai do botão e dá lugar a uma confirmação.
+- Icon-Pin-Toggle: Alfinete inclinado gira até a posição vertical ao fixar.
+- Icon-Bookmark-Toggle: Marcador de favoritos muda de contorno a preenchido com pulso breve.
+- Icon-Delete-Feedback: Tampa de lixeira levanta e o botão recebe feedback de remoção.
+- Icon-Refresh-Spin: Setas circulares giram durante uma atualização.
+- Icon-Mute-Toggle: Microfone ganha traço diagonal animado ao silenciar.
+- Icon-Visibility-Toggle: Ícone de olho aberto transita para pálpebra fechada.
