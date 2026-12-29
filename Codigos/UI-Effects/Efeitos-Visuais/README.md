@@ -1,0 +1,17 @@
+# Efeitos visuais
+
+Efeitos classificados nesta categoria.
+
+| Efeito | Prompt | Referência JS | Prévia |
+| --- | --- | --- | --- |
+| [Particle Animation](./Particle-Animation/README.md) | [TXT](./Particle-Animation/Particle-Animation.txt) | [JS](./Particle-Animation/Particle-Animation.js) | [GIF](./Particle-Animation/preview.gif) |
+| [Neon Glow](./Neon-Glow/README.md) | [TXT](./Neon-Glow/Neon-Glow.txt) | [JS](./Neon-Glow/Neon-Glow.js) | [GIF](./Neon-Glow/preview.gif) |
+| [Holographic Effect](./Holographic-Effect/README.md) | [TXT](./Holographic-Effect/Holographic-Effect.txt) | [JS](./Holographic-Effect/Holographic-Effect.js) | [GIF](./Holographic-Effect/preview.gif) |
+| [Pixel Grid](./Pixel-Grid/README.md) | [TXT](./Pixel-Grid/Pixel-Grid.txt) | [JS](./Pixel-Grid/Pixel-Grid.js) | [GIF](./Pixel-Grid/preview.gif) |
+| [Interactive Background](./Interactive-Background/README.md) | [TXT](./Interactive-Background/Interactive-Background.txt) | [JS](./Interactive-Background/Interactive-Background.js) | [GIF](./Interactive-Background/preview.gif) |
+| [Chromatic Aberration](./Chromatic-Aberration/README.md) | [TXT](./Chromatic-Aberration/Chromatic-Aberration.txt) | [JS](./Chromatic-Aberration/Chromatic-Aberration.js) | [GIF](./Chromatic-Aberration/preview.gif) |
+
+## Referências anteriores
+- [Circuit Flow](../../Circuit-Flow/)
+
+[Voltar ao catálogo](../README.md)

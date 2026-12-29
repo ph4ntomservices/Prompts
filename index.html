@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101017">
+  <meta name="description" content="Catálogo independente de efeitos para interfaces web, com prompts e referências para IA.">
+  <title>Syntex Websites Effects</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#efeitos" aria-label="Syntex Websites Effects, início">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span><strong>SYNTEX</strong><small>Websites Effects</small></span>
+      </a>
+      <nav aria-label="Navegação principal" class="nav">
+        <a href="#efeitos" id="nav-effects" aria-current="page">Efeitos</a>
+        <a href="#ajudar" id="nav-help">Ajudar o projeto</a>
+      </nav>
+      <a class="github-link" href="https://github.com/ph4ntomservices/Prompts" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" class="main">
+    <section id="effects-view" aria-labelledby="page-title">
+      <section class="intro">
+        <div class="intro-content">
+          <p class="eyebrow">BIBLIOTECA DE INTERFACES WEB</p>
+          <h1 id="page-title">Dê movimento à sua<br class="desktop-break"> próxima <em>interface.</em></h1>
+          <p>Explore efeitos, animações e componentes. Encontre a referência certa e leve o prompt para o seu projeto.</p>
+          <div class="intro-actions">
+            <a href="#catalogo" class="button primary">Explorar efeitos <span aria-hidden="true">↓</span></a>
+            <a href="#ajudar" class="button subtle">Contribuir</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-grid"></div>
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-core"><span></span><span></span><span></span></div>
+          <div class="art-chip art-chip-top">CSS <span>✦</span></div>
+          <div class="art-chip art-chip-bottom">MOTION <span>✧</span></div>
+        </div>
+      </section>
+      <section id="catalogo" class="catalog" aria-labelledby="catalog-title">
+        <div class="catalog-head">
+          <div><h2 id="catalog-title">Explore a coleção</h2><p id="catalog-count">Carregando efeitos…</p></div>
+          <div class="sync"><span id="sync-dot" class="status-dot" aria-hidden="true"></span><span id="sync-label" role="status" aria-live="polite">Conectando ao GitHub…</span><button id="refresh" class="icon-button" type="button" title="Atualizar catálogo" aria-label="Atualizar catálogo">↻</button></div>
+        </div>
+        <div class="catalog-layout">
+          <aside class="filters" aria-label="Categorias">
+            <h3>Categorias</h3>
+            <div id="categories" class="category-list"></div>
+            <a class="mini-support" href="#ajudar">Projeto independente <span>↗</span><small>Ajude a construir a próxima versão.</small></a>
+          </aside>
+          <div class="results">
+            <div class="toolbar">
+              <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar efeito ou categoria..." autocomplete="off" aria-label="Buscar efeitos"></label>
+              <label class="sort"><span class="sr-only">Ordem dos resultados</span><select id="sort"><option value="featured">Em destaque</option><option value="az">Nome A–Z</option><option value="za">Nome Z–A</option></select></label>
+            </div>
+            <p id="filter-summary" class="sr-only" role="status"></p>
+            <div id="cards" class="cards" aria-busy="true"></div>
+            <div id="empty" class="empty" hidden><h3>Nenhum efeito encontrado</h3><p>Tente outro termo ou selecione uma categoria diferente.</p><button id="clear-search" class="button subtle" type="button">Limpar filtros</button></div>
+            <div id="load-error" class="empty" hidden><h3>Não foi possível carregar o catálogo</h3><p>Verifique sua conexão ou consulte diretamente o repositório.</p><a class="button subtle" href="https://github.com/ph4ntomservices/Prompts">Abrir GitHub</a></div>
+          </div>
+        </div>
+      </section>
+    </section>
+    <section id="help-view" class="support-view" hidden aria-labelledby="help-title">
+      <div class="support-hero">
+        <p class="eyebrow">COMUNIDADE SYNTEX</p>
+        <h1 id="help-title">Ajude a construir<br> <em>o que vem depois.</em></h1>
+        <p>Syntex Websites Effects é um projeto independente da SYNTEX SYSTEMS, criado para facilitar o acesso a referências de interfaces e animações web. A comunidade pode contribuir para tornar o catálogo cada vez mais útil, acessível e completo.</p>
+        <a class="button primary" href="https://github.com/ph4ntomservices/Prompts" target="_blank" rel="noopener noreferrer">Conhecer o repositório ↗</a>
+      </div>
+      <h2>Formas de contribuir</h2>
+      <div class="support-grid">
+        <article><span class="support-icon" aria-hidden="true">＋</span><h3>Sugira novos efeitos</h3><p>Compartilhe ideias de animações, componentes ou melhorias para futuras versões.</p><a href="https://github.com/ph4ntomservices/Prompts/issues/new" target="_blank" rel="noopener noreferrer">Enviar sugestão ↗</a></article>
+        <article><span class="support-icon" aria-hidden="true">⌘</span><h3>Contribua com código</h3><p>Melhore prompts, documentação, acessibilidade ou adicione uma nova referência ao catálogo.</p><a href="https://github.com/ph4ntomservices/Prompts/pulls" target="_blank" rel="noopener noreferrer">Ver pull requests ↗</a></article>
+        <article><span class="support-icon" aria-hidden="true">!</span><h3>Reporte problemas</h3><p>Encontrou um erro, arquivo ausente ou uma dificuldade de navegação? Conte para nós.</p><a href="https://github.com/ph4ntomservices/Prompts/issues" target="_blank" rel="noopener noreferrer">Abrir issues ↗</a></article>
+        <article><span class="support-icon" aria-hidden="true">☆</span><h3>Divulgue o projeto</h3><p>Compartilhe a biblioteca com outros desenvolvedores e dê uma estrela no GitHub se ela for útil.</p><a href="https://github.com/ph4ntomservices/Prompts" target="_blank" rel="noopener noreferrer">Apoiar no GitHub ↗</a></article>
+      </div>
+      <p class="support-note">Não é necessário fazer pagamentos para usar o catálogo. A contribuição é voluntária, e ideias, correções e feedback já ajudam no desenvolvimento futuro.</p>
+    </section>
+  </main>
+  <footer class="footer"><span>© <span id="year"></span> SYNTEX SYSTEMS · Projeto independente</span><a href="#ajudar">Ajudar o projeto</a><a href="https://github.com/ph4ntomservices/Prompts" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+  <dialog id="effect-dialog" class="effect-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header"><div><span id="dialog-category" class="chip"></span><h2 id="dialog-title"></h2></div><button id="dialog-close" class="icon-button close" type="button" aria-label="Fechar detalhes">×</button></div>
+    <div id="dialog-preview" class="dialog-preview"></div>
+    <p id="dialog-description"></p>
+    <div class="dialog-actions">
+      <button id="copy-prompt" type="button" class="button primary">Copiar prompt</button>
+      <button id="download-js" type="button" class="button subtle">Baixar JS</button>
+      <a id="dialog-doc" class="button subtle" target="_blank" rel="noopener noreferrer">Ver documentação ↗</a>
+    </div>
+    <details class="prompt-details"><summary>Visualizar prompt</summary><pre id="prompt-text" tabindex="0">Abra para carregar o prompt.</pre></details>
+    <p id="dialog-status" role="status" aria-live="polite"></p>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
