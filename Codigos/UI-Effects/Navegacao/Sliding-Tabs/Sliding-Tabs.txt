@@ -1,0 +1,31 @@
+# SLIDING TABS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO
+
+Atue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.
+
+## Objetivo
+Indicador que desliza entre abas com transição de largura.
+
+## Implementação específica
+Meça o retângulo da aba ativa e anime translateX e width; recalcule no resize, mantenha role=tablist e setas.
+
+## Integração e requisitos obrigatórios
+1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. 
+2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.
+3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.
+4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.
+5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.
+6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.
+7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.
+
+## Configuração
+Exponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.
+
+## Critérios de aceitação
+- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.
+- Mude abas de tamanhos diferentes, por toque e teclado.
+- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.
+- Não altere áreas não solicitadas; explique limitações e decisões.
+- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.
+
+## Entrega
+Implemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.

@@ -13,5 +13,6 @@ Efeitos classificados nesta categoria.
 | [Motion Blur Transition](./Motion-Blur-Transition/README.md) | [TXT](./Motion-Blur-Transition/Motion-Blur-Transition.txt) | [JS](./Motion-Blur-Transition/Motion-Blur-Transition.js) | [GIF](./Motion-Blur-Transition/preview.gif) |
 | [Floating Elements](./Floating-Elements/README.md) | [TXT](./Floating-Elements/Floating-Elements.txt) | [JS](./Floating-Elements/Floating-Elements.js) | [GIF](./Floating-Elements/preview.gif) |
 | [Distortion Transition](./Distortion-Transition/README.md) | [TXT](./Distortion-Transition/Distortion-Transition.txt) | [JS](./Distortion-Transition/Distortion-Transition.js) | [GIF](./Distortion-Transition/preview.gif) |
+| [Jelly Scroll](./Jelly-Scroll/README.md) | [TXT](./Jelly-Scroll/Jelly-Scroll.txt) | [JS](./Jelly-Scroll/Jelly-Scroll.js) | [GIF](./Jelly-Scroll/preview.gif) |
 
 [Voltar ao catálogo](../README.md)

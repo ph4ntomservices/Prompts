@@ -13,5 +13,8 @@ Efeitos classificados nesta categoria.
 
 ## Referências anteriores
 - [Circuit Flow](../../Circuit-Flow/README.md) — [TXT](../../Circuit-Flow/Circuit-Flow.txt) · [JS](../../Circuit-Flow/Circuit-Flow.js) · [GIF](../../Circuit-Flow/preview.gif)
+| [Halftone Blob](./Halftone-Blob/README.md) | [TXT](./Halftone-Blob/Halftone-Blob.txt) | [JS](./Halftone-Blob/Halftone-Blob.js) | [GIF](./Halftone-Blob/preview.gif) |
+| [Grid Ripple](./Grid-Ripple/README.md) | [TXT](./Grid-Ripple/Grid-Ripple.txt) | [JS](./Grid-Ripple/Grid-Ripple.js) | [GIF](./Grid-Ripple/preview.gif) |
+| [Particle Dissolve](./Particle-Dissolve/README.md) | [TXT](./Particle-Dissolve/Particle-Dissolve.txt) | [JS](./Particle-Dissolve/Particle-Dissolve.js) | [GIF](./Particle-Dissolve/preview.gif) |
 
 [Voltar ao catálogo](../README.md)

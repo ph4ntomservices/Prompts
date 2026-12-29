@@ -55,3 +55,38 @@ Entregue um plano breve e código integrado; execute os testes disponíveis e re
 - Distortion-Transition: Criar transição visual com deformação breve de imagens.
 - Circuit-Flow: Conectar componentes reais por trilhas eletrônicas organizadas e pulsos luminosos adaptados ao design. 
 - Cursor-Swarm: Distribuir tarefas de construção visual entre cursores independentes que aparecem, executam e desaparecem. Exige a fonte original para integração fiel.
+- Elastic-Toggle: Interruptor com deformação elástica e retorno de mola.
+- Hold-to-Confirm: Confirmação por pressão contínua com progresso visual.
+- Sliding-Tabs: Indicador que desliza entre abas com transição de largura.
+- Skeleton-Sweep: Esqueleto de carregamento com varredura luminosa e revelação do conteúdo real.
+- Button-Morph-Progress: Botão muda de formato e vira indicador de progresso.
+- Origin-Expanding-Menu: Menu que se expande a partir do botão acionador.
+- Expandable-Search: Botão de busca se expande em campo de pesquisa.
+- Spring-Slider-Tooltip: Balão de valor com atraso elástico e sensação de peso.
+- Liquid-Heart: Coração de curtida preenchido como líquido em movimento.
+- Liquid-Glass-Theme-Toggle: Comutador claro/escuro translúcido com transição de sol e lua.
+- Comet-Ring: Anel de carregamento com cauda luminosa de cometa.
+- Elastic-Dots: Pontos de carregamento com saltos e elasticidade.
+- Liquid-Fill: Preenchimento ondulado dentro de recipiente ou forma.
+- Odometer: Dígitos que rolam como contador mecânico.
+- Halftone-Blob: Forma orgânica animada formada por pontos de retícula.
+- Tilted-Orbit: Partículas orbitam um eixo inclinado em perspectiva.
+- Pulse-Bars: Barras verticais pulsam ritmicamente como equalizador visual.
+- Check-Morph: Indicador circular transforma-se em sinal de confirmação.
+- Hourglass-Flip: Ampulheta animada vira enquanto a areia passa.
+- Infinity-Trace: Traço luminoso percorre símbolo de infinito.
+- Card-Shuffle: Cartões alternam de posição em pilha de carregamento.
+- Grid-Ripple: Ondas de pulso em grade de pontos ou células.
+- Thinking-Text: Texto de espera com brilho que atravessa as letras.
+- Newtons-Cradle: Pêndulos transferem movimento como berço de Newton.
+- Particle-Dissolve: Imagem ou forma se dissolve em partículas e se recompõe.
+- Brush-Reveal: Pincel revela imagem sob camada de planta ou desenho.
+- Gravity-Physics-Page: Elementos decorativos da página caem, colidem e podem ser arrastados.
+- Exploded-View: Modelo 3D se desmonta em componentes separados e volta a se montar.
+- Jelly-Scroll: Conteúdo deforma suavemente em função da velocidade da rolagem.
+- Scroll-Road-Journey: Página em perspectiva vira percurso visual que avança por rolagem.
+- Flavor-Spin: Produto gira e muda de variante visual durante a rolagem.
+- Photo-Tunnel: Galeria de fotos em túnel tridimensional com navegação em profundidade.
+- Spiral-Gallery: Cartões de imagens em hélice tridimensional rotativa.
+- Letter-Portal: Zoom dentro de uma letra usada como máscara para revelar uma cena.
+- Liquid-Glass-Controls: Controles de vidro líquido com refração simulada, reflexo e transparência.
