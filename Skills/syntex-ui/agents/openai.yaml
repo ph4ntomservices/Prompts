@@ -1,0 +1,6 @@
+interface:
+  display_name: "SYNTEX UI"
+  short_description: "Integre efeitos do catálogo SYNTEX em interfaces"
+  default_prompt: "Use $syntex-ui para consultar o catálogo, integrar os efeitos adequados ao meu projeto e testar a interface."
+policy:
+  allow_implicit_invocation: true

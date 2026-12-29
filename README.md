@@ -3,6 +3,7 @@
 Repositório de efeitos e referências para interfaces web da SYNTEX SYSTEMS. O conteúdo é independente da hospedagem do site: esta coleção serve como fonte de dados para o catálogo web e para agentes de programação.
 
 ## Coleção
+- [Agent Skills — instalação e uso da SYNTEX UI](./Skills/README.md)
 
 - [Efeitos organizados por categoria](./Codigos/UI-Effects/README.md)
 - [Circuit Flow](./Codigos/Circuit-Flow/README.md)
