@@ -1,5 +1,12 @@
 # Pulse Bars
 
+## Uso direto
+
+```html
+<div data-pulse-bars role="status" aria-label="Carregando"></div>
+<script defer src="./Pulse-Bars.js"></script>
+```
+
 **Categoria:** Componentes
 
 ## Prévia visual

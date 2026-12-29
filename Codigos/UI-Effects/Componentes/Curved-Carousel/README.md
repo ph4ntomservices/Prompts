@@ -1,5 +1,12 @@
 # Curved Carousel
 
+## Uso direto
+
+```html
+<div data-curved-carousel><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Curved-Carousel.js"></script>
+```
+
 **Categoria:** Componente
 
 ## Prévia visual

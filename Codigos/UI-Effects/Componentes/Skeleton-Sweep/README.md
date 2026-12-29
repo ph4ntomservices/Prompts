@@ -1,5 +1,14 @@
 # Skeleton Sweep
 
+## Uso direto
+
+```html
+<div data-skeleton-sweep aria-busy="true">Conteúdo</div>
+<script defer src="./Skeleton-Sweep.js"></script>
+```
+
+Mude aria-busy para false quando os dados chegarem.
+
 **Categoria:** Componentes
 
 ## Prévia visual

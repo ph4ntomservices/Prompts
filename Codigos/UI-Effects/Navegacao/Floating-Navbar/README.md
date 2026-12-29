@@ -1,5 +1,12 @@
 # Floating Glass Navbar
 
+## Uso direto
+
+```html
+<div data-floating-navbar><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Floating-Navbar.js"></script>
+```
+
 **Categoria:** Navegação
 
 ## Prévia visual

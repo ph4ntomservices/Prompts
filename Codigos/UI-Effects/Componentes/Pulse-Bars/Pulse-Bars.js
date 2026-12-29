@@ -1,14 +1,50 @@
-// SYNTEX UI Effects | Pulse Bars — contexto para IA
-// Referência estruturada; não é um runtime visual.
-"use strict";
-const effect = {
-  "version": "1.0.0",
-  "id": "Pulse-Bars",
-  "name": "Pulse Bars",
-  "category": "Componentes",
-  "objective": "Barras verticais pulsam ritmicamente como equalizador visual.",
-  "implementation": "Anime scaleY em barras com fases escalonadas; não represente dados de áudio inexistentes.",
-  "validation": "Teste alinhamento e estado parado acessível.",
-  "prompt": "# PULSE BARS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nBarras verticais pulsam ritmicamente como equalizador visual.\n\n## Implementação específica\nAnime scaleY em barras com fases escalonadas; não represente dados de áudio inexistentes.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste alinhamento e estado parado acessível.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-};
-if (typeof module !== "undefined" && module.exports) module.exports = effect;
+// Pulse Bars • <div data-pulse-bars role="status" aria-label="Carregando"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Object.assign(el.style, {
+      display: "inline-flex",
+      width: "80px",
+      height: "80px",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "4px",
+    });
+    for (let i = 0; i < 6; i++) {
+      const dot = make(
+        "span",
+        "background:currentColor;width:6px;height:50px;border-radius:5px",
+      );
+      animate(dot, { scale: ["1 .2", "1 1", "1 .2"] }, 1050, {
+        iterations: Infinity,
+        delay: i * 120,
+      });
+    }
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-pulse-bars]")) {
+      const mounted = Symbol.for("syntex.Pulse-Bars");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();

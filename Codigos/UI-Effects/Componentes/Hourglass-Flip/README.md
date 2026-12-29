@@ -1,5 +1,12 @@
 # Hourglass Flip
 
+## Uso direto
+
+```html
+<div data-hourglass-flip role="status" aria-label="Carregando"></div>
+<script defer src="./Hourglass-Flip.js"></script>
+```
+
 **Categoria:** Componentes
 
 ## Prévia visual

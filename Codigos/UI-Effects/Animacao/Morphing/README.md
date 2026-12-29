@@ -1,5 +1,12 @@
 # Morphing
 
+## Uso direto
+
+```html
+<div data-morphing><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Morphing.js"></script>
+```
+
 **Categoria:** Animação
 
 ## Prévia visual

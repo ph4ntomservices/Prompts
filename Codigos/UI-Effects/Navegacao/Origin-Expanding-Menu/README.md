@@ -1,5 +1,12 @@
 # Origin Expanding Menu
 
+## Uso direto
+
+```html
+<div data-origin-expanding-menu><button>Abrir</button><nav tabindex="-1">Menu</nav></div>
+<script defer src="./Origin-Expanding-Menu.js"></script>
+```
+
 **Categoria:** Navegação
 
 ## Prévia visual

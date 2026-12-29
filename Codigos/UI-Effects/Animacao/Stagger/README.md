@@ -1,5 +1,12 @@
 # Stagger
 
+## Uso direto
+
+```html
+<div data-stagger><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Stagger.js"></script>
+```
+
 **Categoria:** Animação
 
 ## Prévia visual

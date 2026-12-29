@@ -1,5 +1,12 @@
 # Brush Reveal
 
+## Uso direto
+
+```html
+<button data-brush-reveal><img src="foto.jpg" alt="Foto"></button>
+<script defer src="./Brush-Reveal.js"></script>
+```
+
 **Categoria:** Interação
 
 ## Prévia visual

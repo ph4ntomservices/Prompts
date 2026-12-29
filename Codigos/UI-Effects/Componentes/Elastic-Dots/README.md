@@ -1,5 +1,12 @@
 # Elastic Dots
 
+## Uso direto
+
+```html
+<div data-elastic-dots role="status" aria-label="Carregando"></div>
+<script defer src="./Elastic-Dots.js"></script>
+```
+
 **Categoria:** Componentes
 
 ## Prévia visual

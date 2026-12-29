@@ -1,14 +1,65 @@
-// SYNTEX UI Effects | Gravity Physics Page — contexto para IA
-// Referência estruturada; não é um runtime visual.
-"use strict";
-const effect = {
-  "version": "1.0.0",
-  "id": "Gravity-Physics-Page",
-  "name": "Gravity Physics Page",
-  "category": "Interação",
-  "objective": "Elementos decorativos da página caem, colidem e podem ser arrastados.",
-  "implementation": "Use física 2D com timestep fixo, boundaries e objetos decorativos duplicados, preserve controles reais e layout; ative sob solicitação.",
-  "validation": "Teste colisões, resize e reset sem bloquear navegação.",
-  "prompt": "# GRAVITY PHYSICS PAGE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nElementos decorativos da página caem, colidem e podem ser arrastados.\n\n## Implementação específica\nUse física 2D com timestep fixo, boundaries e objetos decorativos duplicados, preserve controles reais e layout; ative sob solicitação.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste colisões, resize e reset sem bloquear navegação.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-};
-if (typeof module !== "undefined" && module.exports) module.exports = effect;
+// Gravity Physics Page • <div data-gravity-physics-page style="height:300px"><span>●</span><span>◆</span></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    el.style.overflow = "hidden";
+    const bodies = items.map((a) => {
+      const body = { a, x: a.offsetLeft, y: a.offsetTop, v: 0 };
+      a.style = "position:absolute;left:0;top:0;touch-action:none";
+      a.onpointerdown = (e) => {
+        a.setPointerCapture(e.pointerId);
+        body.drag = true;
+      };
+      a.onlostpointercapture = () => (body.drag = false);
+      a.onpointermove = (e) => {
+        if (body.drag) {
+          body.x += e.movementX;
+          body.y += e.movementY;
+          body.v = 0;
+        }
+      };
+      return body;
+    });
+    function step() {
+      for (const b of bodies) {
+        const { a } = b;
+        b.x = Math.max(0, Math.min(b.x, el.clientWidth - a.offsetWidth));
+        if (!b.drag) {
+          let floor = el.clientHeight - a.offsetHeight;
+          for (const o of bodies)
+            if (
+              o !== b &&
+              b.y + a.offsetHeight <= o.y + 1 &&
+              b.x < o.x + o.a.offsetWidth &&
+              b.x + a.offsetWidth > o.x
+            )
+              floor = Math.min(floor, o.y - a.offsetHeight);
+          b.y += b.v += 0.35;
+          if (b.y >= floor) {
+            b.y = floor;
+            b.v *= -0.58;
+          }
+        }
+        a.style.translate = b.x + "px " + b.y + "px";
+      }
+      if (el.isConnected) requestAnimationFrame(step);
+    }
+    step();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-gravity-physics-page]")) {
+      const mounted = Symbol.for("syntex.Gravity-Physics-Page");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();

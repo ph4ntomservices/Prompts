@@ -1,5 +1,12 @@
 # Liquid Fill
 
+## Uso direto
+
+```html
+<div data-liquid-fill role="status" aria-label="Carregando"></div>
+<script defer src="./Liquid-Fill.js"></script>
+```
+
 **Categoria:** Componentes
 
 ## Prévia visual

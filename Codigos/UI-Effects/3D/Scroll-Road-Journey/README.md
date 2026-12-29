@@ -1,5 +1,12 @@
 # Scroll Road Journey
 
+## Uso direto
+
+```html
+<div data-scroll-road-journey><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Scroll-Road-Journey.js"></script>
+```
+
 **Categoria:** 3D
 
 ## Prévia visual

@@ -1,5 +1,12 @@
 # Tilted Orbit
 
+## Uso direto
+
+```html
+<div data-tilted-orbit role="status" aria-label="Carregando"></div>
+<script defer src="./Tilted-Orbit.js"></script>
+```
+
 **Categoria:** Componentes
 
 ## Prévia visual

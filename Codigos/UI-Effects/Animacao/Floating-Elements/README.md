@@ -1,5 +1,12 @@
 # Floating Elements
 
+## Uso direto
+
+```html
+<div data-floating-elements><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Floating-Elements.js"></script>
+```
+
 **Categoria:** Animação
 
 ## Prévia visual

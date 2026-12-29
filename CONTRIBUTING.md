@@ -20,14 +20,4 @@ Codigos/UI-Effects/Componentes/Ripple-Effect/
 ```
 
 5. Atualize o README da categoria e catalog.json (id, name, category, description, folder, prompt, doc, js, preview) para manter a descrição e os metadados atualizados. Use null quando um recurso opcional não existir.
-6. Se quiser que o novo efeito também conste no contexto universal para IA, atualize SYNTEX-UI-Effects.js e PROMPT-MESTRE.txt.
-
-Depois do commit na branch main, os recursos estarão disponíveis aos consumidores do catálogo pela API pública ou pelos links do GitHub. O site é hospedado e gerenciado separadamente; este repositório não contém o código da sua interface.
-
-## Qualidade
-
-- Não copie recursos protegidos nem introduza credenciais ou dados pessoais.
-- Preserve responsividade, acessibilidade e movimento reduzido.
-- Descreva honestamente o que foi implementado e o que é apenas referência.
-- Use arquivos pequenos e URLs públicas; não adicione links de pagamento sem autorização.
-- Teste as referências e explique mudanças na pull request.
+6. Inclua código executável no JS, demonstre o HTML no README e rode `node scripts/build.mjs` para atualizar o pacote universal. Mantenha instruções para IA nos arquivos de texto.

@@ -1,5 +1,12 @@
 # Elastic Toggle
 
+## Uso direto
+
+```html
+<button type="button" data-elastic-toggle aria-label="Alternar"></button>
+<script defer src="./Elastic-Toggle.js"></script>
+```
+
 **Categoria:** Componentes
 
 ## Prévia visual

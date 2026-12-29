@@ -1,5 +1,12 @@
 # Expandable Search
 
+## Uso direto
+
+```html
+<div data-expandable-search><button>Abrir</button><input type="search" aria-label="Buscar"></div>
+<script defer src="./Expandable-Search.js"></script>
+```
+
 **Categoria:** Componentes
 
 ## Prévia visual

@@ -1,5 +1,12 @@
 # Glassmorphism
 
+## Uso direto
+
+```html
+<div data-glassmorphism><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Glassmorphism.js"></script>
+```
+
 **Categoria:** Design
 
 ## Prévia visual

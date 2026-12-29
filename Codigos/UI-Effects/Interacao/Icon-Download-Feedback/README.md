@@ -1,5 +1,14 @@
 # Icon Download Feedback
 
+## Uso direto
+
+```html
+<button type="button" data-icon-download-feedback aria-label="Icon Download Feedback"></button>
+<script defer src="./Icon-Download-Feedback.js"></script>
+```
+
+Após a operação real concluir com sucesso, use elemento.dispatchEvent(new Event('complete')).
+
 **Categoria:** Interação — microinterações de ícones
 
 ## Prévia visual

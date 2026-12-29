@@ -1,5 +1,12 @@
 # 3D Cards
 
+## Uso direto
+
+```html
+<div data-3d-cards><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./3D-Cards.js"></script>
+```
+
 **Categoria:** Componente
 
 ## Prévia visual

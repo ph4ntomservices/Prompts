@@ -1,5 +1,12 @@
 # Kinetic Typography
 
+## Uso direto
+
+```html
+<div data-kinetic-typography><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Kinetic-Typography.js"></script>
+```
+
 **Categoria:** Tipografia
 
 ## Prévia visual

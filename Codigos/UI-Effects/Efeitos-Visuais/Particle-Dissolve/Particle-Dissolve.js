@@ -1,14 +1,57 @@
-// SYNTEX UI Effects | Particle Dissolve — contexto para IA
-// Referência estruturada; não é um runtime visual.
-"use strict";
-const effect = {
-  "version": "1.0.0",
-  "id": "Particle-Dissolve",
-  "name": "Particle Dissolve",
-  "category": "Efeitos visuais",
-  "objective": "Imagem ou forma se dissolve em partículas e se recompõe.",
-  "implementation": "Amostre pixels de imagem autorizada em canvas, interpole partículas para posições alvo com seed; preserve imagem sem canvas e limite DPR.",
-  "validation": "Teste resize, CORS de imagens próprias e baixa potência.",
-  "prompt": "# PARTICLE DISSOLVE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nImagem ou forma se dissolve em partículas e se recompõe.\n\n## Implementação específica\nAmostre pixels de imagem autorizada em canvas, interpole partículas para posições alvo com seed; preserve imagem sem canvas e limite DPR.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste resize, CORS de imagens próprias e baixa potência.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-};
-if (typeof module !== "undefined" && module.exports) module.exports = effect;
+// Particle Dissolve • <button data-particle-dissolve><span>SYNTEX</span></button>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const target = items[0];
+    if (!target || reduce) return;
+    el.addEventListener("click", () => {
+      animate(target, { opacity: [1, 0, 0, 1] }, 1600);
+      for (let i = 0; i < 80; i++) {
+        const dot = make(
+          "span",
+          "position:absolute;width:4px;height:4px;background:currentColor;pointer-events:none;left:" +
+            Math.random() * 100 +
+            "%;top:" +
+            Math.random() * 100 +
+            "%",
+        );
+        const shift =
+          (Math.random() - 0.5) * 160 + "px " + -Math.random() * 110 + "px";
+        animate(
+          dot,
+          { translate: ["0 0", shift, "0 0"], opacity: [0, 1, 0] },
+          1600,
+        ).onfinish = () => dot.remove();
+      }
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-particle-dissolve]")) {
+      const mounted = Symbol.for("syntex.Particle-Dissolve");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();

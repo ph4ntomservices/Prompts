@@ -1,5 +1,14 @@
 # Icon Copy Feedback
 
+## Uso direto
+
+```html
+<button type="button" data-icon-copy-feedback aria-label="Icon Copy Feedback"></button>
+<script defer src="./Icon-Copy-Feedback.js"></script>
+```
+
+Use data-copy com o texto a copiar em contexto seguro ou sinalize o sucesso pelo evento complete.
+
 **Categoria:** Interação — microinterações de ícones
 
 ## Prévia visual

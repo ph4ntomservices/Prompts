@@ -1,5 +1,12 @@
 # Bento Grid
 
+## Uso direto
+
+```html
+<div data-bento-grid><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Bento-Grid.js"></script>
+```
+
 **Categoria:** Design
 
 ## Prévia visual

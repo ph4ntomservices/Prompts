@@ -1,5 +1,14 @@
 # Icon Send Feedback
 
+## Uso direto
+
+```html
+<button type="button" data-icon-send-feedback aria-label="Icon Send Feedback"></button>
+<script defer src="./Icon-Send-Feedback.js"></script>
+```
+
+Após a operação real concluir com sucesso, use elemento.dispatchEvent(new Event('complete')).
+
 **Categoria:** Interação — microinterações de ícones
 
 ## Prévia visual

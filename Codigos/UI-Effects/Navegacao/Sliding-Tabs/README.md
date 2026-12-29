@@ -1,5 +1,12 @@
 # Sliding Tabs
 
+## Uso direto
+
+```html
+<div data-sliding-tabs><button>A</button><button>B</button></div>
+<script defer src="./Sliding-Tabs.js"></script>
+```
+
 **Categoria:** Navegação
 
 ## Prévia visual

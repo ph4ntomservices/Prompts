@@ -1,5 +1,14 @@
 # Page Transitions
 
+## Uso direto
+
+```html
+<div data-page-transitions><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Page-Transitions.js"></script>
+```
+
+Para repetir, use elemento.dispatchEvent(new Event('transition-in')).
+
 **Categoria:** Navegação
 
 ## Prévia visual

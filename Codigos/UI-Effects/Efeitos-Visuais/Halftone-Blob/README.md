@@ -1,5 +1,12 @@
 # Halftone Blob
 
+## Uso direto
+
+```html
+<div data-halftone-blob role="status" aria-label="Carregando"></div>
+<script defer src="./Halftone-Blob.js"></script>
+```
+
 **Categoria:** Efeitos visuais
 
 ## Prévia visual

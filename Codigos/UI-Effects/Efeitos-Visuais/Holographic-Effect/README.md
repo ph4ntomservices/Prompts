@@ -1,5 +1,12 @@
 # Holographic Effect
 
+## Uso direto
+
+```html
+<div data-holographic-effect><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Holographic-Effect.js"></script>
+```
+
 **Categoria:** Efeito visual
 
 ## Prévia visual

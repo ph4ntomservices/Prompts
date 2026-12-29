@@ -1,5 +1,14 @@
 # Icon Delete Feedback
 
+## Uso direto
+
+```html
+<button type="button" data-icon-delete-feedback aria-label="Icon Delete Feedback"></button>
+<script defer src="./Icon-Delete-Feedback.js"></script>
+```
+
+Após a operação real concluir com sucesso, use elemento.dispatchEvent(new Event('complete')).
+
 **Categoria:** Interação — microinterações de ícones
 
 ## Prévia visual

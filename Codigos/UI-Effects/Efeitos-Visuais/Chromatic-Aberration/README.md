@@ -1,5 +1,14 @@
 # Chromatic Aberration
 
+## Uso direto
+
+```html
+<div data-chromatic-aberration><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Chromatic-Aberration.js"></script>
+```
+
+Para repetir, use elemento.dispatchEvent(new Event('transition-in')).
+
 **Categoria:** Efeito visual
 
 ## Prévia visual

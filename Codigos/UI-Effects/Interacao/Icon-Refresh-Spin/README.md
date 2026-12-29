@@ -1,5 +1,12 @@
 # Icon Refresh Spin
 
+## Uso direto
+
+```html
+<button type="button" data-icon-refresh-spin aria-label="Icon Refresh Spin"></button>
+<script defer src="./Icon-Refresh-Spin.js"></script>
+```
+
 **Categoria:** Interação — microinterações de ícones
 
 ## Prévia visual

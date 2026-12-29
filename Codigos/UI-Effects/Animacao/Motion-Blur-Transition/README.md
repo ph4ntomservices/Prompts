@@ -1,5 +1,14 @@
 # Motion Blur Transition
 
+## Uso direto
+
+```html
+<div data-motion-blur-transition><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Motion-Blur-Transition.js"></script>
+```
+
+Para repetir, use elemento.dispatchEvent(new Event('transition-in')).
+
 **Categoria:** Animação
 
 ## Prévia visual

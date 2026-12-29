@@ -1,5 +1,12 @@
 # Icon Pin Toggle
 
+## Uso direto
+
+```html
+<button type="button" data-icon-pin-toggle aria-label="Icon Pin Toggle"></button>
+<script defer src="./Icon-Pin-Toggle.js"></script>
+```
+
 **Categoria:** Interação — microinterações de ícones
 
 ## Prévia visual

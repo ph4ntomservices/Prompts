@@ -1,5 +1,14 @@
 # Liquid Glass Theme Toggle
 
+## Uso direto
+
+```html
+<button type="button" data-liquid-glass-theme-toggle aria-label="Alternar"></button>
+<script defer src="./Liquid-Glass-Theme-Toggle.js"></script>
+```
+
+O script altera color-scheme na raiz. Use cores de sistema ou light-dark() no tema.
+
 **Categoria:** Componentes
 
 ## Prévia visual

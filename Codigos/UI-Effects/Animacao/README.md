@@ -2,7 +2,7 @@
 
 Efeitos classificados nesta categoria.
 
-| Efeito | Prompt | Referência JS | Prévia |
+| Efeito | Prompt | JavaScript | Prévia |
 | --- | --- | --- | --- |
 | [Scroll Reveal](./Scroll-Reveal/README.md) | [TXT](./Scroll-Reveal/Scroll-Reveal.txt) | [JS](./Scroll-Reveal/Scroll-Reveal.js) | [GIF](./Scroll-Reveal/preview.gif) |
 | [Stagger](./Stagger/README.md) | [TXT](./Stagger/Stagger.txt) | [JS](./Stagger/Stagger.js) | [GIF](./Stagger/preview.gif) |

@@ -1,5 +1,12 @@
 # Layered Composition
 
+## Uso direto
+
+```html
+<div data-layered-composition><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Layered-Composition.js"></script>
+```
+
 **Categoria:** Design
 
 ## Prévia visual

@@ -1,5 +1,12 @@
 # Icon Play to Pause
 
+## Uso direto
+
+```html
+<button type="button" data-icon-play-pause aria-label="Icon Play to Pause"></button>
+<script defer src="./Icon-Play-Pause.js"></script>
+```
+
 **Categoria:** Interação — microinterações de ícones
 
 ## Prévia visual

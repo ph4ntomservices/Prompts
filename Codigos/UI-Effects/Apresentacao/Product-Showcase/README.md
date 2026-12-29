@@ -1,5 +1,12 @@
 # Product Showcase
 
+## Uso direto
+
+```html
+<div data-product-showcase><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Product-Showcase.js"></script>
+```
+
 **Categoria:** Apresentação
 
 ## Prévia visual

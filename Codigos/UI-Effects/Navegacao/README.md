@@ -2,7 +2,7 @@
 
 Efeitos classificados nesta categoria.
 
-| Efeito | Prompt | Referência JS | Prévia |
+| Efeito | Prompt | JavaScript | Prévia |
 | --- | --- | --- | --- |
 | [Floating Glass Navbar](./Floating-Navbar/README.md) | [TXT](./Floating-Navbar/Floating-Navbar.txt) | [JS](./Floating-Navbar/Floating-Navbar.js) | [GIF](./Floating-Navbar/preview.gif) |
 | [Page Transitions](./Page-Transitions/README.md) | [TXT](./Page-Transitions/Page-Transitions.txt) | [JS](./Page-Transitions/Page-Transitions.js) | [GIF](./Page-Transitions/preview.gif) |

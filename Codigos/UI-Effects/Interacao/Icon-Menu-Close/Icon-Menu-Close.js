@@ -1,14 +1,50 @@
-// SYNTEX UI Effects | Icon Menu to Close — contexto para IA
-// Referência estruturada; não é um runtime visual.
-"use strict";
-const effect = {
-  "version": "1.0.0",
-  "id": "Icon-Menu-Close",
-  "name": "Icon Menu to Close",
-  "category": "Interação",
-  "objective": "Ícone de menu de três linhas que se transforma em X quando aberto.",
-  "implementation": "Use três traços SVG com transform-origin central; gire os externos em ±45°, desloque-os ao centro e reduza a opacidade do central. Sincronize aria-expanded com o menu real.",
-  "validation": "Abra e feche rapidamente, por teclado e toque; confira foco e estado.",
-  "prompt": "# ICON MENU TO CLOSE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nÍcone de menu de três linhas que se transforma em X quando aberto.\n\n## Implementação específica\nUse três traços SVG com transform-origin central; gire os externos em ±45°, desloque-os ao centro e reduza a opacidade do central. Sincronize aria-expanded com o menu real.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nUse duração de 160–350 ms para transições, easing suave e tokens existentes; permita desativar animação. Preserve área de toque de pelo menos 44 × 44 px quando possível. Não use hover como único acionador.\n\n## Critérios de aceitação\n- Abra e feche rapidamente, por teclado e toque; confira foco e estado.\n- O estado gráfico acompanha o resultado da ação real e funciona sem animações.\n- Mantenha rótulos acessíveis e foco visível; ícones decorativos devem ser aria-hidden.\n- Verifique console, build, teclado, toque e movimento reduzido; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual e informe arquivos alterados, personalização e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-};
-if (typeof module !== "undefined" && module.exports) module.exports = effect;
+// Icon Menu to Close • <button type="button" data-icon-menu-close aria-label="Icon Menu to Close"></button>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = make("span", "display:inline-flex;vertical-align:middle");
+    svg.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+    const path = svg.querySelector("path");
+    function render(active) {
+      path.setAttribute(
+        "d",
+        active ? "M5 5L19 19 M5 19L19 5" : "M3 5H21 M3 12H21 M3 19H21",
+      );
+    }
+    render(false);
+    let active = false;
+    el.addEventListener("click", () => {
+      active = !active;
+      el.setAttribute("aria-pressed", active);
+      render(active);
+      animate(svg, { scale: [0.65, 1.12, 1] }, 300);
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-icon-menu-close]")) {
+      const mounted = Symbol.for("syntex.Icon-Menu-Close");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();

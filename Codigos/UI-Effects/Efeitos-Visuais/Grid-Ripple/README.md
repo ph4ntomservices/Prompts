@@ -1,5 +1,12 @@
 # Grid Ripple
 
+## Uso direto
+
+```html
+<div data-grid-ripple role="status" aria-label="Carregando"></div>
+<script defer src="./Grid-Ripple.js"></script>
+```
+
 **Categoria:** Efeitos visuais
 
 ## Prévia visual

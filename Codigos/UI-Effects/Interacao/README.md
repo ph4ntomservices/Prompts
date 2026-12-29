@@ -2,7 +2,7 @@
 
 Efeitos classificados nesta categoria.
 
-| Efeito | Prompt | Referência JS | Prévia |
+| Efeito | Prompt | JavaScript | Prévia |
 | --- | --- | --- | --- |
 | [Microinteractions](./Microinteractions/README.md) | [TXT](./Microinteractions/Microinteractions.txt) | [JS](./Microinteractions/Microinteractions.js) | [GIF](./Microinteractions/preview.gif) |
 | [Hold to Confirm](./Hold-to-Confirm/README.md) | [TXT](./Hold-to-Confirm/Hold-to-Confirm.txt) | [JS](./Hold-to-Confirm/Hold-to-Confirm.js) | [GIF](./Hold-to-Confirm/preview.gif) |

@@ -1,5 +1,12 @@
 # Scroll Reveal
 
+## Uso direto
+
+```html
+<div data-scroll-reveal><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Scroll-Reveal.js"></script>
+```
+
 **Categoria:** Animação
 
 ## Prévia visual

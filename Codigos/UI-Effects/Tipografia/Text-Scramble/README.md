@@ -1,5 +1,12 @@
 # Text Scramble
 
+## Uso direto
+
+```html
+<h2 data-text-scramble>SYNTEX</h2>
+<script defer src="./Text-Scramble.js"></script>
+```
+
 **Categoria:** Tipografia
 
 ## Prévia visual

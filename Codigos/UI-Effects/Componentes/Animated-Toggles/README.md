@@ -1,5 +1,12 @@
 # Animated Toggles
 
+## Uso direto
+
+```html
+<button type="button" data-animated-toggles aria-label="Alternar"></button>
+<script defer src="./Animated-Toggles.js"></script>
+```
+
 **Categoria:** Componente
 
 ## Prévia visual

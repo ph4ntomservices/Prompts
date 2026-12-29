@@ -1,820 +1,7772 @@
-// SYNTEX UI Effects v1.0.0 — catálogo estruturado para anexar à IA.
-// Não é um motor de efeitos visuais. Nenhuma alteração de DOM é realizada.
-// Uso Node/CommonJS: const { list, get, createPrompt } = require("./SYNTEX-UI-Effects.js");
-"use strict";
-const effects = [
-  {
-    "id": "Scroll-Reveal",
-    "name": "Scroll Reveal",
-    "category": "Animação",
-    "objective": "Revelar seções quando entram na área visível, sem esconder conteúdo antes de o JavaScript inicializar.",
-    "implementation": "Use IntersectionObserver com threshold 0,15, anime opacity e translateY(16px → 0) uma única vez; aplicar classe apenas após inicialização. Desconecte o observer ao desmontar.",
-    "validation": "Teste scroll rápido, links de âncora, conteúdo acima da dobra e navegação por Tab.",
-    "prompt": "# SCROLL REVEAL — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nRevelar seções quando entram na área visível, sem esconder conteúdo antes de o JavaScript inicializar.\n\n## Implementação específica\nUse IntersectionObserver com threshold 0,15, anime opacity e translateY(16px → 0) uma única vez; aplicar classe apenas após inicialização. Desconecte o observer ao desmontar.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste scroll rápido, links de âncora, conteúdo acima da dobra e navegação por Tab.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Stagger",
-    "name": "Stagger",
-    "category": "Animação",
-    "objective": "Revelar elementos de um grupo em sequência, com ritmo visual organizado.",
-    "implementation": "Anime cards irmãos com atrasos de 40–80 ms limitados a 350 ms; use WAAPI ou CSS delay com índice. Não atrase conteúdo crítico.",
-    "validation": "Teste uma lista com 1, 10 e 100 elementos; novos itens não devem reanimar todos.",
-    "prompt": "# STAGGER — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nRevelar elementos de um grupo em sequência, com ritmo visual organizado.\n\n## Implementação específica\nAnime cards irmãos com atrasos de 40–80 ms limitados a 350 ms; use WAAPI ou CSS delay com índice. Não atrase conteúdo crítico.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste uma lista com 1, 10 e 100 elementos; novos itens não devem reanimar todos.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Morphing",
-    "name": "Morphing",
-    "category": "Animação",
-    "objective": "Transformar suavemente formas geométricas e estados visuais.",
-    "implementation": "Utilize clip-path polygon com igual número de vértices, ou paths compatíveis; preserve proporções com viewBox quando SVG for apropriado; faça crossfade quando a interpolação não for possível.",
-    "validation": "Teste formas incompatíveis, redimensionamento e reversão da animação.",
-    "prompt": "# MORPHING — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nTransformar suavemente formas geométricas e estados visuais.\n\n## Implementação específica\nUtilize clip-path polygon com igual número de vértices, ou paths compatíveis; preserve proporções com viewBox quando SVG for apropriado; faça crossfade quando a interpolação não for possível.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste formas incompatíveis, redimensionamento e reversão da animação.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Parallax",
-    "name": "Parallax",
-    "category": "Animação",
-    "objective": "Criar profundidade por camadas que se deslocam em velocidades diferentes.",
-    "implementation": "Atualize transform translate3d em requestAnimationFrame apenas quando houver scroll; limite o deslocamento a 24–80 px; evite background-attachment fixed no mobile.",
-    "validation": "Teste rolagem em celular, zoom 200% e ausência de deslocamento horizontal.",
-    "prompt": "# PARALLAX — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar profundidade por camadas que se deslocam em velocidades diferentes.\n\n## Implementação específica\nAtualize transform translate3d em requestAnimationFrame apenas quando houver scroll; limite o deslocamento a 24–80 px; evite background-attachment fixed no mobile.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste rolagem em celular, zoom 200% e ausência de deslocamento horizontal.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Particle-Animation",
-    "name": "Particle Animation",
-    "category": "Efeito visual",
-    "objective": "Criar partículas luminosas organizadas em ondas, esferas ou superfícies, sem ocupar o conteúdo principal.",
-    "implementation": "Use Canvas 2D ou Three.js apenas se necessário. Limite densidade por área e DPR a 1,5–2, use delta time, pause quando fora da tela, e mantenha clique livre com pointer-events:none.",
-    "validation": "Teste resize, redução de movimento, aba inativa e dispositivos modestos.",
-    "prompt": "# PARTICLE ANIMATION — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar partículas luminosas organizadas em ondas, esferas ou superfícies, sem ocupar o conteúdo principal.\n\n## Implementação específica\nUse Canvas 2D ou Three.js apenas se necessário. Limite densidade por área e DPR a 1,5–2, use delta time, pause quando fora da tela, e mantenha clique livre com pointer-events:none.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste resize, redução de movimento, aba inativa e dispositivos modestos.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "3D-Web-Animation",
-    "name": "3D Web Animation",
-    "category": "3D",
-    "objective": "Exibir objeto tridimensional original e animado em uma seção de destaque.",
-    "implementation": "Use Three.js/WebGL com câmera, iluminação e geometria ou modelo autorizado. Carregue GLB sob demanda; limite resolução e use fallback estático em falha de contexto; dispose de geometrias e materiais.",
-    "validation": "Teste ausência de WebGL, falha do modelo, toque e desmontagem da cena.",
-    "prompt": "# 3D WEB ANIMATION — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nExibir objeto tridimensional original e animado em uma seção de destaque.\n\n## Implementação específica\nUse Three.js/WebGL com câmera, iluminação e geometria ou modelo autorizado. Carregue GLB sob demanda; limite resolução e use fallback estático em falha de contexto; dispose de geometrias e materiais.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste ausência de WebGL, falha do modelo, toque e desmontagem da cena.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Animated-Preloader",
-    "name": "Animated Preloader",
-    "category": "Apresentação",
-    "objective": "Apresentar a marca enquanto o conteúdo essencial realmente carrega.",
-    "implementation": "Faça overlay curto com logo existente, progresso real quando mensurável; defina timeout máximo 1,5–2 s e remova a sobreposição no finally. Não simule porcentagens nem bloqueie navegação.",
-    "validation": "Teste rede lenta, erro de carregamento e retorno pelo histórico.",
-    "prompt": "# ANIMATED PRELOADER — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nApresentar a marca enquanto o conteúdo essencial realmente carrega.\n\n## Implementação específica\nFaça overlay curto com logo existente, progresso real quando mensurável; defina timeout máximo 1,5–2 s e remova a sobreposição no finally. Não simule porcentagens nem bloqueie navegação.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste rede lenta, erro de carregamento e retorno pelo histórico.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Neon-Glow",
-    "name": "Neon Glow",
-    "category": "Efeito visual",
-    "objective": "Adicionar halo luminoso discreto em bordas e objetos de destaque.",
-    "implementation": "Use box-shadow/text-shadow ou pseudo-elemento com radial-gradient, preserve contraste e evite filtro blur gigante; anime opacity em vez de sombras continuamente.",
-    "validation": "Teste modo claro/escuro, contraste do texto e foco visível.",
-    "prompt": "# NEON GLOW — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nAdicionar halo luminoso discreto em bordas e objetos de destaque.\n\n## Implementação específica\nUse box-shadow/text-shadow ou pseudo-elemento com radial-gradient, preserve contraste e evite filtro blur gigante; anime opacity em vez de sombras continuamente.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste modo claro/escuro, contraste do texto e foco visível.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Bloom",
-    "name": "Bloom",
-    "category": "3D",
-    "objective": "Realçar áreas emissivas de objetos tridimensionais sem estourar toda a imagem.",
-    "implementation": "Use pós-processamento bloom seletivo no renderer 3D, intensidade e threshold ajustáveis; desligue em modo econômico e preserve exposição do texto e UI.",
-    "validation": "Teste objetos não emissivos, troca de qualidade e fallback sem pós-processamento.",
-    "prompt": "# BLOOM — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nRealçar áreas emissivas de objetos tridimensionais sem estourar toda a imagem.\n\n## Implementação específica\nUse pós-processamento bloom seletivo no renderer 3D, intensidade e threshold ajustáveis; desligue em modo econômico e preserve exposição do texto e UI.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste objetos não emissivos, troca de qualidade e fallback sem pós-processamento.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Holographic-Effect",
-    "name": "Holographic Effect",
-    "category": "Efeito visual",
-    "objective": "Simular iridescência suave em cards, superfícies ou selos.",
-    "implementation": "Use conic-gradient ou linear-gradient multicolorido em pseudo-elemento de baixa opacidade, modulado por posição local do ponteiro; não cubra texto nem dependa de hover.",
-    "validation": "Teste teclado, toque, contraste e retorno do brilho ao estado neutro.",
-    "prompt": "# HOLOGRAPHIC EFFECT — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nSimular iridescência suave em cards, superfícies ou selos.\n\n## Implementação específica\nUse conic-gradient ou linear-gradient multicolorido em pseudo-elemento de baixa opacidade, modulado por posição local do ponteiro; não cubra texto nem dependa de hover.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste teclado, toque, contraste e retorno do brilho ao estado neutro.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Glassmorphism",
-    "name": "Glassmorphism",
-    "category": "Design",
-    "objective": "Criar superfícies translúcidas com profundidade e legibilidade.",
-    "implementation": "Use backdrop-filter blur(12px) com fundo semitransparente, borda sutil e fallback opaco via @supports. Limite áreas borradas e mantenha contraste em fundos variados.",
-    "validation": "Teste navegadores sem blur e fundos claros/escuros.",
-    "prompt": "# GLASSMORPHISM — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar superfícies translúcidas com profundidade e legibilidade.\n\n## Implementação específica\nUse backdrop-filter blur(12px) com fundo semitransparente, borda sutil e fallback opaco via @supports. Limite áreas borradas e mantenha contraste em fundos variados.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste navegadores sem blur e fundos claros/escuros.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Pixel-Grid",
-    "name": "Pixel Grid",
-    "category": "Efeito visual",
-    "objective": "Construir padrões geométricos com pequenos quadrados iluminados.",
-    "implementation": "Gere uma grade Canvas 2D ou CSS grid limitada; use mapa de intensidade por distância e atualize somente células visíveis; permita padrão estático.",
-    "validation": "Teste densidade em telas largas, tamanhos pequenos e reduced motion.",
-    "prompt": "# PIXEL GRID — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nConstruir padrões geométricos com pequenos quadrados iluminados.\n\n## Implementação específica\nGere uma grade Canvas 2D ou CSS grid limitada; use mapa de intensidade por distância e atualize somente células visíveis; permita padrão estático.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste densidade em telas largas, tamanhos pequenos e reduced motion.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Animated-Data-Visualization",
-    "name": "Animated Data Visualization",
-    "category": "Dados",
-    "objective": "Animar gráficos e valores verdadeiros com visualização clara.",
-    "implementation": "Preserve fonte, unidades e escala dos dados; anime altura/transform de barras a partir de zero sem alterar valores; exponha tabela ou texto equivalente e use biblioteca existente.",
-    "validation": "Teste valores zero, negativos, vazios, extremos e leitor de tela.",
-    "prompt": "# ANIMATED DATA VISUALIZATION — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nAnimar gráficos e valores verdadeiros com visualização clara.\n\n## Implementação específica\nPreserve fonte, unidades e escala dos dados; anime altura/transform de barras a partir de zero sem alterar valores; exponha tabela ou texto equivalente e use biblioteca existente.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste valores zero, negativos, vazios, extremos e leitor de tela.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Curved-Carousel",
-    "name": "Curved Carousel",
-    "category": "Componente",
-    "objective": "Apresentar galeria horizontal com sensação de arco e profundidade.",
-    "implementation": "Use scroll-snap com cards e aplique transform perspective/rotateY/translateY calculados pela distância ao centro; ofereça botões anterior/próximo, navegação por teclado e toque.",
-    "validation": "Teste primeiro/último slide, resize, foco, swipe e conteúdo sem JavaScript.",
-    "prompt": "# CURVED CAROUSEL — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nApresentar galeria horizontal com sensação de arco e profundidade.\n\n## Implementação específica\nUse scroll-snap com cards e aplique transform perspective/rotateY/translateY calculados pela distância ao centro; ofereça botões anterior/próximo, navegação por teclado e toque.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste primeiro/último slide, resize, foco, swipe e conteúdo sem JavaScript.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Kinetic-Typography",
-    "name": "Kinetic Typography",
-    "category": "Tipografia",
-    "objective": "Criar títulos com movimento expressivo, mantendo sua leitura.",
-    "implementation": "Anime grupos de palavras com transform e opacity dentro de overflow controlado; mantenha texto semântico intacto, limite animação a títulos de destaque.",
-    "validation": "Teste textos longos, idiomas, leitor de tela e quebra de linha.",
-    "prompt": "# KINETIC TYPOGRAPHY — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar títulos com movimento expressivo, mantendo sua leitura.\n\n## Implementação específica\nAnime grupos de palavras com transform e opacity dentro de overflow controlado; mantenha texto semântico intacto, limite animação a títulos de destaque.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste textos longos, idiomas, leitor de tela e quebra de linha.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Text-Reveal",
-    "name": "Text Reveal",
-    "category": "Tipografia",
-    "objective": "Revelar texto por máscara suave, sem mudar seu conteúdo.",
-    "implementation": "Use wrapper com overflow:hidden e translateY(100% → 0), ou clip-path inset; mantenha o texto real no DOM; aplique duração 350–700 ms.",
-    "validation": "Teste seleção, cópia, layout responsivo e redução de movimento.",
-    "prompt": "# TEXT REVEAL — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nRevelar texto por máscara suave, sem mudar seu conteúdo.\n\n## Implementação específica\nUse wrapper com overflow:hidden e translateY(100% → 0), ou clip-path inset; mantenha o texto real no DOM; aplique duração 350–700 ms.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste seleção, cópia, layout responsivo e redução de movimento.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Text-Scramble",
-    "name": "Text Scramble",
-    "category": "Tipografia",
-    "objective": "Mostrar breve rearranjo de caracteres antes de revelar o título final.",
-    "implementation": "Mantenha texto acessível estável; anime cópia visual aria-hidden por 300–650 ms usando graphemes, respeite espaços e acentos; restaure texto final e cancele RAF.",
-    "validation": "Teste acentos, emojis, troca de rota e reduced motion.",
-    "prompt": "# TEXT SCRAMBLE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nMostrar breve rearranjo de caracteres antes de revelar o título final.\n\n## Implementação específica\nMantenha texto acessível estável; anime cópia visual aria-hidden por 300–650 ms usando graphemes, respeite espaços e acentos; restaure texto final e cancele RAF.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste acentos, emojis, troca de rota e reduced motion.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Text-Morphing",
-    "name": "Text Morphing",
-    "category": "Tipografia",
-    "objective": "Alternar palavras ou frases com transição fluida.",
-    "implementation": "Reserve largura/altura adequada, faça crossfade e blur leve entre dois spans; atualize texto acessível sem anunciar repetidamente; não modifique informação crítica.",
-    "validation": "Teste textos de comprimentos diferentes, pausa e quebra responsiva.",
-    "prompt": "# TEXT MORPHING — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nAlternar palavras ou frases com transição fluida.\n\n## Implementação específica\nReserve largura/altura adequada, faça crossfade e blur leve entre dois spans; atualize texto acessível sem anunciar repetidamente; não modifique informação crítica.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste textos de comprimentos diferentes, pausa e quebra responsiva.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Magnetic-Buttons",
-    "name": "Magnetic Buttons",
-    "category": "Componente",
-    "objective": "Criar atração sutil de botões ao ponteiro local, preservando clique.",
-    "implementation": "Use pointermove em região fixa e transform no filho interno de até 6–12 px; restaure no pointerleave; desative para toque e reduced motion.",
-    "validation": "Teste clique nas bordas, Tab, Enter e toques múltiplos.",
-    "prompt": "# MAGNETIC BUTTONS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar atração sutil de botões ao ponteiro local, preservando clique.\n\n## Implementação específica\nUse pointermove em região fixa e transform no filho interno de até 6–12 px; restaure no pointerleave; desative para toque e reduced motion.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste clique nas bordas, Tab, Enter e toques múltiplos.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Animated-Buttons",
-    "name": "Animated Buttons",
-    "category": "Componente",
-    "objective": "Adicionar feedback de hover, press, loading e conclusão a botões reais.",
-    "implementation": "Use :hover, :active, :focus-visible e estado loading; mantenha hitbox estável, feedback de requisição real, bloqueie envio duplicado e permita recuperação de erro.",
-    "validation": "Teste clique rápido, falha de rede, teclado e disabled.",
-    "prompt": "# ANIMATED BUTTONS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nAdicionar feedback de hover, press, loading e conclusão a botões reais.\n\n## Implementação específica\nUse :hover, :active, :focus-visible e estado loading; mantenha hitbox estável, feedback de requisição real, bloqueie envio duplicado e permita recuperação de erro.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste clique rápido, falha de rede, teclado e disabled.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Animated-Toggles",
-    "name": "Animated Toggles",
-    "category": "Componente",
-    "objective": "Criar um interruptor animado para preferências e temas.",
-    "implementation": "Use input checkbox com label ou button role=switch e aria-checked; deslize knob com transform e atualize a preferência real, persistindo somente se necessário.",
-    "validation": "Teste Space, toque, recarga e mudanças externas do tema.",
-    "prompt": "# ANIMATED TOGGLES — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar um interruptor animado para preferências e temas.\n\n## Implementação específica\nUse input checkbox com label ou button role=switch e aria-checked; deslize knob com transform e atualize a preferência real, persistindo somente se necessário.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste Space, toque, recarga e mudanças externas do tema.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Microinteractions",
-    "name": "Microinteractions",
-    "category": "Interação",
-    "objective": "Fornecer respostas pequenas e úteis a ações reais da interface.",
-    "implementation": "Defina estados idle, hover, focus, pressed, loading, success e error; use 100–220 ms, feedback textual quando necessário e transições interrompíveis.",
-    "validation": "Teste ações repetidas, erros, leitores de tela e teclado.",
-    "prompt": "# MICROINTERACTIONS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nFornecer respostas pequenas e úteis a ações reais da interface.\n\n## Implementação específica\nDefina estados idle, hover, focus, pressed, loading, success e error; use 100–220 ms, feedback textual quando necessário e transições interrompíveis.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste ações repetidas, erros, leitores de tela e teclado.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Floating-Navbar",
-    "name": "Floating Glass Navbar",
-    "category": "Navegação",
-    "objective": "Criar navegação flutuante legível sem cobrir conteúdo.",
-    "implementation": "Use sticky ou fixed com safe-area e espaçamento compensatório; aplique blur com fallback; preserve links reais, menu mobile e foco; destaque rota ativa.",
-    "validation": "Teste âncoras, rolagem, celular, Escape e navegação por teclado.",
-    "prompt": "# FLOATING GLASS NAVBAR — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar navegação flutuante legível sem cobrir conteúdo.\n\n## Implementação específica\nUse sticky ou fixed com safe-area e espaçamento compensatório; aplique blur com fallback; preserve links reais, menu mobile e foco; destaque rota ativa.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste âncoras, rolagem, celular, Escape e navegação por teclado.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Page-Transitions",
-    "name": "Page Transitions",
-    "category": "Navegação",
-    "objective": "Criar passagem suave entre rotas reais e estados de tela.",
-    "implementation": "Use View Transition API com detecção de suporte ou fade/slide do framework; não atrase navegação, preserve histórico, foco no novo conteúdo e cancelamento.",
-    "validation": "Teste voltar/avançar, links externos, rota lenta e navegação rápida.",
-    "prompt": "# PAGE TRANSITIONS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar passagem suave entre rotas reais e estados de tela.\n\n## Implementação específica\nUse View Transition API com detecção de suporte ou fade/slide do framework; não atrase navegação, preserve histórico, foco no novo conteúdo e cancelamento.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste voltar/avançar, links externos, rota lenta e navegação rápida.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Smooth-Scrolling",
-    "name": "Smooth Scrolling",
-    "category": "Navegação",
-    "objective": "Suavizar navegação por âncoras sem sequestrar rolagem nativa.",
-    "implementation": "Use scroll-behavior:smooth e scroll-margin-top; só adote biblioteca de scroll em experiência específica; desligue em reduced motion e preserve wheel/touch.",
-    "validation": "Teste âncoras, teclado, scroll de containers e restauração do histórico.",
-    "prompt": "# SMOOTH SCROLLING — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nSuavizar navegação por âncoras sem sequestrar rolagem nativa.\n\n## Implementação específica\nUse scroll-behavior:smooth e scroll-margin-top; só adote biblioteca de scroll em experiência específica; desligue em reduced motion e preserve wheel/touch.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste âncoras, teclado, scroll de containers e restauração do histórico.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Mesh-Gradients",
-    "name": "Animated Mesh Gradients",
-    "category": "Design",
-    "objective": "Criar fundo com manchas de cor orgânicas e movimento discreto.",
-    "implementation": "Combine radial-gradients e camadas pseudo-elemento, anime transform/opacity lentamente, limite blur e mantenha fundo estático quando oculto.",
-    "validation": "Teste contraste, modo claro/escuro e consumo de recursos.",
-    "prompt": "# ANIMATED MESH GRADIENTS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar fundo com manchas de cor orgânicas e movimento discreto.\n\n## Implementação específica\nCombine radial-gradients e camadas pseudo-elemento, anime transform/opacity lentamente, limite blur e mantenha fundo estático quando oculto.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste contraste, modo claro/escuro e consumo de recursos.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "3D-Cards",
-    "name": "3D Cards",
-    "category": "Componente",
-    "objective": "Criar cartões com inclinação e profundidade local.",
-    "implementation": "Use perspective no container, rotateX/rotateY suave até 5–8 graus e translateZ em detalhes. Mantenha hitbox fixa e desative em touch/reduced motion.",
-    "validation": "Teste foco, cliques, listas grandes e bordas da tela.",
-    "prompt": "# 3D CARDS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar cartões com inclinação e profundidade local.\n\n## Implementação específica\nUse perspective no container, rotateX/rotateY suave até 5–8 graus e translateZ em detalhes. Mantenha hitbox fixa e desative em touch/reduced motion.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste foco, cliques, listas grandes e bordas da tela.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Interactive-Background",
-    "name": "Interactive Background",
-    "category": "Efeito visual",
-    "objective": "Criar reação visual ambiental ao ponteiro ou toque sem interferir na interface.",
-    "implementation": "Use variáveis CSS de posição ou Canvas limitado, atualize via RAF, mantenha aria-hidden e pointer-events:none; padrão estático em touch.",
-    "validation": "Teste cliques, campo de texto, scroll, aba oculta e foco.",
-    "prompt": "# INTERACTIVE BACKGROUND — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar reação visual ambiental ao ponteiro ou toque sem interferir na interface.\n\n## Implementação específica\nUse variáveis CSS de posição ou Canvas limitado, atualize via RAF, mantenha aria-hidden e pointer-events:none; padrão estático em touch.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste cliques, campo de texto, scroll, aba oculta e foco.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Bento-Grid",
-    "name": "Bento Grid",
-    "category": "Design",
-    "objective": "Organizar conteúdo real em grade modular responsiva.",
-    "implementation": "Use CSS Grid com áreas proporcionais ao conteúdo, ordem DOM semântica, breakpoints e alturas flexíveis. Não crie cards sem função para preencher espaço.",
-    "validation": "Teste 320 px, 768 px, 1440 px, zoom e textos extensos.",
-    "prompt": "# BENTO GRID — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nOrganizar conteúdo real em grade modular responsiva.\n\n## Implementação específica\nUse CSS Grid com áreas proporcionais ao conteúdo, ordem DOM semântica, breakpoints e alturas flexíveis. Não crie cards sem função para preencher espaço.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste 320 px, 768 px, 1440 px, zoom e textos extensos.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Image-Comparison",
-    "name": "Image Comparison Slider",
-    "category": "Componente",
-    "objective": "Comparar visualmente duas imagens ou temas no mesmo enquadramento.",
-    "implementation": "Sobreponha duas imagens alinhadas e revele uma com clip-path inset; use input range com label e valor acessível, suporte teclado e toque.",
-    "validation": "Teste extremos 0 e 100, imagens de tamanhos diferentes e teclado.",
-    "prompt": "# IMAGE COMPARISON SLIDER — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nComparar visualmente duas imagens ou temas no mesmo enquadramento.\n\n## Implementação específica\nSobreponha duas imagens alinhadas e revele uma com clip-path inset; use input range com label e valor acessível, suporte teclado e toque.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste extremos 0 e 100, imagens de tamanhos diferentes e teclado.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Animated-Loader",
-    "name": "Animated Loader",
-    "category": "Componente",
-    "objective": "Comunicar carregamento real com animação curta e leve.",
-    "implementation": "Use spinner CSS ou skeleton sem simular progresso; relacione estado à operação real, aria-busy e status, substitua por conteúdo ou erro.",
-    "validation": "Teste resposta rápida, timeout, cancelamento e falha.",
-    "prompt": "# ANIMATED LOADER — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nComunicar carregamento real com animação curta e leve.\n\n## Implementação específica\nUse spinner CSS ou skeleton sem simular progresso; relacione estado à operação real, aria-busy e status, substitua por conteúdo ou erro.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste resposta rápida, timeout, cancelamento e falha.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Diagonal-Reveal",
-    "name": "Diagonal Reveal",
-    "category": "Animação",
-    "objective": "Revelar conteúdo com máscara ou faixa diagonal cinematográfica.",
-    "implementation": "Use clip-path polygon animado com pontos compatíveis ou faixa transform skew/translate; não cubra controles nem esconda conteúdo de forma persistente.",
-    "validation": "Teste proporções variadas, scroll rápido e fallback sem clip-path.",
-    "prompt": "# DIAGONAL REVEAL — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nRevelar conteúdo com máscara ou faixa diagonal cinematográfica.\n\n## Implementação específica\nUse clip-path polygon animado com pontos compatíveis ou faixa transform skew/translate; não cubra controles nem esconda conteúdo de forma persistente.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste proporções variadas, scroll rápido e fallback sem clip-path.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Product-Showcase",
-    "name": "Product Showcase",
-    "category": "Apresentação",
-    "objective": "Destacar produto com composição em camadas e movimento de entrada sutil.",
-    "implementation": "Use imagens autorizadas responsivas, texto HTML e layers animadas; carregue mídia secundária sob demanda, reserve dimensões e ofereça controles se houver mídia interativa.",
-    "validation": "Teste imagem indisponível, LCP, toque e zoom.",
-    "prompt": "# PRODUCT SHOWCASE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nDestacar produto com composição em camadas e movimento de entrada sutil.\n\n## Implementação específica\nUse imagens autorizadas responsivas, texto HTML e layers animadas; carregue mídia secundária sob demanda, reserve dimensões e ofereça controles se houver mídia interativa.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste imagem indisponível, LCP, toque e zoom.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Path-Animation",
-    "name": "Path Animation",
-    "category": "Animação",
-    "objective": "Mover elementos ao longo de uma trajetória, como veículo em estrada ilustrada.",
-    "implementation": "Use CSS offset-path ou trajetória calculada; ajuste velocidade e ponto inicial, preserve elementos decorativos fora da árvore acessível; se necessário use progressão por scroll.",
-    "validation": "Teste resize, orientação e suporte a offset-path.",
-    "prompt": "# PATH ANIMATION — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nMover elementos ao longo de uma trajetória, como veículo em estrada ilustrada.\n\n## Implementação específica\nUse CSS offset-path ou trajetória calculada; ajuste velocidade e ponto inicial, preserve elementos decorativos fora da árvore acessível; se necessário use progressão por scroll.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste resize, orientação e suporte a offset-path.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Layered-Composition",
-    "name": "Layered Composition",
-    "category": "Design",
-    "objective": "Criar profundidade visual com camadas de imagens, textos e formas.",
-    "implementation": "Use grid ou posicionamento relativo com z-index controlado, preserve fluxo e hierarquia; anime apenas camadas decorativas e use mídia responsiva.",
-    "validation": "Teste sobreposição, zoom, contraste e dimensões pequenas.",
-    "prompt": "# LAYERED COMPOSITION — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar profundidade visual com camadas de imagens, textos e formas.\n\n## Implementação específica\nUse grid ou posicionamento relativo com z-index controlado, preserve fluxo e hierarquia; anime apenas camadas decorativas e use mídia responsiva.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste sobreposição, zoom, contraste e dimensões pequenas.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Motion-Blur-Transition",
-    "name": "Motion Blur Transition",
-    "category": "Animação",
-    "objective": "Simular desfoque direcional breve em transições de mídia ou componentes.",
-    "implementation": "Combine translate e filtro blur discreto por 120–200 ms somente em camada visual; não aplique sobre texto ou controles legíveis durante interação.",
-    "validation": "Teste GPU modesta, interrupção e reduced motion.",
-    "prompt": "# MOTION BLUR TRANSITION — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nSimular desfoque direcional breve em transições de mídia ou componentes.\n\n## Implementação específica\nCombine translate e filtro blur discreto por 120–200 ms somente em camada visual; não aplique sobre texto ou controles legíveis durante interação.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste GPU modesta, interrupção e reduced motion.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Chromatic-Aberration",
-    "name": "Chromatic Aberration",
-    "category": "Efeito visual",
-    "objective": "Criar separação breve de cores em imagens ou elementos decorativos.",
-    "implementation": "Use duas cópias visuais com deslocamento pequeno e mistura de cores, aria-hidden; aplique por poucos frames, sem flashes frequentes e sem alterar informação.",
-    "validation": "Teste contraste, ausência de cintilação e fallback estático.",
-    "prompt": "# CHROMATIC ABERRATION — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar separação breve de cores em imagens ou elementos decorativos.\n\n## Implementação específica\nUse duas cópias visuais com deslocamento pequeno e mistura de cores, aria-hidden; aplique por poucos frames, sem flashes frequentes e sem alterar informação.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste contraste, ausência de cintilação e fallback estático.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Volumetric-Clouds",
-    "name": "Volumetric Clouds",
-    "category": "3D",
-    "objective": "Simular nuvens ou névoa tridimensional suave como cenário.",
-    "implementation": "Priorize sprites planos em camadas ou textura leve; ray marching apenas quando orçamento permitir; limite resolução e passos, pause fora da área visível.",
-    "validation": "Teste tempo de render, fallback estático e mobile.",
-    "prompt": "# VOLUMETRIC CLOUDS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nSimular nuvens ou névoa tridimensional suave como cenário.\n\n## Implementação específica\nPriorize sprites planos em camadas ou textura leve; ray marching apenas quando orçamento permitir; limite resolução e passos, pause fora da área visível.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste tempo de render, fallback estático e mobile.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Floating-Elements",
-    "name": "Floating Elements",
-    "category": "Animação",
-    "objective": "Criar leve flutuação em objetos e ilustrações decorativas.",
-    "implementation": "Use transform translateY com amplitude 4–10 px e período 3–6 s, fases variadas e pausa fora da viewport; não anime botões essenciais continuamente.",
-    "validation": "Teste composição, links, reduced motion e performance.",
-    "prompt": "# FLOATING ELEMENTS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar leve flutuação em objetos e ilustrações decorativas.\n\n## Implementação específica\nUse transform translateY com amplitude 4–10 px e período 3–6 s, fases variadas e pausa fora da viewport; não anime botões essenciais continuamente.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste composição, links, reduced motion e performance.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Distortion-Transition",
-    "name": "Distortion Transition",
-    "category": "Animação",
-    "objective": "Criar transição visual com deformação breve de imagens.",
-    "implementation": "Use transform skew/scale pequeno em wrapper de mídia ou shader opcional; preserve proporções no estado final e não deforme texto essencial.",
-    "validation": "Teste transições interrompidas, fallback sem WebGL e redução de movimento.",
-    "prompt": "# DISTORTION TRANSITION — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar transição visual com deformação breve de imagens.\n\n## Implementação específica\nUse transform skew/scale pequeno em wrapper de mídia ou shader opcional; preserve proporções no estado final e não deforme texto essencial.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste transições interrompidas, fallback sem WebGL e redução de movimento.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-  },
-  {
-    "id": "Circuit-Flow",
-    "name": "Circuit Flow",
-    "category": "Efeito visual",
-    "objective": "Conectar componentes reais por trilhas eletrônicas organizadas e pulsos luminosos adaptados ao design.",
-    "implementation": "Identifique componentes reais, derive cores dos tokens, trace caminhos ortogonais em SVG/Canvas, calcule posições por mudanças de layout e anime pulsos; respeite reduced motion e não bloqueie cliques.",
-    "validation": "Teste scroll, resize, temas, conexão a componentes reais, redução de movimento e limpeza de recursos.",
-    "prompt": "# CIRCUIT FLOW — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como um desenvolvedor frontend sênior, especialista em JavaScript, CSS, SVG, Canvas e animações interativas.\n\nSua missão é implementar o **CIRCUIT FLOW** diretamente no projeto atual, criando uma experiência visual inspirada em circuitos eletrônicos que conectam os elementos reais da interface.\n\n## 1. CONCEITO PRINCIPAL\n\nO Circuit Flow é um sistema visual que transforma os componentes de um site em uma rede eletrônica interconectada.\n\nLinhas luminosas percorrem a interface, conectando cards, botões, menus, imagens e seções. Pulsos de energia percorrem essas conexões, criando a sensação de que toda a página funciona como um circuito digital.\n\nO efeito deve acompanhar a estrutura real do site.\n\n**Não crie apenas linhas aleatórias no fundo.** O sistema deve identificar os elementos existentes e construir conexões visualmente coerentes entre eles.\n\n## 2. ANÁLISE DA IDENTIDADE VISUAL — PRIORIDADE MÁXIMA\n\nAntes de implementar, analise cuidadosamente o design do projeto.\n\nO Circuit Flow deverá seguir a identidade visual original do site, sem impor uma aparência genérica.\n\nIdentifique automaticamente:\n\n- Cor principal do projeto.\n- Cores secundárias.\n- Cor de destaque (accent).\n- Cores dos botões.\n- Cores dos elementos interativos.\n- Gradientes utilizados.\n- Variáveis CSS.\n- Paleta do tema claro ou escuro.\n- Cores predominantes dos componentes.\n\n### Adaptação automática\n\nUtilize as cores identificadas para definir:\n\n- Cor das trilhas eletrônicas.\n- Cor dos pulsos luminosos.\n- Cor dos pontos de conexão.\n- Cor dos nós.\n- Cor dos efeitos de ativação.\n- Intensidade e tonalidade dos brilhos.\n\nExemplos:\n\n- Projeto roxo: circuitos em tonalidades de roxo, com pulsos complementares.\n- Projeto azul: circuitos azuis com variações compatíveis.\n- Projeto verde: circuitos verdes e tonalidades secundárias.\n- Projeto vermelho: circuitos vermelhos e cores complementares.\n- Projeto monocromático: circuitos em branco, cinza e preto.\n\nEsses exemplos não são cores obrigatórias. A implementação deve identificar as cores reais do projeto.\n\n### Regras obrigatórias\n\n- Não utilize uma paleta fixa para todos os sites.\n- Não imponha roxo ou azul como cores padrão.\n- Não altere a identidade visual original.\n- Evite cores que não combinem com o projeto.\n- Garanta contraste suficiente.\n- Mantenha harmonia entre trilhas e pulsos.\n- Atualize as cores quando o tema mudar.\n- Disponibilize personalização manual como alternativa.\n\n## 3. IDENTIFICAÇÃO DOS ELEMENTOS\n\nAnalise automaticamente a estrutura da página e identifique:\n\n- Cards.\n- Botões.\n- Containers.\n- Menus.\n- Navegação.\n- Títulos.\n- Imagens.\n- Seções.\n- Formulários.\n- Componentes interativos.\n\nUtilize as posições reais dos elementos para construir as conexões.\n\nO sistema deve considerar a hierarquia da interface e evitar conexões desnecessárias.\n\n## 4. CONSTRUÇÃO DOS CIRCUITOS\n\nImplemente:\n\n- Trilhas horizontais e verticais.\n- Ramificações eletrônicas.\n- Nós de conexão.\n- Pontos luminosos.\n- Pulsos de energia.\n- Cruzamentos organizados.\n- Conexões entre componentes.\n- Animações de ativação.\n\nAs trilhas devem apresentar uma aparência semelhante a circuitos eletrônicos reais, priorizando ângulos retos e trajetos organizados.\n\n## 5. ANIMAÇÃO DOS PULSOS\n\nOs pulsos luminosos devem percorrer as trilhas de maneira contínua e fluida.\n\nFuncionamento esperado:\n\n1. Uma trilha é identificada ou criada.\n2. Um pulso luminoso aparece em seu início.\n3. O pulso percorre o caminho.\n4. Ao alcançar um nó, pode ativar uma ramificação.\n5. Ao chegar ao componente conectado, destaca-o brevemente.\n6. O pulso desaparece ou continua sua trajetória.\n\nEvite movimentos aleatórios, velocidades exageradas e excesso de brilho.\n\n## 6. COMPORTAMENTO DURANTE A NAVEGAÇÃO\n\nO Circuit Flow deve acompanhar a rolagem da página.\n\n- Identifique novas seções quando entrarem na área visível.\n- Atualize as conexões conforme necessário.\n- Evite desenhar circuitos em elementos que ainda não estão disponíveis.\n- Preserve conexões estáveis durante a navegação.\n- Recalcule posições após redimensionamentos.\n- Considere mudanças dinâmicas no conteúdo.\n\nO efeito deve funcionar tanto em páginas curtas quanto em páginas longas.\n\n## 7. PERSONALIZAÇÃO\n\nDisponibilize configurações para:\n\n| Opção | Descrição |\n|---|---|\n| Auto Colors | Identificação automática das cores do projeto. |\n| Manual Colors | Personalização manual das cores. |\n| Circuit Speed | Velocidade dos pulsos. |\n| Glow Intensity | Intensidade do brilho. |\n| Circuit Thickness | Espessura das trilhas. |\n| Connection Density | Quantidade de conexões. |\n| Pulse Frequency | Frequência dos pulsos. |\n| Animation Mode | Modo automático ou controlado. |\n| Section Activation | Ativação por seção. |\n| Visual Intensity | Modo discreto ou intenso. |\n| Enable/Disable | Ativação e desativação do efeito. |\n\nO modo de cores automáticas deve estar ativado por padrão.\n\n## 8. INTEGRAÇÃO UNIVERSAL\n\nAntes de programar:\n\n1. Analise a arquitetura do projeto.\n2. Identifique o framework utilizado.\n3. Examine a estrutura HTML e os componentes.\n4. Verifique os estilos existentes.\n5. Identifique possíveis conflitos.\n\nImplemente o Circuit Flow como um módulo independente, adaptando-o à estrutura encontrada.\n\nRequisitos:\n\n- Não imponha frameworks.\n- Não substitua componentes existentes.\n- Não altere o conteúdo original.\n- Não adicione dependências desnecessárias.\n- Evite modificações extensas no HTML.\n- Preserve a identidade visual e as funcionalidades.\n\nUtilize SVG ou Canvas quando forem apropriados para desenhar e animar os circuitos.\n\n## 9. DESEMPENHO E RESPONSIVIDADE\n\n- Utilize requestAnimationFrame quando apropriado.\n- Evite cálculos contínuos desnecessários.\n- Utilize IntersectionObserver quando necessário.\n- Otimize os eventos de scroll e resize.\n- Evite listeners duplicados.\n- Não bloqueie cliques ou interações.\n- Adapte o efeito para dispositivos móveis.\n- Respeite prefers-reduced-motion.\n- Evite consumo excessivo de CPU e memória.\n\n## 10. RESULTADO VISUAL ESPERADO\n\nO resultado deve transmitir a sensação de que o site possui uma infraestrutura eletrônica ativa.\n\nOs circuitos devem:\n\n- Combinar com as cores reais do projeto.\n- Conectar elementos da interface.\n- Apresentar pulsos luminosos fluidos.\n- Acompanhar a navegação.\n- Respeitar o layout.\n- Ter aparência profissional e organizada.\n\nO efeito deve complementar o design, nunca competir com ele.\n\n## 11. TESTES OBRIGATÓRIOS\n\nApós implementar:\n\n1. Verifique a identificação automática das cores.\n2. Confirme que a paleta combina com o projeto.\n3. Teste os circuitos em diferentes seções.\n4. Verifique as posições das conexões.\n5. Teste os pulsos luminosos.\n6. Teste o comportamento durante a rolagem.\n7. Teste alterações de tamanho da tela.\n8. Verifique temas claros e escuros.\n9. Confira a responsividade.\n10. Corrija erros e problemas de desempenho.\n\n## 12. REGRA FINAL\n\nNão entregue apenas uma demonstração isolada.\n\nImplemente o Circuit Flow diretamente no projeto atual.\n\n**PRIORIDADE ABSOLUTA:** criar uma rede de circuitos eletrônicos visualmente organizada, conectada aos elementos reais da interface e com cores automaticamente adaptadas à identidade visual do projeto.\n\nAo finalizar, informe:\n\n- Arquivos criados.\n- Arquivos modificados.\n- Como funciona a implementação.\n- Como personalizar as cores.\n- Como controlar as animações.\n- Como ativar ou desativar o efeito.\n"
-  },
-  {
-    "id": "Cursor-Swarm",
-    "name": "Cursor Swarm",
-    "category": "Interação",
-    "objective": "Distribuir tarefas de construção visual entre cursores independentes que aparecem, executam e desaparecem.",
-    "implementation": "Localize o código original Cursor-Swarm-Code-1 fornecido pelo usuário antes de integrar; preserve FRAME, POP, TYPE, WORDS e MEDIA, fila de tarefas, cores adaptativas e desaparecimento de agentes ociosos. Se a fonte não estiver disponível, informe e solicite-a antes de prometer fidelidade; crie alternativa original apenas com autorização.",
-    "validation": "Teste fila de tarefas, cinco modalidades, desaparecimento e reaparecimento, tema, toque, teclado, movimento reduzido e limpeza. Não afirme fidelidade sem a fonte original.",
-    "prompt": "# CURSOR SWARM — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO E PERSONALIZAÇÃO\n\nAtue como um desenvolvedor frontend sênior, especialista em JavaScript, CSS, animações e integração de bibliotecas.\n\nSua missão é implementar e aprimorar o **Cursor Swarm** diretamente no projeto atual, utilizando fielmente seu código-fonte original.\n\n## 1. FONTE ORIGINAL\n\nO código-fonte original já está disponível no projeto Websim AI com o nome:\n\n`Cursor-Swarm-Code-1`\n\nAntes de implementar:\n\n- Localize e analise integralmente esse código.\n- Entenda seu funcionamento, configurações, agentes e mecanismos de animação.\n- Utilize a implementação original como base.\n- Não substitua o sistema por partículas, cursores que seguem o mouse ou animações genéricas.\n- Preserve os recursos e comportamentos originais sempre que possível.\n\n## 2. CONCEITO PRINCIPAL\n\nO Cursor Swarm deve apresentar vários cursores independentes, cada um com sua própria identificação, que trabalham na construção visual dos elementos reais do site conforme o usuário percorre a página.\n\nOs agentes devem:\n\n1. Aparecer quando tiverem tarefas.\n2. Identificar os elementos que precisam ser construídos.\n3. Receber tarefas automaticamente.\n4. Movimentar-se até os elementos correspondentes.\n5. Executar as animações de construção.\n6. Finalizar suas tarefas.\n7. Desaparecer suavemente quando terminarem.\n8. Reaparecer quando receberem novas tarefas.\n\n## 3. NOVO RECURSO — CORES ADAPTADAS AO DESIGN DO SITE\n\nEsta é uma das funcionalidades mais importantes desta atualização.\n\nOs cursores devem utilizar automaticamente as cores predominantes da identidade visual do projeto.\n\n**Não utilize uma paleta fixa e genérica para todos os sites.**\n\nO sistema deve analisar a aparência real do projeto e adaptar as cores dos agentes de acordo com o design encontrado.\n\n### Identificação automática das cores\n\nAnalise:\n\n- Cores principais da identidade visual.\n- Cores secundárias.\n- Cor de destaque (accent).\n- Cores de botões e elementos interativos.\n- Variáveis CSS (`:root` e custom properties).\n- Gradientes utilizados no projeto.\n- Cores predominantes do tema.\n- Cores definidas em Tailwind, quando aplicável.\n- Temas claro e escuro, quando existentes.\n\n### Aplicação nos cursores\n\nDistribua as cores identificadas entre os agentes de maneira harmoniosa.\n\nExemplos:\n\n- Site roxo: cursores em diferentes tonalidades de roxo e cores complementares da identidade visual.\n- Site azul: cursores em tonalidades de azul e cores secundárias compatíveis.\n- Site verde: cursores em tonalidades de verde e cores de destaque do projeto.\n- Site vermelho: cursores em tonalidades de vermelho e cores complementares.\n- Site monocromático: cursores com variações de branco, cinza e preto, respeitando o contraste.\n\nEsses exemplos são apenas ilustrativos. A implementação deve detectar as cores reais, não escolher cores com base em categorias predefinidas.\n\n### Regras de identidade visual\n\n- Não imponha roxo, azul ou qualquer outra cor padrão.\n- Não altere a identidade visual do site.\n- Evite cores que não combinam com o projeto.\n- Garanta contraste suficiente para visualizar os cursores.\n- Preserve a distinção visual entre os agentes.\n- Recalcule as cores quando o tema mudar.\n- Se não conseguir identificar cores suficientes, utilize variações da cor principal detectada.\n- Disponibilize opção para definir manualmente as cores, caso o desenvolvedor deseje.\n\n## 4. DESAPARECIMENTO AUTOMÁTICO DOS CURSORES\n\nCorrija o comportamento dos agentes para que nenhum cursor permaneça parado na tela após concluir seu trabalho.\n\nFuncionamento:\n\n1. O agente recebe uma tarefa.\n2. Aparece e se movimenta até o elemento.\n3. Executa a animação de construção.\n4. Finaliza a tarefa.\n5. Desaparece suavemente da tela.\n6. Aguarda uma nova tarefa.\n7. Reaparece quando necessário.\n\nRegras:\n\n- Não esconder agentes enquanto estiverem trabalhando.\n- Não interromper animações.\n- Não remover elementos construídos.\n- Não deixar cursores parados após a conclusão.\n- Não criar instâncias duplicadas desnecessariamente.\n- Quando todos os agentes estiverem ociosos, nenhum cursor deverá permanecer visível.\n\n## 5. TIPOS DE CONSTRUÇÃO\n\nPreserve os mecanismos originais:\n\n- **FRAME:** construção progressiva de contornos, caixas e estruturas.\n- **POP:** revelação de componentes com escala e opacidade.\n- **TYPE:** escrita de textos caractere por caractere.\n- **WORDS:** escrita de textos palavra por palavra.\n- **MEDIA:** revelação progressiva de imagens, vídeos e mídias.\n\nOs agentes devem executar as tarefas utilizando os mecanismos correspondentes, sem substituí-los por efeitos genéricos.\n\n## 6. INTERFACE E PERSONALIZAÇÃO\n\nDisponibilize configurações para:\n\n- Quantidade de cursores.\n- Nomes dos agentes.\n- Cores automáticas ou manuais.\n- Velocidade de movimento.\n- Velocidade de construção.\n- Posição inicial.\n- Exibição de nomes.\n- Exibição do HUD.\n- Guias e indicadores visuais.\n- Construção e desconstrução durante a rolagem.\n- Seletores de elementos ignorados.\n- Seletores de elementos que devem receber o efeito.\n- Ativação e desativação do sistema.\n\nA configuração automática de cores deve ser o comportamento padrão.\n\n## 7. COMPATIBILIDADE UNIVERSAL\n\nA implementação precisa funcionar em diferentes projetos, independentemente de:\n\n- Framework.\n- Linguagem utilizada no frontend.\n- Estrutura HTML.\n- Identidade visual.\n- Quantidade de páginas.\n- Tipo de conteúdo.\n\nAnalise o projeto antes de implementar e adapte a integração à arquitetura encontrada.\n\nNão force estruturas específicas e não introduza dependências desnecessárias.\n\n## 8. DESEMPENHO E ACESSIBILIDADE\n\n- Evite cálculos desnecessários.\n- Utilize IntersectionObserver quando apropriado.\n- Otimize eventos de scroll e resize.\n- Evite listeners duplicados.\n- Não bloqueie interações.\n- Preserve a responsividade.\n- Respeite `prefers-reduced-motion`.\n- Garanta contraste adequado.\n- Evite consumo excessivo de CPU e memória.\n\n## 9. TESTES OBRIGATÓRIOS\n\nApós implementar:\n\n1. Verifique se o código original está sendo utilizado.\n2. Teste a distribuição das tarefas.\n3. Teste todos os tipos de construção.\n4. Verifique o desaparecimento dos agentes.\n5. Confirme que nenhum cursor fica parado quando está ocioso.\n6. Teste a identificação automática das cores.\n7. Verifique se as cores combinam com a identidade visual.\n8. Teste mudanças entre temas claro e escuro.\n9. Verifique o funcionamento em dispositivos móveis.\n10. Corrija conflitos e erros encontrados.\n\n## 10. RESULTADO FINAL\n\nO resultado deve ser um Cursor Swarm fiel ao funcionamento original, mas aprimorado com:\n\n- Cores inteligentes adaptadas ao design de cada projeto.\n- Desaparecimento automático dos cursores após concluir tarefas.\n- Reaparecimento automático quando houver novas tarefas.\n- Personalização completa.\n- Integração universal.\n- Desempenho otimizado.\n\n**REGRA ABSOLUTA:** não transforme o Cursor Swarm em um efeito de partículas ou em cursores que perseguem o mouse. Os agentes devem continuar sendo responsáveis pela construção visual dos elementos reais da página.\n\nAo finalizar, informe os arquivos criados e modificados, os recursos implementados e como personalizar o sistema.\n"
-  },
-  {
-    "id": "Elastic-Toggle",
-    "name": "Elastic Toggle",
-    "category": "Componentes",
-    "objective": "Interruptor com deformação elástica e retorno de mola.",
-    "implementation": "Anime o thumb com spring ou keyframes de squash/stretch, confirme o estado por click/Space; mantenha aria-checked e interrompa a animação anterior.",
-    "validation": "Acione rapidamente e verifique que o estado final e o foco permanecem corretos.",
-    "prompt": "# ELASTIC TOGGLE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nInterruptor com deformação elástica e retorno de mola.\n\n## Implementação específica\nAnime o thumb com spring ou keyframes de squash/stretch, confirme o estado por click/Space; mantenha aria-checked e interrompa a animação anterior.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Acione rapidamente e verifique que o estado final e o foco permanecem corretos.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Hold-to-Confirm",
-    "name": "Hold to Confirm",
-    "category": "Interação",
-    "objective": "Confirmação por pressão contínua com progresso visual.",
-    "implementation": "Use pointerdown/up/cancel e um timer monotônico, desenhe progresso durante 800–1200 ms; liberação antecipada cancela. Ofereça alternativa por diálogo e teclado.",
-    "validation": "Solte cedo, saia do alvo ou cancele; nenhuma confirmação indevida.",
-    "prompt": "# HOLD TO CONFIRM — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nConfirmação por pressão contínua com progresso visual.\n\n## Implementação específica\nUse pointerdown/up/cancel e um timer monotônico, desenhe progresso durante 800–1200 ms; liberação antecipada cancela. Ofereça alternativa por diálogo e teclado.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Solte cedo, saia do alvo ou cancele; nenhuma confirmação indevida.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Sliding-Tabs",
-    "name": "Sliding Tabs",
-    "category": "Navegação",
-    "objective": "Indicador que desliza entre abas com transição de largura.",
-    "implementation": "Meça o retângulo da aba ativa e anime translateX e width; recalcule no resize, mantenha role=tablist e setas.",
-    "validation": "Mude abas de tamanhos diferentes, por toque e teclado.",
-    "prompt": "# SLIDING TABS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nIndicador que desliza entre abas com transição de largura.\n\n## Implementação específica\nMeça o retângulo da aba ativa e anime translateX e width; recalcule no resize, mantenha role=tablist e setas.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Mude abas de tamanhos diferentes, por toque e teclado.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Skeleton-Sweep",
-    "name": "Skeleton Sweep",
-    "category": "Componentes",
-    "objective": "Esqueleto de carregamento com varredura luminosa e revelação do conteúdo real.",
-    "implementation": "Reserve dimensões, use gradiente com background-position animado, substitua pelo conteúdo após dados reais e fade curto; aria-busy.",
-    "validation": "Teste carregamento, erro, dados vazios e ausência de layout shift.",
-    "prompt": "# SKELETON SWEEP — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nEsqueleto de carregamento com varredura luminosa e revelação do conteúdo real.\n\n## Implementação específica\nReserve dimensões, use gradiente com background-position animado, substitua pelo conteúdo após dados reais e fade curto; aria-busy.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste carregamento, erro, dados vazios e ausência de layout shift.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Button-Morph-Progress",
-    "name": "Button Morph Progress",
-    "category": "Componentes",
-    "objective": "Botão muda de formato e vira indicador de progresso.",
-    "implementation": "Modele idle→pending→success/error, anime o botão para barra, mostre progresso real quando disponível e indeterminado caso contrário; mantenha foco.",
-    "validation": "Simule falha, clique duplo e conclusão; restaure o botão.",
-    "prompt": "# BUTTON MORPH PROGRESS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nBotão muda de formato e vira indicador de progresso.\n\n## Implementação específica\nModele idle→pending→success/error, anime o botão para barra, mostre progresso real quando disponível e indeterminado caso contrário; mantenha foco.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Simule falha, clique duplo e conclusão; restaure o botão.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Origin-Expanding-Menu",
-    "name": "Origin Expanding Menu",
-    "category": "Navegação",
-    "objective": "Menu que se expande a partir do botão acionador.",
-    "implementation": "Ancore o popover ao botão, anime clip-path/scale com transform-origin alinhado; use Escape, foco e fechamento externo.",
-    "validation": "Teste bordas da tela e navegação com teclado.",
-    "prompt": "# ORIGIN EXPANDING MENU — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nMenu que se expande a partir do botão acionador.\n\n## Implementação específica\nAncore o popover ao botão, anime clip-path/scale com transform-origin alinhado; use Escape, foco e fechamento externo.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste bordas da tela e navegação com teclado.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Expandable-Search",
-    "name": "Expandable Search",
-    "category": "Componentes",
-    "objective": "Botão de busca se expande em campo de pesquisa.",
-    "implementation": "Anime uma camada flexível de ícone a input sem deslocamento inesperado; foque após abrir e mantenha rótulo, Escape e texto digitado.",
-    "validation": "Teste busca em 320px e recuperação do foco.",
-    "prompt": "# EXPANDABLE SEARCH — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nBotão de busca se expande em campo de pesquisa.\n\n## Implementação específica\nAnime uma camada flexível de ícone a input sem deslocamento inesperado; foque após abrir e mantenha rótulo, Escape e texto digitado.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste busca em 320px e recuperação do foco.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Spring-Slider-Tooltip",
-    "name": "Spring Slider Tooltip",
-    "category": "Interação",
-    "objective": "Balão de valor com atraso elástico e sensação de peso.",
-    "implementation": "Use input range nativo; calcule posição normalizada, aplique spring amortecido ao balão independente e limite amplitude.",
-    "validation": "Teste extremos, setas, toque e leitura do valor.",
-    "prompt": "# SPRING SLIDER TOOLTIP — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nBalão de valor com atraso elástico e sensação de peso.\n\n## Implementação específica\nUse input range nativo; calcule posição normalizada, aplique spring amortecido ao balão independente e limite amplitude.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste extremos, setas, toque e leitura do valor.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Liquid-Heart",
-    "name": "Liquid Heart",
-    "category": "Interação",
-    "objective": "Coração de curtida preenchido como líquido em movimento.",
-    "implementation": "Use máscara SVG original em forma de coração e onda de preenchimento animada; sincronize aria-pressed e interrompa ao alternar.",
-    "validation": "Teste alternância repetida e estado estático.",
-    "prompt": "# LIQUID HEART — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCoração de curtida preenchido como líquido em movimento.\n\n## Implementação específica\nUse máscara SVG original em forma de coração e onda de preenchimento animada; sincronize aria-pressed e interrompa ao alternar.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste alternância repetida e estado estático.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Liquid-Glass-Theme-Toggle",
-    "name": "Liquid Glass Theme Toggle",
-    "category": "Componentes",
-    "objective": "Comutador claro/escuro translúcido com transição de sol e lua.",
-    "implementation": "Aplique temas com CSS variables, thumb com blur/reflexo sutil, ícones originais sol/lua e transição de cores; persista preferência e respeite sistema.",
-    "validation": "Teste acessibilidade, contraste, recarga e sem backdrop-filter.",
-    "prompt": "# LIQUID GLASS THEME TOGGLE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nComutador claro/escuro translúcido com transição de sol e lua.\n\n## Implementação específica\nAplique temas com CSS variables, thumb com blur/reflexo sutil, ícones originais sol/lua e transição de cores; persista preferência e respeite sistema.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste acessibilidade, contraste, recarga e sem backdrop-filter.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Comet-Ring",
-    "name": "Comet Ring",
-    "category": "Componentes",
-    "objective": "Anel de carregamento com cauda luminosa de cometa.",
-    "implementation": "Use conic-gradient mascarado em anel ou SVG; rode com transform, mantenha status textual e pause fora da tela.",
-    "validation": "Verifique continuidade de loop e fallback estático.",
-    "prompt": "# COMET RING — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nAnel de carregamento com cauda luminosa de cometa.\n\n## Implementação específica\nUse conic-gradient mascarado em anel ou SVG; rode com transform, mantenha status textual e pause fora da tela.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Verifique continuidade de loop e fallback estático.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Elastic-Dots",
-    "name": "Elastic Dots",
-    "category": "Componentes",
-    "objective": "Pontos de carregamento com saltos e elasticidade.",
-    "implementation": "Anime pontos com translateY e scale alternados, damping e atraso por índice; mantenha aria-hidden nos pontos.",
-    "validation": "Teste em tamanho pequeno sem sobreposição.",
-    "prompt": "# ELASTIC DOTS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nPontos de carregamento com saltos e elasticidade.\n\n## Implementação específica\nAnime pontos com translateY e scale alternados, damping e atraso por índice; mantenha aria-hidden nos pontos.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste em tamanho pequeno sem sobreposição.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Liquid-Fill",
-    "name": "Liquid Fill",
-    "category": "Componentes",
-    "objective": "Preenchimento ondulado dentro de recipiente ou forma.",
-    "implementation": "Recorte duas ondas em máscara CSS/SVG; associe altura a progresso real ou mantenha movimento indeterminado sem porcentagem fictícia.",
-    "validation": "Teste 0%, 100% e progressão sem vazamento.",
-    "prompt": "# LIQUID FILL — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nPreenchimento ondulado dentro de recipiente ou forma.\n\n## Implementação específica\nRecorte duas ondas em máscara CSS/SVG; associe altura a progresso real ou mantenha movimento indeterminado sem porcentagem fictícia.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste 0%, 100% e progressão sem vazamento.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Odometer",
-    "name": "Odometer",
-    "category": "Dados",
-    "objective": "Dígitos que rolam como contador mecânico.",
-    "implementation": "Use colunas de dígitos com overflow hidden e translateY, sincronize valor real e aria-label estável; trate mudança de casas.",
-    "validation": "Teste 9→10, 99→100, negativos e redução de movimento.",
-    "prompt": "# ODOMETER — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nDígitos que rolam como contador mecânico.\n\n## Implementação específica\nUse colunas de dígitos com overflow hidden e translateY, sincronize valor real e aria-label estável; trate mudança de casas.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste 9→10, 99→100, negativos e redução de movimento.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Halftone-Blob",
-    "name": "Halftone Blob",
-    "category": "Efeitos visuais",
-    "objective": "Forma orgânica animada formada por pontos de retícula.",
-    "implementation": "Use Canvas 2D ou máscara radial SVG; varie raios de pontos pela distância a um blob interpolado, limite densidade.",
-    "validation": "Teste resize e carga em celular.",
-    "prompt": "# HALFTONE BLOB — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nForma orgânica animada formada por pontos de retícula.\n\n## Implementação específica\nUse Canvas 2D ou máscara radial SVG; varie raios de pontos pela distância a um blob interpolado, limite densidade.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste resize e carga em celular.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Tilted-Orbit",
-    "name": "Tilted Orbit",
-    "category": "Componentes",
-    "objective": "Partículas orbitam um eixo inclinado em perspectiva.",
-    "implementation": "Anime órbita elíptica com CSS transforms ou parametrização seno/cosseno; varie escala/opacidade por profundidade.",
-    "validation": "Verifique oclusão e continuidade da volta.",
-    "prompt": "# TILTED ORBIT — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nPartículas orbitam um eixo inclinado em perspectiva.\n\n## Implementação específica\nAnime órbita elíptica com CSS transforms ou parametrização seno/cosseno; varie escala/opacidade por profundidade.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Verifique oclusão e continuidade da volta.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Pulse-Bars",
-    "name": "Pulse Bars",
-    "category": "Componentes",
-    "objective": "Barras verticais pulsam ritmicamente como equalizador visual.",
-    "implementation": "Anime scaleY em barras com fases escalonadas; não represente dados de áudio inexistentes.",
-    "validation": "Teste alinhamento e estado parado acessível.",
-    "prompt": "# PULSE BARS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nBarras verticais pulsam ritmicamente como equalizador visual.\n\n## Implementação específica\nAnime scaleY em barras com fases escalonadas; não represente dados de áudio inexistentes.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste alinhamento e estado parado acessível.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Check-Morph",
-    "name": "Check Morph",
-    "category": "Componentes",
-    "objective": "Indicador circular transforma-se em sinal de confirmação.",
-    "implementation": "Anime anel SVG e stroke-dashoffset do check somente após sucesso real; caso erro, exiba estado distinto.",
-    "validation": "Teste sucesso, erro e reexecução.",
-    "prompt": "# CHECK MORPH — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nIndicador circular transforma-se em sinal de confirmação.\n\n## Implementação específica\nAnime anel SVG e stroke-dashoffset do check somente após sucesso real; caso erro, exiba estado distinto.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste sucesso, erro e reexecução.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Hourglass-Flip",
-    "name": "Hourglass Flip",
-    "category": "Componentes",
-    "objective": "Ampulheta animada vira enquanto a areia passa.",
-    "implementation": "Desenhe SVG original com dois reservatórios recortados; anime areia e rotação de 180 graus, sem estimativa falsa.",
-    "validation": "Teste loop e redução de movimento.",
-    "prompt": "# HOURGLASS FLIP — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nAmpulheta animada vira enquanto a areia passa.\n\n## Implementação específica\nDesenhe SVG original com dois reservatórios recortados; anime areia e rotação de 180 graus, sem estimativa falsa.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste loop e redução de movimento.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Infinity-Trace",
-    "name": "Infinity Trace",
-    "category": "Componentes",
-    "objective": "Traço luminoso percorre símbolo de infinito.",
-    "implementation": "Use path SVG em oito e stroke-dasharray/dashoffset contínuos; preserve espessura consistente.",
-    "validation": "Teste fechamento do path e tamanho reduzido.",
-    "prompt": "# INFINITY TRACE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nTraço luminoso percorre símbolo de infinito.\n\n## Implementação específica\nUse path SVG em oito e stroke-dasharray/dashoffset contínuos; preserve espessura consistente.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste fechamento do path e tamanho reduzido.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Card-Shuffle",
-    "name": "Card Shuffle",
-    "category": "Componentes",
-    "objective": "Cartões alternam de posição em pilha de carregamento.",
-    "implementation": "Anime transform/opacity de 3 cartões com ordem de profundidade coerente; use apenas elementos decorativos.",
-    "validation": "Teste loop sem saltos na reordenação.",
-    "prompt": "# CARD SHUFFLE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCartões alternam de posição em pilha de carregamento.\n\n## Implementação específica\nAnime transform/opacity de 3 cartões com ordem de profundidade coerente; use apenas elementos decorativos.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste loop sem saltos na reordenação.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Grid-Ripple",
-    "name": "Grid Ripple",
-    "category": "Efeitos visuais",
-    "objective": "Ondas de pulso em grade de pontos ou células.",
-    "implementation": "Calcule atraso por distância radial ao centro, anime escala/opacidade e limite número de células.",
-    "validation": "Teste grade responsiva e pausa fora da tela.",
-    "prompt": "# GRID RIPPLE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nOndas de pulso em grade de pontos ou células.\n\n## Implementação específica\nCalcule atraso por distância radial ao centro, anime escala/opacidade e limite número de células.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste grade responsiva e pausa fora da tela.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Thinking-Text",
-    "name": "Thinking Text",
-    "category": "Tipografia",
-    "objective": "Texto de espera com brilho que atravessa as letras.",
-    "implementation": "Use gradiente recortado no texto e fallback de cor sólida; mantenha mensagem de estado real, sem prometer pensamento da IA.",
-    "validation": "Verifique contraste no tema claro e escuro.",
-    "prompt": "# THINKING TEXT — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nTexto de espera com brilho que atravessa as letras.\n\n## Implementação específica\nUse gradiente recortado no texto e fallback de cor sólida; mantenha mensagem de estado real, sem prometer pensamento da IA.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Verifique contraste no tema claro e escuro.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Newtons-Cradle",
-    "name": "Newton’s Cradle",
-    "category": "Componentes",
-    "objective": "Pêndulos transferem movimento como berço de Newton.",
-    "implementation": "Anime braços com transform-origin superior e balanço alternado dos extremos; use easing que simule gravidade.",
-    "validation": "Teste alinhamento das esferas e loop.",
-    "prompt": "# NEWTON’S CRADLE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nPêndulos transferem movimento como berço de Newton.\n\n## Implementação específica\nAnime braços com transform-origin superior e balanço alternado dos extremos; use easing que simule gravidade.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste alinhamento das esferas e loop.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Particle-Dissolve",
-    "name": "Particle Dissolve",
-    "category": "Efeitos visuais",
-    "objective": "Imagem ou forma se dissolve em partículas e se recompõe.",
-    "implementation": "Amostre pixels de imagem autorizada em canvas, interpole partículas para posições alvo com seed; preserve imagem sem canvas e limite DPR.",
-    "validation": "Teste resize, CORS de imagens próprias e baixa potência.",
-    "prompt": "# PARTICLE DISSOLVE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nImagem ou forma se dissolve em partículas e se recompõe.\n\n## Implementação específica\nAmostre pixels de imagem autorizada em canvas, interpole partículas para posições alvo com seed; preserve imagem sem canvas e limite DPR.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste resize, CORS de imagens próprias e baixa potência.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Brush-Reveal",
-    "name": "Brush Reveal",
-    "category": "Interação",
-    "objective": "Pincel revela imagem sob camada de planta ou desenho.",
-    "implementation": "Sobreponha duas imagens originais alinhadas e use máscara Canvas com destination-out para abrir trilha no ponteiro; suporte toque e botão revelar tudo.",
-    "validation": "Teste toque, bordas e reset.",
-    "prompt": "# BRUSH REVEAL — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nPincel revela imagem sob camada de planta ou desenho.\n\n## Implementação específica\nSobreponha duas imagens originais alinhadas e use máscara Canvas com destination-out para abrir trilha no ponteiro; suporte toque e botão revelar tudo.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste toque, bordas e reset.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Gravity-Physics-Page",
-    "name": "Gravity Physics Page",
-    "category": "Interação",
-    "objective": "Elementos decorativos da página caem, colidem e podem ser arrastados.",
-    "implementation": "Use física 2D com timestep fixo, boundaries e objetos decorativos duplicados, preserve controles reais e layout; ative sob solicitação.",
-    "validation": "Teste colisões, resize e reset sem bloquear navegação.",
-    "prompt": "# GRAVITY PHYSICS PAGE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nElementos decorativos da página caem, colidem e podem ser arrastados.\n\n## Implementação específica\nUse física 2D com timestep fixo, boundaries e objetos decorativos duplicados, preserve controles reais e layout; ative sob solicitação.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste colisões, resize e reset sem bloquear navegação.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Exploded-View",
-    "name": "Exploded View",
-    "category": "3D",
-    "objective": "Modelo 3D se desmonta em componentes separados e volta a se montar.",
-    "implementation": "Separe meshes nomeadas de modelo autorizado, interpole a posição de repouso por vetores de explosão e controle via slider/scroll; preserve câmera.",
-    "validation": "Teste montagem exata e modalidade estática.",
-    "prompt": "# EXPLODED VIEW — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nModelo 3D se desmonta em componentes separados e volta a se montar.\n\n## Implementação específica\nSepare meshes nomeadas de modelo autorizado, interpole a posição de repouso por vetores de explosão e controle via slider/scroll; preserve câmera.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste montagem exata e modalidade estática.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Jelly-Scroll",
-    "name": "Jelly Scroll",
-    "category": "Animação",
-    "objective": "Conteúdo deforma suavemente em função da velocidade da rolagem.",
-    "implementation": "Estime scroll velocity em RAF, filtre e aplique skew/scale leve a wrappers decorativos, faça retorno amortecido; não altere rolagem nativa.",
-    "validation": "Teste scroll rápido, toque e ausência de enjoo.",
-    "prompt": "# JELLY SCROLL — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nConteúdo deforma suavemente em função da velocidade da rolagem.\n\n## Implementação específica\nEstime scroll velocity em RAF, filtre e aplique skew/scale leve a wrappers decorativos, faça retorno amortecido; não altere rolagem nativa.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste scroll rápido, toque e ausência de enjoo.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Scroll-Road-Journey",
-    "name": "Scroll Road Journey",
-    "category": "3D",
-    "objective": "Página em perspectiva vira percurso visual que avança por rolagem.",
-    "implementation": "Mapeie scroll normalizado a câmera ou translateZ de segmentos de estrada original; mantenha texto acessível fora de canvas.",
-    "validation": "Teste progressão reversível, resize e fallback plano.",
-    "prompt": "# SCROLL ROAD JOURNEY — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nPágina em perspectiva vira percurso visual que avança por rolagem.\n\n## Implementação específica\nMapeie scroll normalizado a câmera ou translateZ de segmentos de estrada original; mantenha texto acessível fora de canvas.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste progressão reversível, resize e fallback plano.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Flavor-Spin",
-    "name": "Flavor Spin",
-    "category": "Apresentação",
-    "objective": "Produto gira e muda de variante visual durante a rolagem.",
-    "implementation": "Mapeie progresso da seção a rotação de modelo próprio ou sequência de imagens; interpolar fundo e dados por variante, não usar identidades alheias.",
-    "validation": "Teste seleção direta de variante, imagens e scroll reverso.",
-    "prompt": "# FLAVOR SPIN — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nProduto gira e muda de variante visual durante a rolagem.\n\n## Implementação específica\nMapeie progresso da seção a rotação de modelo próprio ou sequência de imagens; interpolar fundo e dados por variante, não usar identidades alheias.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste seleção direta de variante, imagens e scroll reverso.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Photo-Tunnel",
-    "name": "Photo Tunnel",
-    "category": "3D",
-    "objective": "Galeria de fotos em túnel tridimensional com navegação em profundidade.",
-    "implementation": "Distribua imagens autorizadas em anéis de planos na geometria cilíndrica, anime câmera no eixo e carregue texturas sob demanda.",
-    "validation": "Teste alternativa em grade e memória de texturas.",
-    "prompt": "# PHOTO TUNNEL — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nGaleria de fotos em túnel tridimensional com navegação em profundidade.\n\n## Implementação específica\nDistribua imagens autorizadas em anéis de planos na geometria cilíndrica, anime câmera no eixo e carregue texturas sob demanda.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste alternativa em grade e memória de texturas.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Spiral-Gallery",
-    "name": "Spiral Gallery",
-    "category": "3D",
-    "objective": "Cartões de imagens em hélice tridimensional rotativa.",
-    "implementation": "Posicione cartões em hélice via seno/cosseno e altura, controle giro por drag/scroll e inércia limitada; ofereça grade e botões.",
-    "validation": "Teste seleção por teclado, toque e redução de movimento.",
-    "prompt": "# SPIRAL GALLERY — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCartões de imagens em hélice tridimensional rotativa.\n\n## Implementação específica\nPosicione cartões em hélice via seno/cosseno e altura, controle giro por drag/scroll e inércia limitada; ofereça grade e botões.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste seleção por teclado, toque e redução de movimento.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Letter-Portal",
-    "name": "Letter Portal",
-    "category": "Tipografia",
-    "objective": "Zoom dentro de uma letra usada como máscara para revelar uma cena.",
-    "implementation": "Use máscara SVG/texto original com imagem própria por baixo, anime escala e alinhamento do recorte por scroll, finalize na imagem aberta.",
-    "validation": "Teste legibilidade, redimensionamento e sequência reversível.",
-    "prompt": "# LETTER PORTAL — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nZoom dentro de uma letra usada como máscara para revelar uma cena.\n\n## Implementação específica\nUse máscara SVG/texto original com imagem própria por baixo, anime escala e alinhamento do recorte por scroll, finalize na imagem aberta.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste legibilidade, redimensionamento e sequência reversível.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Liquid-Glass-Controls",
-    "name": "Liquid Glass Controls",
-    "category": "Design",
-    "objective": "Controles de vidro líquido com refração simulada, reflexo e transparência.",
-    "implementation": "Crie identidade própria em barras, menus, botões e slider; use backdrop-filter, highlights, borda e deformação leve opcional via SVG/Canvas. Em React Native, avalie biblioteca expo-glass-effect compatível e fallback; web não depende dela.",
-    "validation": "Teste contraste sobre fundos variados, toque, fallback sem blur e desempenho.",
-    "prompt": "# LIQUID GLASS CONTROLS — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nControles de vidro líquido com refração simulada, reflexo e transparência.\n\n## Implementação específica\nCrie identidade própria em barras, menus, botões e slider; use backdrop-filter, highlights, borda e deformação leve opcional via SVG/Canvas. Em React Native, avalie biblioteca expo-glass-effect compatível e fallback; web não depende dela.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste contraste sobre fundos variados, toque, fallback sem blur e desempenho.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Icon-Menu-Close",
-    "name": "Icon Menu to Close",
-    "category": "Interação",
-    "objective": "Ícone de menu de três linhas que se transforma em X quando aberto.",
-    "implementation": "Use três traços SVG com transform-origin central; gire os externos em ±45°, desloque-os ao centro e reduza a opacidade do central. Sincronize aria-expanded com o menu real.",
-    "validation": "Abra e feche rapidamente, por teclado e toque; confira foco e estado.",
-    "prompt": "# ICON MENU TO CLOSE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nÍcone de menu de três linhas que se transforma em X quando aberto.\n\n## Implementação específica\nUse três traços SVG com transform-origin central; gire os externos em ±45°, desloque-os ao centro e reduza a opacidade do central. Sincronize aria-expanded com o menu real.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nUse duração de 160–350 ms para transições, easing suave e tokens existentes; permita desativar animação. Preserve área de toque de pelo menos 44 × 44 px quando possível. Não use hover como único acionador.\n\n## Critérios de aceitação\n- Abra e feche rapidamente, por teclado e toque; confira foco e estado.\n- O estado gráfico acompanha o resultado da ação real e funciona sem animações.\n- Mantenha rótulos acessíveis e foco visível; ícones decorativos devem ser aria-hidden.\n- Verifique console, build, teclado, toque e movimento reduzido; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual e informe arquivos alterados, personalização e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Icon-Play-Pause",
-    "name": "Icon Play to Pause",
-    "category": "Interação",
-    "objective": "Triângulo de reprodução se transforma em duas barras de pausa.",
-    "implementation": "Use paths SVG compatíveis ou duas formas com transições de escala, rotação e opacidade; acompanhe eventos play/pause/ended reais da mídia.",
-    "validation": "Teste autoplay bloqueado, fim de mídia e alternância rápida.",
-    "prompt": "# ICON PLAY TO PAUSE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nTriângulo de reprodução se transforma em duas barras de pausa.\n\n## Implementação específica\nUse paths SVG compatíveis ou duas formas com transições de escala, rotação e opacidade; acompanhe eventos play/pause/ended reais da mídia.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nUse duração de 160–350 ms para transições, easing suave e tokens existentes; permita desativar animação. Preserve área de toque de pelo menos 44 × 44 px quando possível. Não use hover como único acionador.\n\n## Critérios de aceitação\n- Teste autoplay bloqueado, fim de mídia e alternância rápida.\n- O estado gráfico acompanha o resultado da ação real e funciona sem animações.\n- Mantenha rótulos acessíveis e foco visível; ícones decorativos devem ser aria-hidden.\n- Verifique console, build, teclado, toque e movimento reduzido; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual e informe arquivos alterados, personalização e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Icon-Add-to-List",
-    "name": "Icon Add to List",
-    "category": "Interação",
-    "objective": "Ícone de mais se transforma em confirmação de item adicionado.",
-    "implementation": "Anime os dois traços do + para um check e aplique breve realce após inclusão bem-sucedida; use aria-pressed somente se a ação for reversível.",
-    "validation": "Teste inclusão, remoção e falha sem exibir sucesso falso.",
-    "prompt": "# ICON ADD TO LIST — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nÍcone de mais se transforma em confirmação de item adicionado.\n\n## Implementação específica\nAnime os dois traços do + para um check e aplique breve realce após inclusão bem-sucedida; use aria-pressed somente se a ação for reversível.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nUse duração de 160–350 ms para transições, easing suave e tokens existentes; permita desativar animação. Preserve área de toque de pelo menos 44 × 44 px quando possível. Não use hover como único acionador.\n\n## Critérios de aceitação\n- Teste inclusão, remoção e falha sem exibir sucesso falso.\n- O estado gráfico acompanha o resultado da ação real e funciona sem animações.\n- Mantenha rótulos acessíveis e foco visível; ícones decorativos devem ser aria-hidden.\n- Verifique console, build, teclado, toque e movimento reduzido; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual e informe arquivos alterados, personalização e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Icon-Copy-Feedback",
-    "name": "Icon Copy Feedback",
-    "category": "Interação",
-    "objective": "Ícone de copiar vira um check após copiar ao clipboard.",
-    "implementation": "Use duas formas de documentos, desloque a sobreposta e anime o check com stroke-dashoffset após a Promise de navigator.clipboard.writeText resolver; trate erro ou indisponibilidade.",
-    "validation": "Teste clipboard negado, cópia repetida e retorno ao estado inicial.",
-    "prompt": "# ICON COPY FEEDBACK — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nÍcone de copiar vira um check após copiar ao clipboard.\n\n## Implementação específica\nUse duas formas de documentos, desloque a sobreposta e anime o check com stroke-dashoffset após a Promise de navigator.clipboard.writeText resolver; trate erro ou indisponibilidade.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nUse duração de 160–350 ms para transições, easing suave e tokens existentes; permita desativar animação. Preserve área de toque de pelo menos 44 × 44 px quando possível. Não use hover como único acionador.\n\n## Critérios de aceitação\n- Teste clipboard negado, cópia repetida e retorno ao estado inicial.\n- O estado gráfico acompanha o resultado da ação real e funciona sem animações.\n- Mantenha rótulos acessíveis e foco visível; ícones decorativos devem ser aria-hidden.\n- Verifique console, build, teclado, toque e movimento reduzido; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual e informe arquivos alterados, personalização e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Icon-Download-Feedback",
-    "name": "Icon Download Feedback",
-    "category": "Interação",
-    "objective": "Seta de download desce e vira sinal de conclusão.",
-    "implementation": "Anime a seta para a bandeja e o check após conclusão verificável; para downloads nativos sem confirmação, rotule como iniciado e não como concluído.",
-    "validation": "Teste download iniciado, falha de rede, cancelamento e downloads grandes.",
-    "prompt": "# ICON DOWNLOAD FEEDBACK — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nSeta de download desce e vira sinal de conclusão.\n\n## Implementação específica\nAnime a seta para a bandeja e o check após conclusão verificável; para downloads nativos sem confirmação, rotule como iniciado e não como concluído.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nUse duração de 160–350 ms para transições, easing suave e tokens existentes; permita desativar animação. Preserve área de toque de pelo menos 44 × 44 px quando possível. Não use hover como único acionador.\n\n## Critérios de aceitação\n- Teste download iniciado, falha de rede, cancelamento e downloads grandes.\n- O estado gráfico acompanha o resultado da ação real e funciona sem animações.\n- Mantenha rótulos acessíveis e foco visível; ícones decorativos devem ser aria-hidden.\n- Verifique console, build, teclado, toque e movimento reduzido; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual e informe arquivos alterados, personalização e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Icon-Send-Feedback",
-    "name": "Icon Send Feedback",
-    "category": "Interação",
-    "objective": "Ícone de avião de papel sai do botão e dá lugar a uma confirmação.",
-    "implementation": "Anime translate/rotate/opacity do avião SVG; use estado pending e check somente após envio confirmado pelo backend, com erro e retry acessíveis.",
-    "validation": "Teste envio lento, falha, clique duplicado e sucesso.",
-    "prompt": "# ICON SEND FEEDBACK — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nÍcone de avião de papel sai do botão e dá lugar a uma confirmação.\n\n## Implementação específica\nAnime translate/rotate/opacity do avião SVG; use estado pending e check somente após envio confirmado pelo backend, com erro e retry acessíveis.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nUse duração de 160–350 ms para transições, easing suave e tokens existentes; permita desativar animação. Preserve área de toque de pelo menos 44 × 44 px quando possível. Não use hover como único acionador.\n\n## Critérios de aceitação\n- Teste envio lento, falha, clique duplicado e sucesso.\n- O estado gráfico acompanha o resultado da ação real e funciona sem animações.\n- Mantenha rótulos acessíveis e foco visível; ícones decorativos devem ser aria-hidden.\n- Verifique console, build, teclado, toque e movimento reduzido; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual e informe arquivos alterados, personalização e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Icon-Pin-Toggle",
-    "name": "Icon Pin Toggle",
-    "category": "Interação",
-    "objective": "Alfinete inclinado gira até a posição vertical ao fixar.",
-    "implementation": "Use uma forma de alfinete original e transforme rotação/translação em torno do centro; altere preenchimento e aria-pressed com a persistência real.",
-    "validation": "Teste fixar/desafixar, falha de persistência e navegação por teclado.",
-    "prompt": "# ICON PIN TOGGLE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nAlfinete inclinado gira até a posição vertical ao fixar.\n\n## Implementação específica\nUse uma forma de alfinete original e transforme rotação/translação em torno do centro; altere preenchimento e aria-pressed com a persistência real.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nUse duração de 160–350 ms para transições, easing suave e tokens existentes; permita desativar animação. Preserve área de toque de pelo menos 44 × 44 px quando possível. Não use hover como único acionador.\n\n## Critérios de aceitação\n- Teste fixar/desafixar, falha de persistência e navegação por teclado.\n- O estado gráfico acompanha o resultado da ação real e funciona sem animações.\n- Mantenha rótulos acessíveis e foco visível; ícones decorativos devem ser aria-hidden.\n- Verifique console, build, teclado, toque e movimento reduzido; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual e informe arquivos alterados, personalização e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Icon-Bookmark-Toggle",
-    "name": "Icon Bookmark Toggle",
-    "category": "Interação",
-    "objective": "Marcador de favoritos muda de contorno a preenchido com pulso breve.",
-    "implementation": "Anime preenchimento/stroke de bookmark SVG e escala 1→1,08→1; partículas decorativas opcionais com limite. Sincronize aria-pressed com favoritos reais.",
-    "validation": "Teste salvar/remover, erros e movimento reduzido.",
-    "prompt": "# ICON BOOKMARK TOGGLE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nMarcador de favoritos muda de contorno a preenchido com pulso breve.\n\n## Implementação específica\nAnime preenchimento/stroke de bookmark SVG e escala 1→1,08→1; partículas decorativas opcionais com limite. Sincronize aria-pressed com favoritos reais.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nUse duração de 160–350 ms para transições, easing suave e tokens existentes; permita desativar animação. Preserve área de toque de pelo menos 44 × 44 px quando possível. Não use hover como único acionador.\n\n## Critérios de aceitação\n- Teste salvar/remover, erros e movimento reduzido.\n- O estado gráfico acompanha o resultado da ação real e funciona sem animações.\n- Mantenha rótulos acessíveis e foco visível; ícones decorativos devem ser aria-hidden.\n- Verifique console, build, teclado, toque e movimento reduzido; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual e informe arquivos alterados, personalização e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Icon-Delete-Feedback",
-    "name": "Icon Delete Feedback",
-    "category": "Interação",
-    "objective": "Tampa de lixeira levanta e o botão recebe feedback de remoção.",
-    "implementation": "Separe tampa e corpo SVG, anime rotação da tampa, e exiba realce de perigo no estado de confirmação. Em ações destrutivas ofereça confirmação ou desfazer, e feedback após resultado real.",
-    "validation": "Teste cancelamento, erro, desfazer e confirmação por teclado.",
-    "prompt": "# ICON DELETE FEEDBACK — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nTampa de lixeira levanta e o botão recebe feedback de remoção.\n\n## Implementação específica\nSepare tampa e corpo SVG, anime rotação da tampa, e exiba realce de perigo no estado de confirmação. Em ações destrutivas ofereça confirmação ou desfazer, e feedback após resultado real.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nUse duração de 160–350 ms para transições, easing suave e tokens existentes; permita desativar animação. Preserve área de toque de pelo menos 44 × 44 px quando possível. Não use hover como único acionador.\n\n## Critérios de aceitação\n- Teste cancelamento, erro, desfazer e confirmação por teclado.\n- O estado gráfico acompanha o resultado da ação real e funciona sem animações.\n- Mantenha rótulos acessíveis e foco visível; ícones decorativos devem ser aria-hidden.\n- Verifique console, build, teclado, toque e movimento reduzido; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual e informe arquivos alterados, personalização e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Icon-Refresh-Spin",
-    "name": "Icon Refresh Spin",
-    "category": "Interação",
-    "objective": "Setas circulares giram durante uma atualização.",
-    "implementation": "Use glyph de duas setas e transform rotate no contêiner. Inicie loop enquanto a requisição está pendente, encerre no finally; preserve rótulo e status acessível.",
-    "validation": "Teste resposta lenta, erro, cancelamento e clique repetido.",
-    "prompt": "# ICON REFRESH SPIN — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nSetas circulares giram durante uma atualização.\n\n## Implementação específica\nUse glyph de duas setas e transform rotate no contêiner. Inicie loop enquanto a requisição está pendente, encerre no finally; preserve rótulo e status acessível.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nUse duração de 160–350 ms para transições, easing suave e tokens existentes; permita desativar animação. Preserve área de toque de pelo menos 44 × 44 px quando possível. Não use hover como único acionador.\n\n## Critérios de aceitação\n- Teste resposta lenta, erro, cancelamento e clique repetido.\n- O estado gráfico acompanha o resultado da ação real e funciona sem animações.\n- Mantenha rótulos acessíveis e foco visível; ícones decorativos devem ser aria-hidden.\n- Verifique console, build, teclado, toque e movimento reduzido; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual e informe arquivos alterados, personalização e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Icon-Mute-Toggle",
-    "name": "Icon Mute Toggle",
-    "category": "Interação",
-    "objective": "Microfone ganha traço diagonal animado ao silenciar.",
-    "implementation": "Desenhe ícone original em SVG e anime stroke-dashoffset no traço de mute; sincronize com muted/track.enabled real, sem acionar microfone sem consentimento.",
-    "validation": "Teste sem permissão, alternância e mudança externa do status.",
-    "prompt": "# ICON MUTE TOGGLE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nMicrofone ganha traço diagonal animado ao silenciar.\n\n## Implementação específica\nDesenhe ícone original em SVG e anime stroke-dashoffset no traço de mute; sincronize com muted/track.enabled real, sem acionar microfone sem consentimento.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nUse duração de 160–350 ms para transições, easing suave e tokens existentes; permita desativar animação. Preserve área de toque de pelo menos 44 × 44 px quando possível. Não use hover como único acionador.\n\n## Critérios de aceitação\n- Teste sem permissão, alternância e mudança externa do status.\n- O estado gráfico acompanha o resultado da ação real e funciona sem animações.\n- Mantenha rótulos acessíveis e foco visível; ícones decorativos devem ser aria-hidden.\n- Verifique console, build, teclado, toque e movimento reduzido; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual e informe arquivos alterados, personalização e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-  },
-  {
-    "id": "Icon-Visibility-Toggle",
-    "name": "Icon Show to Hide",
-    "category": "Interação",
-    "objective": "Ícone de olho aberto transita para pálpebra fechada.",
-    "implementation": "Interpole curvas SVG superiores e inferiores, reduza escala da pupila e anime cílios opcionais. Vincule ao estado real de visibilidade; em senhas preserve seleção e não revele automaticamente.",
-    "validation": "Teste ocultar/mostrar por teclado, toque e estado inicial seguro.",
-    "prompt": "# ICON SHOW TO HIDE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nÍcone de olho aberto transita para pálpebra fechada.\n\n## Implementação específica\nInterpole curvas SVG superiores e inferiores, reduza escala da pupila e anime cílios opcionais. Vincule ao estado real de visibilidade; em senhas preserve seleção e não revele automaticamente.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nUse duração de 160–350 ms para transições, easing suave e tokens existentes; permita desativar animação. Preserve área de toque de pelo menos 44 × 44 px quando possível. Não use hover como único acionador.\n\n## Critérios de aceitação\n- Teste ocultar/mostrar por teclado, toque e estado inicial seguro.\n- O estado gráfico acompanha o resultado da ação real e funciona sem animações.\n- Mantenha rótulos acessíveis e foco visível; ícones decorativos devem ser aria-hidden.\n- Verifique console, build, teclado, toque e movimento reduzido; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual e informe arquivos alterados, personalização e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
+// Scroll Reveal • <div data-scroll-reveal><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((x) => x.isIntersecting)) {
+        observer.disconnect();
+        animate(el, { opacity: [0, 1], translate: ["0 28px", "0 0"] });
+      }
+    });
+    observer.observe(el);
   }
-];
-const common = "1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.";
-function list() { return effects.map(({id,name,category}) => ({id,name,category})); }
-function get(id) { return effects.find(e => e.id.toLowerCase() === String(id).toLowerCase()) || null; }
-function createPrompt(ids, projectContext = "") {
-  if (!Array.isArray(ids) || !ids.length) throw new TypeError("Informe uma lista de IDs.");
-  const selected = [...new Set(ids.map(id => String(id).toLowerCase()))].map(id => {
-    const effect = get(id);
-    if (!effect) throw new Error("Efeito desconhecido: " + id);
-    return effect;
-  });
-  return ["Implemente os efeitos selecionados no projeto atual; evite concorrência entre animações e preserve funcionalidades existentes.", "Contexto: " + String(projectContext), common, ...selected.map(e => [e.name, e.objective, e.implementation, "Teste: " + e.validation].join("\n"))].join("\n\n");
+  function mount() {
+    for (const el of document.querySelectorAll("[data-scroll-reveal]")) {
+      const mounted = Symbol.for("syntex.Scroll-Reveal");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Stagger • <div data-stagger><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((x) => x.isIntersecting)) {
+        observer.disconnect();
+        items.forEach((item, i) =>
+          animate(
+            item,
+            { opacity: [0, 1], translate: ["0 20px", "0 0"] },
+            460,
+            { delay: Math.min(i * 65, 350), fill: "backwards" },
+          ),
+        );
+      }
+    });
+    observer.observe(el);
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-stagger]")) {
+      const mounted = Symbol.for("syntex.Stagger");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Morphing • <div data-morphing><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    animate(
+      el,
+      { borderRadius: ["8% 52%", "50% 18%"], rotate: ["0deg", "12deg"] },
+      2000,
+      { iterations: Infinity, direction: "alternate" },
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-morphing]")) {
+      const mounted = Symbol.for("syntex.Morphing");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Parallax • <div data-parallax><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function update() {
+      const box = el.getBoundingClientRect(),
+        p = Math.max(
+          0,
+          Math.min(1, (innerHeight - box.top) / (innerHeight + box.height)),
+        );
+      if (!reduce)
+        items.forEach(
+          (a, i) =>
+            (a.style.translate = "0 " + (p - 0.5) * (i + 1) * 25 + "px"),
+        );
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-parallax]")) {
+      const mounted = Symbol.for("syntex.Parallax");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Particle Animation • <div data-particle-animation><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const c = make(
+      "canvas",
+      "position:absolute;inset:0;width:100%;height:100%;pointer-events:none",
+    );
+    c.width = 800;
+    c.height = 400;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = getComputedStyle(el).color;
+    function wave(t) {
+      ctx.clearRect(0, 0, 800, 400);
+      for (let i = 0; i < 200; i++) {
+        let x = (i % 50) * 16,
+          y =
+            200 +
+            65 * Math.sin(x / 100 + t / 900 + i / 50) +
+            Math.floor(i / 50) * 19;
+        ctx.beginPath();
+        ctx.arc(x, y, 1 + (i % 3), 0, 7);
+        ctx.fill();
+      }
+      if (!reduce && el.isConnected) requestAnimationFrame(wave);
+    }
+    wave(0);
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-particle-animation]")) {
+      const mounted = Symbol.for("syntex.Particle-Animation");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// 3D Web Animation • <div data-3d-web-animation><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cube = make(
+      "div",
+      "margin:50px auto;width:96px;height:96px;transform-style:preserve-3d;transform:rotateX(-25deg) rotateY(30deg)",
+    );
+    for (let i = 0; i < 6; i++)
+      cube.append(
+        Object.assign(document.createElement("div"), {
+          style:
+            "position:absolute;inset:0;border:1px solid currentColor;background:color-mix(in srgb,currentColor 18%,transparent);transform:rotate" +
+            (i < 4 ? "Y(" + 90 * i : "X(" + (i === 4 ? 90 : -90)) +
+            "deg) translateZ(48px)",
+        }),
+      );
+    animate(
+      cube,
+      {
+        transform: [
+          "rotateX(-25deg) rotateY(30deg)",
+          "rotateX(335deg) rotateY(390deg)",
+        ],
+      },
+      9500,
+      { iterations: Infinity, easing: "linear" },
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-3d-web-animation]")) {
+      const mounted = Symbol.for("syntex.3D-Web-Animation");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Animated Preloader • <div data-animated-preloader>SYNTEX</div>
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hide = () => {
+      animate(el, { opacity: [1, 0] }, 300);
+      setTimeout(() => (el.hidden = true), reduce ? 0 : 300);
+    };
+    if (document.readyState === "complete") hide();
+    else window.addEventListener("load", hide, { once: true });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-animated-preloader]")) {
+      const mounted = Symbol.for("syntex.Animated-Preloader");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Neon Glow • <div data-neon-glow><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    animate(
+      el,
+      { boxShadow: ["0 0 4px currentColor", "0 0 20px currentColor"] },
+      2000,
+      { iterations: Infinity, direction: "alternate" },
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-neon-glow]")) {
+      const mounted = Symbol.for("syntex.Neon-Glow");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Bloom • <div data-bloom><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+// Aplique a uma camada emissiva isolada. Esta versão usa filtros CSS.
+(() => {
+  "use strict";
+  function init(el) {
+    el.style.filter =
+      "drop-shadow(0 0 4px currentColor) drop-shadow(0 0 16px color-mix(in srgb,currentColor 45%,transparent))";
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-bloom]")) {
+      const mounted = Symbol.for("syntex.Bloom");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Holographic Effect • <div data-holographic-effect><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    el.addEventListener("pointermove", (event) => {
+      const b = el.getBoundingClientRect(),
+        x = (event.clientX - b.left) / b.width - 0.5,
+        y = (event.clientY - b.top) / b.height - 0.5;
+      el.style.backgroundImage =
+        "linear-gradient(" +
+        (x * 180 + 90) +
+        "deg,#87ffff55,#ff77de88,#faff8888,#93c5fd77)";
+    });
+    el.addEventListener("pointerleave", () => {});
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-holographic-effect]")) {
+      const mounted = Symbol.for("syntex.Holographic-Effect");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Glassmorphism • <div data-glassmorphism><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    Object.assign(el.style, {
+      backdropFilter: "blur(16px) saturate(155%)",
+      background: "linear-gradient(135deg,#ffffff50,#ffffff12)",
+      boxShadow: "inset 0 1px 2px #fffa,0 10px 28px #0002",
+      borderRadius: "18px",
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-glassmorphism]")) {
+      const mounted = Symbol.for("syntex.Glassmorphism");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Pixel Grid • <div data-pixel-grid><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    el.style.backgroundImage =
+      "linear-gradient(#0003 1px,transparent 1px),linear-gradient(90deg,#0003 1px,transparent 1px),radial-gradient(circle,currentColor 1px,transparent 2px)";
+    el.style.backgroundSize = "16px 16px";
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-pixel-grid]")) {
+      const mounted = Symbol.for("syntex.Pixel-Grid");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Animated Data Visualization • <div data-animated-data-visualization><span data-value="65">65%</span><span data-value="90">90%</span></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((x) => x.isIntersecting)) {
+        observer.disconnect();
+        items.forEach((a) => {
+          a.style.display = "block";
+          a.style.width =
+            Math.max(0, Math.min(100, Number(a.dataset.value))) + "%";
+          a.style.borderBottom = "6px solid currentColor";
+          a.style.transformOrigin = "left";
+          animate(a, { scale: ["0 1", "1 1"] }, 800);
+        });
+      }
+    });
+    observer.observe(el);
+  }
+  function mount() {
+    for (const el of document.querySelectorAll(
+      "[data-animated-data-visualization]",
+    )) {
+      const mounted = Symbol.for("syntex.Animated-Data-Visualization");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Curved Carousel • <div data-curved-carousel><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    Object.assign(el.style, {
+      display: "flex",
+      overflowX: "auto",
+      paddingBlock: "40px",
+      gap: "1rem",
+      scrollSnapType: "x mandatory",
+    });
+    function curve() {
+      const b = el.getBoundingClientRect();
+      items.forEach((a) => {
+        a.style.flex = "0 0 40%";
+        a.style.scrollSnapAlign = "center";
+        const r = a.getBoundingClientRect(),
+          x = Math.max(
+            -1,
+            Math.min(1, ((r.left + r.width / 2 - b.left) / b.width) * 2 - 1),
+          );
+        a.style.transform =
+          "translateY(" + x * x * 30 + "px) rotate(" + x * 9 + "deg)";
+      });
+    }
+    el.addEventListener("scroll", curve);
+    curve();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-curved-carousel]")) {
+      const mounted = Symbol.for("syntex.Curved-Carousel");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Kinetic Typography • <div data-kinetic-typography><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    animate(
+      el,
+      {
+        letterSpacing: ["0em", ".09em"],
+        transform: ["skewX(-5deg)", "skewX(5deg)"],
+      },
+      2000,
+      { iterations: Infinity, direction: "alternate" },
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-kinetic-typography]")) {
+      const mounted = Symbol.for("syntex.Kinetic-Typography");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Text Reveal • <div data-text-reveal><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((x) => x.isIntersecting)) {
+        observer.disconnect();
+        animate(el, { clipPath: ["inset(100% 0 0)", "inset(0 0 0)"] });
+      }
+    });
+    observer.observe(el);
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-text-reveal]")) {
+      const mounted = Symbol.for("syntex.Text-Reveal");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Text Scramble • <h2 data-text-scramble>SYNTEX</h2>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || items.length) return;
+    const original = el.textContent;
+    let n = 0;
+    const timer = setInterval(() => {
+      el.textContent = Array.from(original, (c, i) =>
+        i < n || /\s/.test(c)
+          ? c
+          : String.fromCharCode(65 + Math.random() * 26),
+      ).join("");
+      if (n++ >= original.length || !el.isConnected) {
+        clearInterval(timer);
+        el.textContent = original;
+      }
+    }, 35);
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-text-scramble]")) {
+      const mounted = Symbol.for("syntex.Text-Scramble");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Text Morphing • <div data-text-morphing><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !items.length) return;
+    let i = 0;
+    function change() {
+      items.forEach((a, j) => (a.hidden = i !== j));
+      animate(items[i], { filter: ["blur(10px)", "blur(0)"], opacity: [0, 1] });
+      i = (i + 1) % items.length;
+      if (el.isConnected) setTimeout(change, 2400);
+    }
+    change();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-text-morphing]")) {
+      const mounted = Symbol.for("syntex.Text-Morphing");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Magnetic Buttons • <div data-magnetic-buttons><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.addEventListener("pointermove", (event) => {
+      const b = el.getBoundingClientRect(),
+        x = (event.clientX - b.left) / b.width - 0.5,
+        y = (event.clientY - b.top) / b.height - 0.5;
+      if (!reduce && event.pointerType !== "touch")
+        el.style.translate = x * 14 + "px " + y * 12 + "px";
+    });
+    el.addEventListener("pointerleave", () => {
+      el.style.translate = "";
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-magnetic-buttons]")) {
+      const mounted = Symbol.for("syntex.Magnetic-Buttons");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Animated Buttons • <button data-animated-buttons>Salvar</button>
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.addEventListener("pointerenter", () =>
+      animate(el, { translate: ["0 0", "0 -3px", "0 0"] }),
+    );
+    el.addEventListener("click", () => {
+      animate(el, { scale: [1, 0.91, 1.05, 1] }, 320);
+    });
+    new MutationObserver(() => {
+      animate(el, { scale: [1, 0.91, 1.05, 1] }, 320);
+    }).observe(el, { attributes: true, attributeFilter: ["aria-busy"] });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-animated-buttons]")) {
+      const mounted = Symbol.for("syntex.Animated-Buttons");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Animated Toggles • <button type="button" data-animated-toggles aria-label="Alternar"></button>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const knob = make(
+      "span",
+      "display:inline-block;width:18px;height:18px;background:currentColor;border-radius:50%;vertical-align:middle",
+    );
+    Object.assign(el.style, {
+      width: "52px",
+      padding: "4px",
+      textAlign: "left",
+      borderRadius: "24px",
+    });
+    function render(on) {
+      el.setAttribute("aria-pressed", String(on));
+      knob.style.translate = on ? "20px" : "0";
+      el.style.backgroundColor = on ? "#22c98c" : "#999";
+      animate(knob, { opacity: [0.3, 1] }, 200);
+    }
+    render(el.getAttribute("aria-pressed") === "true");
+    el.addEventListener("click", () =>
+      render(el.getAttribute("aria-pressed") !== "true"),
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-animated-toggles]")) {
+      const mounted = Symbol.for("syntex.Animated-Toggles");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Microinteractions • <div data-microinteractions><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.addEventListener("click", () => {
+      animate(el, { scale: [1, 0.91, 1.05, 1] }, 320);
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-microinteractions]")) {
+      const mounted = Symbol.for("syntex.Microinteractions");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Floating Glass Navbar • <div data-floating-navbar><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    Object.assign(el.style, {
+      backdropFilter: "blur(16px) saturate(155%)",
+      background: "linear-gradient(135deg,#ffffff50,#ffffff12)",
+      boxShadow: "inset 0 1px 2px #fffa,0 10px 28px #0002",
+      borderRadius: "18px",
+    });
+    Object.assign(el.style, {
+      position: "sticky",
+      top: "12px",
+      zIndex: 10,
+      marginInline: "auto",
+      width: "fit-content",
+      padding: "12px 24px",
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-floating-navbar]")) {
+      const mounted = Symbol.for("syntex.Floating-Navbar");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Page Transitions • <div data-page-transitions><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+// Para repetir, use elemento.dispatchEvent(new Event('transition-in')).
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.addEventListener("pageshow", () =>
+      animate(el, { opacity: [0, 1], translate: ["0 12px", "0 0"] }),
+    );
+    el.addEventListener("transition-in", () =>
+      animate(el, { opacity: [0, 1] }),
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-page-transitions]")) {
+      const mounted = Symbol.for("syntex.Page-Transitions");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Smooth Scrolling • <html data-smooth-scrolling>
+(() => {
+  "use strict";
+  function init(el) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.style.scrollBehavior = reduce ? "auto" : "smooth";
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-smooth-scrolling]")) {
+      const mounted = Symbol.for("syntex.Smooth-Scrolling");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Animated Mesh Gradients • <div data-mesh-gradients><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.style.backgroundImage =
+      "radial-gradient(ellipse at 35% 40%,#946aff,transparent 45%),radial-gradient(ellipse at 65% 60%,#33dec9,transparent 50%)";
+    el.style.backgroundSize = "180% 180%";
+    animate(el, { backgroundPosition: ["0% 0%", "100% 100%"] }, 7000, {
+      iterations: Infinity,
+      direction: "alternate",
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-mesh-gradients]")) {
+      const mounted = Symbol.for("syntex.Mesh-Gradients");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// 3D Cards • <div data-3d-cards><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.addEventListener("pointermove", (event) => {
+      const b = el.getBoundingClientRect(),
+        x = (event.clientX - b.left) / b.width - 0.5,
+        y = (event.clientY - b.top) / b.height - 0.5;
+      if (!reduce)
+        el.style.transform =
+          "perspective(700px) rotateX(" +
+          -y * 20 +
+          "deg) rotateY(" +
+          x * 20 +
+          "deg)";
+    });
+    el.addEventListener("pointerleave", () => {
+      el.style.transform = "";
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-3d-cards]")) {
+      const mounted = Symbol.for("syntex.3D-Cards");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Interactive Background • <div data-interactive-background><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    el.addEventListener("pointermove", (event) => {
+      const b = el.getBoundingClientRect(),
+        x = (event.clientX - b.left) / b.width - 0.5,
+        y = (event.clientY - b.top) / b.height - 0.5;
+      el.style.backgroundImage =
+        "radial-gradient(circle at " +
+        (50 + x * 100) +
+        "% " +
+        (50 + y * 100) +
+        "%,#42d6ff66,transparent 50%)";
+    });
+    el.addEventListener("pointerleave", () => {
+      el.style.backgroundImage = "";
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll(
+      "[data-interactive-background]",
+    )) {
+      const mounted = Symbol.for("syntex.Interactive-Background");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Bento Grid • <div data-bento-grid><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    Object.assign(el.style, {
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,180px),1fr))",
+      gap: "16px",
+      gridAutoFlow: "dense",
+    });
+    if (items.length) items[0].style.gridRow = "span 2";
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-bento-grid]")) {
+      const mounted = Symbol.for("syntex.Bento-Grid");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Image Comparison Slider • <div data-image-comparison><img src="antes.jpg" alt="Antes"><img src="depois.jpg" alt="Depois"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    if (items.length < 2) return;
+    el.style.display = "grid";
+    items.forEach((a) => {
+      a.style.gridArea = "1/1";
+      a.style.width = "100%";
+    });
+    const range = make("input", "width:100%;grid-area:2/1");
+    range.type = "range";
+    range.setAttribute("aria-label", "Comparação");
+    range.oninput = () =>
+      (items[1].style.clipPath = "inset(0 " + (100 - range.value) + "% 0 0)");
+    range.oninput();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-image-comparison]")) {
+      const mounted = Symbol.for("syntex.Image-Comparison");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Animated Loader • <div data-animated-loader role="status">Carregando </div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ring = make(
+      "span",
+      "display:inline-block;width:1em;height:1em;border:3px solid;border-right-color:transparent;border-radius:50%",
+    );
+    animate(ring, { rotate: ["0deg", "360deg"] }, 800, {
+      iterations: Infinity,
+      easing: "linear",
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-animated-loader]")) {
+      const mounted = Symbol.for("syntex.Animated-Loader");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Diagonal Reveal • <div data-diagonal-reveal><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((x) => x.isIntersecting)) {
+        observer.disconnect();
+        animate(
+          el,
+          {
+            clipPath: [
+              "polygon(0 0,0 0,0 0,0 0)",
+              "polygon(0 0,200% 0,0 200%,0 200%)",
+            ],
+          },
+          900,
+        );
+      }
+    });
+    observer.observe(el);
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-diagonal-reveal]")) {
+      const mounted = Symbol.for("syntex.Diagonal-Reveal");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Product Showcase • <div data-product-showcase><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((x) => x.isIntersecting)) {
+        observer.disconnect();
+        items.forEach((a, i) =>
+          animate(
+            a,
+            { translate: ["0 30px", "0 0"], scale: [0.88, 1], opacity: [0, 1] },
+            700,
+            { delay: i * 100, fill: "backwards" },
+          ),
+        );
+      }
+    });
+    observer.observe(el);
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-product-showcase]")) {
+      const mounted = Symbol.for("syntex.Product-Showcase");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Path Animation • <div data-path-animation><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.style.offsetPath =
+      'path("' + (el.dataset.path || "M 0 40 Q 140 -40 280 40") + '")';
+    animate(el, { offsetDistance: ["0%", "100%"] }, 4200, {
+      iterations: Infinity,
+      direction: "alternate",
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-path-animation]")) {
+      const mounted = Symbol.for("syntex.Path-Animation");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Layered Composition • <div data-layered-composition><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    el.style.display = "grid";
+    items.forEach((a, i) => {
+      a.style.gridArea = "1/1";
+      a.style.translate = i * 12 + "px " + i * 8 + "px";
+      a.style.zIndex = i + 1;
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-layered-composition]")) {
+      const mounted = Symbol.for("syntex.Layered-Composition");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Motion Blur Transition • <div data-motion-blur-transition><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+// Para repetir, use elemento.dispatchEvent(new Event('transition-in')).
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const play = () =>
+      animate(el, {
+        filter: ["blur(10px)", "blur(0)"],
+        translate: ["-50px 0", "0 0"],
+      });
+    play();
+    el.addEventListener("transition-in", play);
+  }
+  function mount() {
+    for (const el of document.querySelectorAll(
+      "[data-motion-blur-transition]",
+    )) {
+      const mounted = Symbol.for("syntex.Motion-Blur-Transition");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Chromatic Aberration • <div data-chromatic-aberration><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+// Para repetir, use elemento.dispatchEvent(new Event('transition-in')).
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const play = () =>
+      animate(el, {
+        filter: [
+          "none",
+          "drop-shadow(-4px 0 red) drop-shadow(4px 0 cyan)",
+          "none",
+        ],
+      });
+    play();
+    el.addEventListener("transition-in", play);
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-chromatic-aberration]")) {
+      const mounted = Symbol.for("syntex.Chromatic-Aberration");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Volumetric Clouds • <div data-volumetric-clouds><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    for (let i = 0; i < 7; i++) {
+      const cloud = make(
+        "span",
+        "position:absolute;width:46%;height:55%;border-radius:50%;background:radial-gradient(ellipse,#fff9,transparent 70%);pointer-events:none;filter:blur(8px);left:" +
+          i * 9 +
+          "%;top:" +
+          (i % 3) * 15 +
+          "%",
+      );
+      animate(
+        cloud,
+        { translate: ["-18% 0", "14% 10%"], scale: [0.9, 1.2] },
+        5400 + i * 600,
+        { iterations: Infinity, direction: "alternate" },
+      );
+    }
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-volumetric-clouds]")) {
+      const mounted = Symbol.for("syntex.Volumetric-Clouds");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Floating Elements • <div data-floating-elements><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    animate(el, { translate: ["0 -6px", "0 6px"] }, 2500, {
+      iterations: Infinity,
+      direction: "alternate",
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-floating-elements]")) {
+      const mounted = Symbol.for("syntex.Floating-Elements");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Distortion Transition • <div data-distortion-transition><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+// Para repetir, use elemento.dispatchEvent(new Event('transition-in')).
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const play = () =>
+      animate(el, {
+        filter: ["blur(6px)", "blur(0)"],
+        transform: ["skewX(16deg) scaleY(.5)", "none"],
+      });
+    play();
+    el.addEventListener("transition-in", play);
+  }
+  function mount() {
+    for (const el of document.querySelectorAll(
+      "[data-distortion-transition]",
+    )) {
+      const mounted = Symbol.for("syntex.Distortion-Transition");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Circuit Flow • <div data-circuit-flow><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.style =
+      "position:absolute;inset:0;width:100%;height:100%;pointer-events:none";
+    el.prepend(svg);
+    function wire() {
+      svg.replaceChildren();
+      let b = el.getBoundingClientRect(),
+        prev;
+      for (const a of items) {
+        let r = a.getBoundingClientRect(),
+          x = r.left - b.left + r.width / 2,
+          y = r.top - b.top + r.height / 2;
+        if (prev) {
+          const path = document.createElementNS(svg.namespaceURI, "path");
+          path.setAttribute(
+            "d",
+            "M" +
+              prev.x +
+              " " +
+              prev.y +
+              " H" +
+              (prev.x + x) / 2 +
+              " V" +
+              y +
+              " H" +
+              x,
+          );
+          path.style = "stroke:currentColor;fill:none;opacity:.25";
+          svg.append(path);
+          const pulse = path.cloneNode();
+          pulse.style.opacity = 1;
+          pulse.style.strokeDasharray = "20 " + path.getTotalLength();
+          svg.append(pulse);
+          animate(
+            pulse,
+            { strokeDashoffset: [20, -path.getTotalLength()] },
+            1900,
+            { iterations: Infinity, easing: "linear" },
+          );
+        }
+        prev = { x, y };
+      }
+    }
+    new ResizeObserver(wire).observe(el);
+    wire();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-circuit-flow]")) {
+      const mounted = Symbol.for("syntex.Circuit-Flow");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+if (document.querySelector('[data-cursor-swarm]')) {
+/*
+ * Swarm Rebuild
+ *
+ * Snapshots the current page into a blueprint (boxes, text blocks, media,
+ * borders, repeated components), blanks the page, then lets a swarm of
+ * multiplayer cursors rebuild it on a canvas: crosshair-drawn rects, typed
+ * text, pen-tool lines, ruler guides with snapping, alt-drag duplicates.
+ *
+ * Injected by background.js; injecting again toggles it off.
+ */
+(() => {
+  "use strict";
+
+  const KEY = "__swarmRebuild";
+  if (window[KEY]) {
+    window[KEY].toggle();
+    return;
+  }
+
+  // ---------------------------------------------------------------- constants
+
+  const NAMES = [
+    "Ada", "Linus", "Grace", "Alan", "Margaret", "Ken", "Barbara", "Dennis",
+    "Radia", "Guido", "Frances", "Bjarne", "Hedy", "Tim", "Katherine", "Edsger",
+    "Joan", "Donald", "Sophie", "Niklaus", "Anita", "Brian", "Mary", "Rob",
+    "Ida", "Yukihiro", "Shafi", "Leslie", "Jean", "Vint", "Lynn", "Bram",
+  ];
+  const COLORS = [
+    "#F24E1E", "#A259FF", "#1ABCFE", "#0ACF83", "#FF7262", "#FFC700",
+    "#9747FF", "#E8467C", "#14AE5C", "#0D99FF", "#FF8A00", "#00B5CE",
+  ];
+  const BLUE = "#0D99FF";
+  const RED = "#F24822";
+  const RULER = 20;
+  const MIN_AGENTS = 8;
+  const MAX_AGENTS = 48;
+  const FLOCK_AGENTS = 36;
+  const INTRO_AGENTS = 18;
+  const MAX_ITEMS = 4000;
+  const MAX_WORLD_H = 40000;
+  const SVGNS = "http://www.w3.org/2000/svg";
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const bump = (it) => {
+    it.v++;
+  };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
+  const f1 = (n) => Math.round(n * 10) / 10;
+
+  function alphaOf(c) {
+    if (!c || c === "transparent") return 0;
+    const slash = c.match(/\/\s*([\d.]+%?)\s*\)/);
+    if (slash) return slash[1].endsWith("%") ? parseFloat(slash[1]) / 100 : parseFloat(slash[1]);
+    const m = c.match(/^rgba\(([^)]+)\)/);
+    if (m) {
+      const p = m[1].split(",");
+      return p.length >= 4 ? parseFloat(p[3]) : 1;
+    }
+    return 1;
+  }
+
+  function intersect(a, b) {
+    if (!a || !b) return null;
+    const l = Math.max(a.l, b.l);
+    const t = Math.max(a.t, b.t);
+    const r = Math.min(a.r, b.r);
+    const bt = Math.min(a.b, b.b);
+    return r > l && bt > t ? { l, t, r, b: bt } : null;
+  }
+
+  const ltrb = (r) => ({ l: r.left, t: r.top, r: r.right, b: r.bottom });
+
+  // ----------------------------------------------------------- cursor shapes
+
+  const ARROW_D =
+    "M4.6 3.9 C4.2 3.1 4.9 2.4 5.7 2.8 L20.6 9.4 C21.5 9.8 21.4 11.1 20.4 11.3 L13.9 12.9 C13.4 13 13 13.4 12.9 13.9 L11.3 20.4 C11.1 21.4 9.8 21.5 9.4 20.6 Z";
+  const HOT = {
+    arrow: [5, 3.5],
+    dup: [5, 3.5],
+    pen: [3, 3],
+    "pen-add": [3, 3],
+    "pen-close": [3, 3],
+    cross: [12, 12],
+    ibeam: [12, 12],
+    ew: [12, 12],
+    ns: [12, 12],
+  };
+
+  function cursorSVG(shape, c) {
+    const st = 'stroke="#fff" stroke-width="1.5" stroke-linejoin="round"';
+    switch (shape) {
+      case "arrow":
+        return `<path d="${ARROW_D}" fill="${c}" ${st}/>`;
+      case "dup":
+        return (
+          `<path d="${ARROW_D}" transform="translate(4 3.5)" fill="#fff" stroke="${c}" stroke-width="1.3" stroke-linejoin="round"/>` +
+          `<path d="${ARROW_D}" fill="${c}" ${st}/>`
+        );
+      case "pen":
+      case "pen-add":
+      case "pen-close": {
+        let s =
+          `<path d="M17.4 10.6 L20.6 13.8 L13.8 20.6 L10.6 17.4 Z" fill="${c}" ${st}/>` +
+          `<path d="M3 3 L13.1 6.3 L17.4 10.6 L10.6 17.4 L6.3 13.1 Z" fill="${c}" ${st}/>` +
+          `<path d="M3.6 3.6 L8.9 8.9" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>` +
+          `<circle cx="10.2" cy="10.2" r="1.75" fill="none" stroke="#fff" stroke-width="1.2"/>`;
+        if (shape === "pen-add")
+          s +=
+            `<g stroke-linecap="round"><path d="M23 19.5 V26.5 M19.5 23 H26.5" stroke="#fff" stroke-width="3.4"/>` +
+            `<path d="M23 19.5 V26.5 M19.5 23 H26.5" stroke="#1E1E1E" stroke-width="1.3"/></g>`;
+        if (shape === "pen-close")
+          s +=
+            `<circle cx="23" cy="23" r="2.8" fill="none" stroke="#fff" stroke-width="3.2"/>` +
+            `<circle cx="23" cy="23" r="2.8" fill="none" stroke="#1E1E1E" stroke-width="1.2"/>`;
+        return s;
+      }
+      case "cross":
+        return (
+          `<g stroke-linecap="round"><path d="M12 3.5 V20.5 M3.5 12 H20.5" stroke="#fff" stroke-width="3.6"/>` +
+          `<path d="M12 3.5 V20.5 M3.5 12 H20.5" stroke="${c}" stroke-width="1.5"/></g>`
+        );
+      case "ibeam": {
+        const d =
+          "M8.5 4.5 H10.5 Q12 4.5 12 6 Q12 4.5 13.5 4.5 H15.5 M12 6 V18 M8.5 19.5 H10.5 Q12 19.5 12 18 Q12 19.5 13.5 19.5 H15.5";
+        return (
+          `<g fill="none" stroke-linecap="round"><path d="${d}" stroke="#fff" stroke-width="3.6"/>` +
+          `<path d="${d}" stroke="${c}" stroke-width="1.5"/></g>`
+        );
+      }
+      case "ew":
+      case "ns":
+        return `<path d="M2.5 12 L7 7.5 V10.4 H17 V7.5 L21.5 12 L17 16.5 V13.6 H7 V16.5 Z"${
+          shape === "ns" ? ' transform="rotate(90 12 12)"' : ""
+        } fill="${c}" ${st}/>`;
+    }
+    return "";
+  }
+
+  const IMG_ICON =
+    '<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="#8A8A8A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18 L10 13 L14 16 L17 13.5 L21 17"/></svg>';
+
+  // ------------------------------------------------------------------ capture
+
+  const SKIP = new Set([
+    "script", "style", "noscript", "template", "head", "meta", "link", "title",
+    "base", "datalist", "area", "map", "source", "track", "param", "swarm-rebuild",
+  ]);
+  const DROP_IN_CLONE = new Set(["script", "style", "noscript", "template", "iframe", "object", "embed", "link", "meta"]);
+  const REPLACED = new Set(["img", "svg", "video", "canvas", "iframe", "embed", "object", "picture"]);
+  const FORMS = new Set(["input", "textarea", "select"]);
+  const ATOMIC = new Set(["img", "svg", "video", "canvas", "input", "select", "textarea", "iframe", "picture", "button"]);
+
+  const TEXT_PROPS = [
+    "color", "font-family", "font-size", "font-weight", "font-style", "font-variant",
+    "font-stretch", "font-feature-settings", "font-variation-settings", "font-kerning",
+    "font-optical-sizing", "line-height", "letter-spacing", "word-spacing",
+    "text-transform", "text-align", "text-indent", "text-decoration-line",
+    "text-decoration-color", "text-decoration-style", "text-decoration-thickness",
+    "text-underline-offset", "text-shadow", "white-space", "white-space-collapse",
+    "text-wrap-mode", "text-wrap-style", "direction", "overflow-wrap", "word-break",
+    "hyphens", "tab-size", "-webkit-text-fill-color", "-webkit-text-stroke-width",
+    "-webkit-text-stroke-color", "text-rendering", "-webkit-font-smoothing",
+    "list-style-type", "list-style-position", "list-style-image", "writing-mode",
+  ];
+  const BOX_PROPS = [
+    "display", "box-sizing", "width", "height", "min-width", "min-height", "max-width",
+    "max-height", "padding-top", "padding-right", "padding-bottom", "padding-left",
+    "margin-top", "margin-right", "margin-bottom", "margin-left", "border-top-width",
+    "border-right-width", "border-bottom-width", "border-left-width", "border-top-style",
+    "border-right-style", "border-bottom-style", "border-left-style", "border-top-color",
+    "border-right-color", "border-bottom-color", "border-left-color",
+    "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius",
+    "border-bottom-left-radius", "background-color", "background-image",
+    "background-size", "background-position", "background-repeat", "background-clip",
+    "-webkit-background-clip", "box-shadow", "opacity", "vertical-align", "position",
+    "top", "right", "bottom", "left", "flex-direction", "flex-wrap", "align-items",
+    "justify-content", "gap", "flex-grow", "flex-shrink", "flex-basis", "align-self",
+    "object-fit", "object-position", "overflow-x", "overflow-y", "text-overflow",
+    "-webkit-line-clamp", "-webkit-box-orient", "visibility", "transform", "filter",
+    "float", "fill", "stroke", "clip-path", "mix-blend-mode",
+    "-webkit-mask-image", "-webkit-mask-size", "-webkit-mask-position", "-webkit-mask-repeat",
+  ];
+  const ELEM_PROPS = [...TEXT_PROPS, ...BOX_PROPS];
+  const SVG_PROPS = [
+    "fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin",
+    "stroke-dasharray", "stroke-dashoffset", "stroke-miterlimit", "fill-opacity",
+    "stroke-opacity", "fill-rule", "clip-rule", "opacity", "color", "stop-color",
+    "stop-opacity", "display", "visibility", "font-family", "font-size", "font-weight",
+    "text-anchor", "dominant-baseline", "letter-spacing", "mix-blend-mode", "filter",
+  ];
+  const SVG_OUTER_PROPS = [
+    "margin-top", "margin-right", "margin-bottom", "margin-left", "vertical-align", "display",
+    "position", "top", "right", "bottom", "left", "transform", "transform-origin",
+    "flex-shrink", "flex-grow", "align-self", "order", "overflow",
+  ];
+  const RECT_PROPS = [
+    "background-color", "background-image", "background-size", "background-position",
+    "background-repeat", "background-origin", "background-clip", "border-top-width",
+    "border-right-width", "border-bottom-width", "border-left-width", "border-top-style",
+    "border-right-style", "border-bottom-style", "border-left-style", "border-top-color",
+    "border-right-color", "border-bottom-color", "border-left-color",
+    "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius",
+    "border-bottom-left-radius", "box-shadow", "backdrop-filter", "filter", "clip-path",
+    "-webkit-mask-image", "-webkit-mask-size", "-webkit-mask-position", "-webkit-mask-repeat",
+  ];
+
+  function styleString(cs, props) {
+    let s = "";
+    for (const p of props) {
+      const v = cs.getPropertyValue(p);
+      if (v !== "") s += `${p}:${v};`;
+    }
+    return s;
+  }
+
+  const lhPx = (cs) => {
+    const v = parseFloat(cs.lineHeight);
+    return isNaN(v) ? (parseFloat(cs.fontSize) || 16) * 1.2 : v;
+  };
+
+  function kidsOf(el) {
+    if (el.shadowRoot) return [...el.shadowRoot.childNodes];
+    if (el.localName === "slot") {
+      const a = el.assignedNodes({ flatten: true });
+      return a.length ? a : [...el.childNodes];
+    }
+    return [...el.childNodes];
+  }
+
+  // Copy one element's computed style onto its clone, fix up media sources.
+  // ::before / ::after become real spans so icons, chevrons and separators survive.
+  function pseudoClone(src, which) {
+    const ps = getComputedStyle(src, which);
+    const c = ps.content;
+    if (!c || c === "none" || c === "normal" || ps.display === "none") return null;
+    const sp = document.createElement("span");
+    const str = c.match(/^"((?:[^"\\]|\\.)*)"/);
+    if (str) sp.textContent = str[1].replace(/\\(.)/g, "$1");
+    else if (/^url\(/.test(c)) {
+      const u = c.match(/^url\(\s*["']?([^"')]+)["']?\s*\)/);
+      if (u) {
+        const im = document.createElement("img");
+        im.src = u[1];
+        im.setAttribute("style", "display:inline-block;vertical-align:middle;");
+        sp.appendChild(im);
+      }
+    }
+    sp.setAttribute("style", styleString(ps, ELEM_PROPS));
+    return sp;
+  }
+
+  function addPseudos(src, dst) {
+    const b = pseudoClone(src, "::before");
+    if (b) dst.insertBefore(b, dst.firstChild);
+    const a = pseudoClone(src, "::after");
+    if (a) dst.appendChild(a);
+  }
+
+  function prepClone(src, dst) {
+    const tag = src.localName;
+    if (DROP_IN_CLONE.has(tag)) {
+      dst.remove();
+      return null;
+    }
+    const cs = getComputedStyle(src);
+    if (cs.display === "none") {
+      dst.remove();
+      return null;
+    }
+    const isSvg = src instanceof SVGElement;
+    let st = styleString(cs, isSvg ? SVG_PROPS : ELEM_PROPS);
+    if (isSvg && tag === "svg" && !src.ownerSVGElement) {
+      dst.setAttribute("width", src.clientWidth || src.getBoundingClientRect().width);
+      dst.setAttribute("height", src.clientHeight || src.getBoundingClientRect().height);
+      st += styleString(cs, SVG_OUTER_PROPS);
+    }
+    dst.setAttribute("style", st);
+    for (const a of [...dst.attributes]) {
+      const n = a.name;
+      if (n.startsWith("on") || n === "contenteditable" || n === "tabindex" || n === "autofocus" || n === "srcset" || n === "sizes" || n === "loading")
+        dst.removeAttribute(n);
+    }
+    if (tag === "img") {
+      dst.setAttribute("src", imgSrc(src));
+      dst.setAttribute("decoding", "async");
+    }
+    if (tag === "svg") fixSvgRefs(src, dst);
+    // Clones live in the page's document: custom elements would be upgraded by the
+    // site's own JS (and often wipe their content), media would play. Swap in inert stand-ins.
+    if (tag === "audio") {
+      dst.remove();
+      return null;
+    }
+    if (tag === "video" || tag === "canvas" || (!isSvg && tag.includes("-"))) {
+      let rep;
+      const vurl = tag === "video" ? videoUrl(src) : null;
+      if (vurl) {
+        rep = document.createElement("video");
+        for (const [k, v] of [["src", vurl], ["muted", ""], ["playsinline", ""], ["preload", "auto"]]) rep.setAttribute(k, v);
+        if (!src.paused || src.autoplay) rep.setAttribute("autoplay", "");
+        if (src.loop || src.autoplay || !src.paused) rep.setAttribute("loop", "");
+        if (src.poster) rep.setAttribute("poster", src.poster);
+      } else if (tag === "video" || tag === "canvas") {
+        let url = tag === "video" ? src.poster : canvasPixels(src);
+        rep = document.createElement(url ? "img" : "span");
+        if (url) rep.setAttribute("src", url);
+        else st += "background:#1b1b1f;";
+      } else {
+        rep = document.createElement("span");
+        while (dst.firstChild) rep.appendChild(dst.firstChild);
+      }
+      rep.setAttribute("style", st);
+      if (dst.parentNode) dst.replaceWith(rep);
+      dst = rep;
+    }
+    if (!isSvg && !REPLACED.has(tag) && !FORMS.has(tag) && tag !== "img") addPseudos(src, dst);
+    return dst;
+  }
+
+  // Clones are made in a document without a custom-element registry so the
+  // site's component code never runs on them.
+  let inertDoc = null;
+  const inert = () => inertDoc || (inertDoc = document.implementation.createHTMLDocument(""));
+
+  function cloneStyled(src) {
+    const dst = inert().importNode(src, true);
+    const a = [...src.querySelectorAll("*")];
+    const b = [...dst.querySelectorAll("*")];
+    const root = prepClone(src, dst) || document.createElement("span");
+    for (let i = 0; i < a.length && i < b.length; i++) prepClone(a[i], b[i]);
+    return root;
+  }
+
+  function cloneDescendantsStyled(src, dst) {
+    const a = src.querySelectorAll("*");
+    const b = dst.querySelectorAll("*");
+    for (let i = 0; i < a.length && i < b.length; i++) prepClone(a[i], b[i]);
+  }
+
+  function imgSrc(img) {
+    let s = img.currentSrc || img.src || "";
+    const lazy = img.getAttribute("data-src") || img.getAttribute("data-lazy-src") || img.getAttribute("data-original");
+    if (lazy && (!s || s.startsWith("data:") || !img.complete || !img.naturalWidth)) {
+      try {
+        s = new URL(lazy, location.href).href;
+      } catch (_) {}
+    }
+    return s;
+  }
+
+  // Shadow trees can't see document-level <symbol>/<linearGradient> ids, so
+  // inline anything the clone references.
+  function fixSvgRefs(src, dst) {
+    for (const u of dst.querySelectorAll("use")) {
+      const href = u.getAttribute("href") || u.getAttribute("xlink:href");
+      if (!href || href[0] !== "#") continue;
+      const ref = document.getElementById(href.slice(1));
+      if (!ref) continue;
+      const isSym = ref.localName === "symbol";
+      const g = document.createElementNS(SVGNS, isSym ? "svg" : "g");
+      if (isSym) {
+        for (const at of ["viewBox", "preserveAspectRatio"]) if (ref.getAttribute(at)) g.setAttribute(at, ref.getAttribute(at));
+        g.setAttribute("width", u.getAttribute("width") || "100%");
+        g.setAttribute("height", u.getAttribute("height") || "100%");
+        g.setAttribute("x", u.getAttribute("x") || 0);
+        g.setAttribute("y", u.getAttribute("y") || 0);
+        g.setAttribute("overflow", "visible");
+      } else if (u.getAttribute("x") || u.getAttribute("y")) {
+        g.setAttribute("transform", `translate(${u.getAttribute("x") || 0} ${u.getAttribute("y") || 0})`);
+      }
+      const us = u.getAttribute("style");
+      if (us) g.setAttribute("style", us);
+      for (const ch of ref.childNodes) {
+        if (ch.nodeType !== 1) {
+          g.appendChild(ch.cloneNode(true));
+          continue;
+        }
+        g.appendChild(cloneStyled(ch));
+      }
+      u.replaceWith(g);
+    }
+    const html = dst.outerHTML;
+    const ids = new Set();
+    html.replace(/url\(\s*["']?#([^"')\s]+)["']?\s*\)/g, (_, id) => ids.add(id));
+    if (!ids.size) return;
+    let defs = null;
+    for (const id of ids) {
+      if (dst.querySelector(`[id="${CSS.escape(id)}"]`)) continue;
+      const ref = document.getElementById(id);
+      if (!ref) continue;
+      if (!defs) {
+        defs = document.createElementNS(SVGNS, "defs");
+        dst.insertBefore(defs, dst.firstChild);
+      }
+      defs.appendChild(ref.cloneNode(true));
+    }
+  }
+
+  // Pixels for things the DOM can't give back (WebGL canvases, playing video,
+  // cross-origin iframes) come from a screenshot taken when the user clicked.
+  function cropShot(shot, r) {
+    if (!shot || !shot.valid) return null;
+    if (r.height > innerHeight * 3 || r.width > innerWidth * 2) return null;
+    const vis = intersect(ltrb(r), { l: 0, t: 0, r: innerWidth, b: innerHeight });
+    if (!vis) return null;
+    const k = shot.scale;
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(r.width * k));
+    c.height = Math.max(1, Math.round(r.height * k));
+    const w = (vis.r - vis.l) * k;
+    const h = (vis.b - vis.t) * k;
+    c.getContext("2d").drawImage(shot.img, vis.l * k, vis.t * k, w, h, (vis.l - r.left) * k, (vis.t - r.top) * k, w, h);
+    const full = vis.l <= r.left + 1 && vis.t <= r.top + 1 && vis.r >= r.right - 1 && vis.b >= r.bottom - 1;
+    try {
+      return c.toDataURL(full ? "image/jpeg" : "image/webp", 0.9);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  // A URL another <video> can play: the chosen source, a <source>, or a lazy-load data-src.
+  // (blob:/MediaSource streams are tied to the original element and can't be reused.)
+  function videoUrl(el) {
+    const cands = [el.currentSrc, el.getAttribute("src"), el.getAttribute("data-src")];
+    for (const s of el.querySelectorAll("source")) cands.push(s.getAttribute("src"), s.getAttribute("data-src"));
+    for (const c of cands) {
+      if (!c || /^(blob|mediasource):/i.test(c)) continue;
+      try {
+        return new URL(c, location.href).href;
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  function canvasPixels(el) {
+    try {
+      const probe = document.createElement("canvas");
+      probe.width = probe.height = 12;
+      const g = probe.getContext("2d");
+      g.drawImage(el, 0, 0, 12, 12);
+      const d = g.getImageData(0, 0, 12, 12).data;
+      let a = 0;
+      for (let i = 3; i < d.length; i += 4) a += d[i];
+      return a > 0 ? el.toDataURL() : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function boxyStyle(st) {
+    if (alphaOf(st.backgroundColor) > 0.02) return true;
+    if (st.backgroundImage && st.backgroundImage !== "none") return true;
+    if (st.boxShadow && st.boxShadow !== "none") return true;
+    for (const s of ["Top", "Right", "Bottom", "Left"]) {
+      if (parseFloat(st["border" + s + "Width"]) > 0 && st["border" + s + "Style"] !== "none" && alphaOf(st["border" + s + "Color"]) > 0.02) return true;
+    }
+    return false;
+  }
+
+  function sameColor(a, b) {
+    return (a || "").replace(/\s/g, "") === (b || "").replace(/\s/g, "");
+  }
+
+  function pageBackground() {
+    const h = document.documentElement;
+    const b = document.body;
+    const hs = getComputedStyle(h);
+    const bs = b ? getComputedStyle(b) : null;
+    const pick = (cs) => ({
+      color: cs.backgroundColor,
+      image: cs.backgroundImage,
+      size: cs.backgroundSize,
+      position: cs.backgroundPosition,
+      repeat: cs.backgroundRepeat,
+    });
+    if (alphaOf(hs.backgroundColor) > 0.01 || hs.backgroundImage !== "none") return { ...pick(hs), from: h };
+    if (bs && (alphaOf(bs.backgroundColor) > 0.01 || bs.backgroundImage !== "none")) return { ...pick(bs), from: b };
+    const dark = /dark/.test(hs.colorScheme) && matchMedia("(prefers-color-scheme: dark)").matches;
+    return { color: dark ? "rgb(18, 18, 18)" : "rgb(255, 255, 255)", image: "none", from: null };
+  }
+
+  /**
+   * Walk the live DOM and produce a blueprint the swarm can rebuild.
+   * Items live in "world" coords (scroller content space) or, for fixed UI,
+   * in screen coords on an "over"/"under" layer.
+   */
+  function captureModel(env, shot) {
+    const { ox, oy, sx, sy, vw, vh } = env.geom();
+    const docW = Math.max(env.scrollWidth(), vw);
+    const docH = Math.min(Math.max(env.scrollHeight(), vh), MAX_WORLD_H);
+    const items = [];
+    const roots = [];
+    let order = 0;
+    const csCache = new Map();
+    const css = (el) => {
+      let c = csCache.get(el);
+      if (!c) {
+        c = getComputedStyle(el);
+        csCache.set(el, c);
+      }
+      return c;
+    };
+    const inlineCache = new Map();
+    const fullClip = { l: -1e9, t: -1e9, r: 1e9, b: 1e9 };
+    const viewClip = { l: 0, t: 0, r: innerWidth, b: innerHeight };
+    const pageBg = env.pageBg;
+    const floats = [];
+    const bars = [];
+    let portKey = null;
+    const html = document.documentElement;
+    const body = document.body;
+
+    const conv = (r, layer) =>
+      layer === "world"
+        ? { x: r.left - ox + sx, y: r.top - oy + sy, w: r.width, h: r.height }
+        : { x: r.left, y: r.top, w: r.width, h: r.height };
+    const convClip = (c, layer) =>
+      layer === "world" ? { l: c.l - ox + sx, t: c.t - oy + sy, r: c.r - ox + sx, b: c.b - oy + sy } : { ...c };
+    const clipFor = (r, clip, layer) => {
+      if (r.left >= clip.l - 0.5 && r.top >= clip.t - 0.5 && r.right <= clip.r + 0.5 && r.bottom <= clip.b + 0.5) return null;
+      return convClip(clip, layer);
+    };
+    const inDoc = (b, layer) =>
+      layer === "world"
+        ? b.x + b.w > 0 && b.x < docW && b.y + b.h > 0 && b.y < docH
+        : b.x + b.w > 0 && b.x < innerWidth && b.y + b.h > 0 && b.y < innerHeight;
+
+    function add(it) {
+      it.id = items.length;
+      it.v = 1;
+      it.rv = 0;
+      it.vis = false;
+      it.dx = 0;
+      it.dy = 0;
+      it.scale = 1;
+      it.mode = "own";
+      items.push(it);
+      return it;
+    }
+
+    function allInline(el) {
+      let v = inlineCache.get(el);
+      if (v !== undefined) return v;
+      v = !el.shadowRoot;
+      if (v)
+        for (const c of el.children) {
+          const tag = c.localName;
+          if (SKIP.has(tag) || tag === "br" || tag === "wbr") continue;
+          if (c instanceof SVGElement) continue;
+          const d = css(c).display;
+          if (d === "none") continue;
+          if (d === "inline") {
+            if (!allInline(c)) {
+              v = false;
+              break;
+            }
+          } else if (!d.startsWith("inline")) {
+            v = false;
+            break;
+          }
+        }
+      inlineCache.set(el, v);
+      return v;
+    }
+
+    function rootStyle(cs, isRun) {
+      let s = styleString(cs, TEXT_PROPS);
+      if (isRun) return s + "display:block;padding:0;margin:0;box-sizing:border-box;width:100%;height:100%;position:relative;";
+      const pad = (side) =>
+        (parseFloat(cs.getPropertyValue(`padding-${side}`)) || 0) + (parseFloat(cs.getPropertyValue(`border-${side}-width`)) || 0);
+      let d = cs.display;
+      if (/flex/.test(d)) {
+        d = "flex";
+        s += styleString(cs, ["flex-direction", "flex-wrap", "align-items", "justify-content", "align-content", "row-gap", "column-gap"]);
+      } else if (/grid/.test(d)) {
+        d = "grid";
+        s += styleString(cs, [
+          "grid-template-columns", "grid-template-rows", "grid-auto-flow", "grid-auto-columns",
+          "grid-auto-rows", "align-items", "justify-items", "justify-content", "align-content",
+          "row-gap", "column-gap",
+        ]);
+      } else if (d === "list-item" || d === "-webkit-box") {
+        // keep
+      } else d = "block";
+      s += `display:${d};padding:${pad("top")}px ${pad("right")}px ${pad("bottom")}px ${pad("left")}px;`;
+      if (cs.overflowX !== "visible" || cs.overflowY !== "visible" || cs.textOverflow === "ellipsis" || (cs.webkitLineClamp && cs.webkitLineClamp !== "none")) {
+        s += styleString(cs, ["overflow-x", "overflow-y", "text-overflow", "-webkit-line-clamp", "-webkit-box-orient"]);
+      }
+      return s + "margin:0;box-sizing:border-box;width:100%;height:100%;position:relative;";
+    }
+
+    function textItem(base, root, tb, cs, layer, extra) {
+      const fs = parseFloat(cs.fontSize) || 16;
+      const text = root.textContent.replace(/\s+/g, " ").trim();
+      return add({
+        kind: "text",
+        ...base,
+        tb,
+        full: root,
+        fs,
+        lh: lhPx(cs),
+        align: cs.textAlign,
+        text,
+        sig: text,
+        ...extra,
+      });
+    }
+
+    function emitLeaf(el, cs, r, ctx, key) {
+      const root = document.createElement("div");
+      root.setAttribute("style", rootStyle(cs, false));
+      const clone = inert().importNode(el, true);
+      cloneDescendantsStyled(el, clone);
+      while (clone.firstChild) root.appendChild(clone.firstChild);
+      addPseudos(el, root);
+      const rg = document.createRange();
+      rg.selectNodeContents(el);
+      const tr = rg.getBoundingClientRect();
+      // table cells center their content vertically; reproduce the offset
+      if (cs.display === "table-cell" && tr.height) root.style.paddingTop = Math.max(0, tr.top - r.top) + "px";
+      // floats outside the leaf (figures, infoboxes) shape its line boxes: add invisible shims
+      if (/^(block|list-item)$/.test(root.style.display)) {
+        const n = (p) => parseFloat(cs.getPropertyValue(p)) || 0;
+        const cl = r.left + n("border-left-width") + n("padding-left");
+        const ct = r.top + n("border-top-width") + n("padding-top");
+        const cr = r.right - n("border-right-width") - n("padding-right");
+        for (const f of floats) {
+          if (f.b <= r.top + 1 || f.t >= r.bottom - 1 || f.r <= r.left + 1 || f.l >= r.right - 1) continue;
+          if (f.el.contains(el)) continue;
+          const shim = document.createElement("div");
+          const top = Math.max(0, f.t - ct);
+          const w = f.side === "left" ? f.r - cl : cr - f.l;
+          if (w <= 0) continue;
+          shim.setAttribute("style", `float:${f.side};clear:${f.side};width:${w}px;height:${Math.max(0, f.b - Math.max(f.t, ct))}px;margin-top:${top}px;`);
+          root.insertBefore(shim, root.firstChild);
+        }
+      }
+      const box = conv(r, ctx.layer);
+      const tb = tr.width > 0 && tr.height > 0 ? conv(tr, ctx.layer) : { ...box };
+      tb.x = clamp(tb.x, box.x - 4, box.x + box.w);
+      tb.y = clamp(tb.y, box.y - 4, box.y + box.h);
+      textItem(
+        { ...box, layer: ctx.layer, key, op: ctx.op, clip: clipFor(r, ctx.clip, ctx.layer), parentBox: ctx.boxItem, blend: cs.mixBlendMode !== "normal" ? cs.mixBlendMode : ctx.blend || "" },
+        root,
+        tb,
+        cs,
+        ctx.layer,
+      );
+    }
+
+    function emitRun(el, cs, run, ctx) {
+      const rg = document.createRange();
+      rg.setStartBefore(run[0]);
+      rg.setEndAfter(run[run.length - 1]);
+      const r = rg.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) return;
+      if (!intersect(ltrb(r), ctx.clip)) return;
+      const root = document.createElement("div");
+      root.setAttribute("style", rootStyle(cs, true));
+      const single = r.height < lhPx(cs) * 1.6;
+      if (single) root.style.whiteSpace = "nowrap";
+      for (const n of run) {
+        if (n.nodeType === 3) root.appendChild(document.createTextNode(n.data));
+        else root.appendChild(cloneStyled(n));
+      }
+      const box = conv(r, ctx.layer);
+      if (!inDoc(box, ctx.layer)) return;
+      box.w += 1;
+      textItem(
+        { ...box, layer: ctx.layer, key: ctx.key(), op: ctx.op, clip: clipFor(r, ctx.clip, ctx.layer), parentBox: ctx.boxItem, blend: ctx.blend || "" },
+        root,
+        { ...box },
+        cs,
+        ctx.layer,
+      );
+    }
+
+    function lineItem(pts, stroke, sw, dash, ctx, key) {
+      const xs = pts.map((p) => p.x);
+      const ys = pts.map((p) => p.y);
+      return add({
+        kind: "line",
+        x: Math.min(...xs),
+        y: Math.min(...ys),
+        w: Math.max(...xs) - Math.min(...xs),
+        h: Math.max(...ys) - Math.min(...ys),
+        pts,
+        stroke,
+        sw,
+        dash,
+        placed: 0,
+        shut: false,
+        edit: false,
+        owner: null,
+        layer: ctx.layer,
+        key,
+        op: ctx.op,
+        clip: null,
+        parentBox: ctx.boxItem,
+        sig: pts.length + stroke,
+      });
+    }
+
+    function emitBox(el, cs, r, ctx, key, forceRect) {
+      if (el === html) return null;
+      const tag = el.localName;
+      const bgc = cs.backgroundColor;
+      const bgi = cs.backgroundImage;
+      const bgVisible = (alphaOf(bgc) > 0.01 && !sameColor(bgc, pageBg.color)) || bgi !== "none";
+      if (el === body && pageBg.from === body) return null;
+      const sides = ["top", "right", "bottom", "left"].map((s) => {
+        const w = parseFloat(cs.getPropertyValue(`border-${s}-width`)) || 0;
+        const st = cs.getPropertyValue(`border-${s}-style`);
+        const c = cs.getPropertyValue(`border-${s}-color`);
+        return w > 0 && st !== "none" && st !== "hidden" && alphaOf(c) > 0.02 ? { s, w, st, c } : null;
+      });
+      const nb = sides.filter(Boolean).length;
+      const shadow = cs.boxShadow && cs.boxShadow !== "none";
+      const backdrop = cs.backdropFilter && cs.backdropFilter !== "none";
+      const b = conv(r, ctx.layer);
+      if (tag === "hr") {
+        const c = sides[0] ? sides[0].c : alphaOf(bgc) > 0.01 ? bgc : "rgb(200,200,200)";
+        const y = b.y + b.h / 2;
+        lineItem([{ x: b.x, y }, { x: b.x + b.w, y }], c, Math.max(1, Math.min(b.h, 2)), null, ctx, key);
+        return null;
+      }
+      const sameAsPage = alphaOf(bgc) > 0.01 && sameColor(bgc, pageBg.color) && bgi === "none";
+      if (!forceRect && !bgVisible && !shadow && !backdrop) {
+        if (nb === 0) return null;
+        if (nb < 4) {
+          for (const sd of sides) {
+            if (!sd) continue;
+            const hw = sd.w / 2;
+            let pts;
+            if (sd.s === "top") pts = [{ x: b.x, y: b.y + hw }, { x: b.x + b.w, y: b.y + hw }];
+            else if (sd.s === "bottom") pts = [{ x: b.x, y: b.y + b.h - hw }, { x: b.x + b.w, y: b.y + b.h - hw }];
+            else if (sd.s === "left") pts = [{ x: b.x + hw, y: b.y }, { x: b.x + hw, y: b.y + b.h }];
+            else pts = [{ x: b.x + b.w - hw, y: b.y }, { x: b.x + b.w - hw, y: b.y + b.h }];
+            const dash = sd.st === "dashed" ? `${sd.w * 3} ${sd.w * 2}` : sd.st === "dotted" ? `${sd.w} ${sd.w * 1.5}` : null;
+            lineItem(pts, sd.c, sd.w, dash, ctx, key);
+          }
+          return null;
+        }
+      }
+      if (sameAsPage && nb === 0 && !shadow && !backdrop && !forceRect) return null;
+      const cssText = styleString(cs, RECT_PROPS);
+      return add({
+        kind: "rect",
+        blend: cs.mixBlendMode !== "normal" ? cs.mixBlendMode : ctx.blend || "",
+        big: b.w * b.h > vw * vh * 0.4,
+        ...b,
+        css: cssText,
+        radius: cs.borderRadius,
+        draw: null,
+        styled: false,
+        layer: ctx.layer,
+        key,
+        op: ctx.op,
+        clip: clipFor(r, ctx.clip, ctx.layer),
+        parentBox: ctx.boxItem,
+        sig: cssText,
+      });
+    }
+
+    // Decorative ::before/::after on containers (overlays, glows, standalone icons).
+    // Their boxes aren't exposed, so derive them from the host box and the pseudo's insets.
+    const PSEUDO_EL = { localName: "pseudo" };
+    function emitPseudoBox(el, cs, r, ctx, which, empty) {
+      const ps = getComputedStyle(el, which);
+      const c = ps.content;
+      if (!c || c === "none" || c === "normal" || ps.display === "none" || ps.visibility !== "visible") return;
+      const pop = parseFloat(ps.opacity);
+      if (!(pop > 0.03)) return;
+      const n = (v) => parseFloat(v) || 0;
+      const w = parseFloat(ps.width);
+      const h = parseFloat(ps.height);
+      if (!(w > 0 && h > 0)) return;
+      const pad = {
+        l: r.left + n(cs.borderLeftWidth), t: r.top + n(cs.borderTopWidth),
+        r: r.right - n(cs.borderRightWidth), b: r.bottom - n(cs.borderBottomWidth),
+      };
+      let L;
+      let T;
+      if (ps.position === "absolute") {
+        if (cs.position === "static") return; // containing block is some other ancestor
+        const bw = w + n(ps.paddingLeft) + n(ps.paddingRight) + n(ps.borderLeftWidth) + n(ps.borderRightWidth);
+        const bh = h + n(ps.paddingTop) + n(ps.paddingBottom) + n(ps.borderTopWidth) + n(ps.borderBottomWidth);
+        L = ps.left !== "auto" ? pad.l + n(ps.left) : ps.right !== "auto" ? pad.r - n(ps.right) - bw : pad.l;
+        T = ps.top !== "auto" ? pad.t + n(ps.top) : ps.bottom !== "auto" ? pad.b - n(ps.bottom) - bh : pad.t;
+        const m = ps.transform.match(/^matrix\(([^)]+)\)$/);
+        if (m) {
+          const k = m[1].split(",").map(Number);
+          L += k[4];
+          T += k[5];
+        }
+        const fake = { left: L, top: T, right: L + bw, bottom: T + bh, width: bw, height: bh };
+        if (!intersect(ltrb(fake), ctx.clip)) return;
+        emitBox(PSEUDO_EL, ps, fake, { ...ctx, op: ctx.op * pop }, ctx.key(), false);
+      } else {
+        const cl = pad.l + n(cs.paddingLeft);
+        const ct = pad.t + n(cs.paddingTop);
+        const cw = pad.r - n(cs.paddingRight) - cl;
+        const ch = pad.b - n(cs.paddingBottom) - ct;
+        const align = (ps.alignSelf !== "auto" ? ps.alignSelf : cs.alignItems) || "";
+        const vAlign = () => (/center/.test(align) ? ct + (ch - h) / 2 : /end/.test(align) ? ct + ch - h : ct);
+        if (empty) {
+          // the only content of an icon-ish element: centre it in the content box
+          L = cl + Math.max(0, (cw - w) / 2);
+          T = ct + Math.max(0, (ch - h) / 2);
+        } else if (/flex/.test(cs.display) && /^row/.test(cs.flexDirection)) {
+          // icon before the first / after the last item of a flex row (chevrons, arrows)
+          const kidsR = [...el.children]
+            .filter((k) => css(k).display !== "none" && css(k).position !== "absolute" && css(k).position !== "fixed")
+            .map((k) => k.getBoundingClientRect())
+            .filter((k) => k.width || k.height);
+          if (!kidsR.length) return;
+          const gap = n(cs.columnGap);
+          if (which === "::after") L = kidsR[kidsR.length - 1].right + gap + n(ps.marginLeft);
+          else L = kidsR[0].left - gap - n(ps.marginRight) - w;
+          T = vAlign();
+        } else return;
+        const fake = { left: L, top: T, right: L + w, bottom: T + h, width: w, height: h };
+        if (!intersect(ltrb(fake), ctx.clip)) return;
+        emitBox(PSEUDO_EL, ps, fake, { ...ctx, op: ctx.op * pop }, ctx.key(), false);
+      }
+    }
+
+    function mediaFor(el, cs, r) {
+      const tag = el.localName;
+      const fit = `object-fit:${cs.objectFit};object-position:${cs.objectPosition};`;
+      if (tag === "img") {
+        const src = imgSrc(el);
+        if (!src) return null;
+        const m = document.createElement("img");
+        m.src = src;
+        m.decoding = "async";
+        m.setAttribute("style", fit + "display:block;");
+        m.draggable = false;
+        return { el: m, sig: src };
+      }
+      if (tag === "svg") {
+        const m = cloneStyled(el);
+        m.setAttribute("width", "100%");
+        m.setAttribute("height", "100%");
+        m.style.display = "block";
+        m.style.overflow = "visible";
+        m.style.margin = "0";
+        m.style.position = "static";
+        // the box we draw is the transformed bounding box; keep only a pure rotation/flip
+        const mt = cs.transform.match(/^matrix\(([^)]+)\)$/);
+        const k = mt ? mt[1].split(",").map(Number) : null;
+        m.style.transform = k && Math.abs(Math.hypot(k[0], k[1]) - 1) < 0.02 && Math.abs(Math.hypot(k[2], k[3]) - 1) < 0.02 ? `matrix(${k[0]},${k[1]},${k[2]},${k[3]},0,0)` : "none";
+        m.style.transformOrigin = "50% 50%";
+        const h = m.outerHTML;
+        return { el: m, sig: h.length + ":" + h.slice(0, 160) };
+      }
+      const imgOf = (src, extra) => {
+        const m = document.createElement("img");
+        m.src = src;
+        m.setAttribute("style", (extra || "") + "display:block;width:100%;height:100%;");
+        m.draggable = false;
+        return { el: m, sig: src.slice(0, 120) + src.length };
+      };
+      if (tag === "canvas" || tag === "iframe" || tag === "embed" || tag === "object") {
+        const crop = cropShot(shot, r);
+        if (crop) return imgOf(crop);
+      }
+      if (tag === "video") {
+        // Cross-origin video can't be read back as pixels once it's off-screen, so
+        // rebuild it as a real (muted) video in the state the original was in.
+        const crop = cropShot(shot, r);
+        const url = videoUrl(el);
+        if (url) {
+          const v = document.createElement("video");
+          v.setAttribute("src", url);
+          v.setAttribute("muted", "");
+          v.setAttribute("playsinline", "");
+          v.setAttribute("preload", "auto");
+          if (el.loop || el.autoplay || !el.paused) v.setAttribute("loop", "");
+          if (!el.paused || el.autoplay) v.setAttribute("data-play", "");
+          if (el.crossOrigin) v.setAttribute("crossorigin", el.crossOrigin);
+          if (el.currentTime > 0) v.setAttribute("data-t", String(el.currentTime));
+          const poster = crop || el.poster;
+          if (poster) v.setAttribute("poster", poster);
+          v.setAttribute("style", fit + "display:block;width:100%;height:100%;");
+          return { el: v, sig: url };
+        }
+        if (crop) return imgOf(crop);
+        let src = el.poster || "";
+        if (!src && el.videoWidth) {
+          try {
+            const c = document.createElement("canvas");
+            c.width = el.videoWidth;
+            c.height = el.videoHeight;
+            c.getContext("2d").drawImage(el, 0, 0);
+            src = c.toDataURL("image/jpeg", 0.82);
+          } catch (_) {}
+        }
+        if (src) {
+          const m = document.createElement("img");
+          m.src = src;
+          m.setAttribute("style", fit + "display:block;");
+          return { el: m, sig: src.slice(0, 200) };
+        }
+        const d = document.createElement("div");
+        d.setAttribute("style", "background:#111;");
+        return { el: d, sig: "video" };
+      }
+      if (tag === "canvas") {
+        const src = canvasPixels(el);
+        if (src) return imgOf(src);
+        return null;
+      }
+      // iframe / embed / object
+      const d = document.createElement("div");
+      let host = "";
+      try {
+        host = new URL(el.src || el.data || "", location.href).hostname.replace(/^www\./, "");
+      } catch (_) {}
+      d.setAttribute(
+        "style",
+        "background:#F1F2F4;display:flex;align-items:center;justify-content:center;font:500 12px/1.2 system-ui,sans-serif;color:#8A8F98;letter-spacing:.01em;",
+      );
+      d.textContent = host || "embed";
+      return { el: d, sig: "frame:" + host };
+    }
+
+    function emitMedia(el, cs, r, ctx, key) {
+      let src = el;
+      let scs = cs;
+      if (el.localName === "picture") {
+        src = el.querySelector("img");
+        if (!src) return;
+        scs = css(src);
+      }
+      const m = mediaFor(src, scs, r);
+      if (!m) return;
+      const b = conv(r, ctx.layer);
+      add({
+        kind: "image",
+        ...b,
+        blend: cs.mixBlendMode !== "normal" ? cs.mixBlendMode : ctx.blend || "",
+        media: m.el,
+        frame: styleString(cs, ["border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color"]),
+        radius: cs.borderRadius,
+        shadow: cs.boxShadow !== "none" ? cs.boxShadow : "",
+        bg: alphaOf(cs.backgroundColor) > 0.01 ? cs.backgroundColor : "",
+        draw: null,
+        styled: false,
+        layer: ctx.layer,
+        key,
+        op: ctx.op,
+        clip: clipFor(r, ctx.clip, ctx.layer),
+        parentBox: ctx.boxItem,
+        sig: m.sig,
+      });
+    }
+
+    function emitForm(el, cs, r, ctx, key) {
+      const tag = el.localName;
+      const type = (el.getAttribute("type") || "").toLowerCase();
+      if (type === "hidden") return;
+      const b = conv(r, ctx.layer);
+      if (tag === "input" && (type === "checkbox" || type === "radio")) {
+        const accent = cs.accentColor && cs.accentColor !== "auto" ? cs.accentColor : "#0B6CFF";
+        const s = document.createElementNS(SVGNS, "svg");
+        s.setAttribute("viewBox", "0 0 16 16");
+        s.setAttribute("width", "100%");
+        s.setAttribute("height", "100%");
+        const on = el.checked;
+        s.innerHTML =
+          type === "radio"
+            ? `<circle cx="8" cy="8" r="7" fill="#fff" stroke="${on ? accent : "#767676"}" stroke-width="1.2"/>${on ? `<circle cx="8" cy="8" r="4" fill="${accent}"/>` : ""}`
+            : `<rect x="1" y="1" width="14" height="14" rx="2.5" fill="${on ? accent : "#fff"}" stroke="${on ? accent : "#767676"}" stroke-width="1.2"/>${on ? '<path d="M4.2 8.3 L7 11 L12 5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' : ""}`;
+        add({
+          kind: "image", ...b, media: s, frame: "", radius: "0px", shadow: "", bg: "",
+          draw: null, styled: false, layer: ctx.layer, key, op: ctx.op, clip: null,
+          parentBox: ctx.boxItem, sig: type + on,
+        });
+        return;
+      }
+      const boxIt = emitBox(el, cs, r, ctx, key, false);
+      let text = "";
+      let ph = false;
+      if (tag === "select") text = (el.selectedOptions && el.selectedOptions[0] && el.selectedOptions[0].text) || "";
+      else if (["submit", "button", "reset"].includes(type)) text = el.value || (type === "submit" ? "Submit" : type === "reset" ? "Reset" : "");
+      else if (type === "password") text = "•".repeat((el.value || "").length);
+      else if (["range", "color", "file", "image"].includes(type)) text = "";
+      else text = el.value || "";
+      if (!text && el.placeholder) {
+        text = el.placeholder;
+        ph = true;
+      }
+      if (!text.trim()) return;
+      const root = document.createElement("div");
+      const pad = (side) =>
+        (parseFloat(cs.getPropertyValue(`padding-${side}`)) || 0) + (parseFloat(cs.getPropertyValue(`border-${side}-width`)) || 0);
+      const isButton = ["submit", "button", "reset"].includes(type);
+      let st = styleString(cs, TEXT_PROPS);
+      st += `padding:${pad("top")}px ${pad("right")}px ${pad("bottom")}px ${pad("left")}px;margin:0;box-sizing:border-box;width:100%;height:100%;overflow:hidden;`;
+      st += tag === "textarea" ? "display:block;white-space:pre-wrap;" : `display:flex;align-items:center;white-space:pre;${isButton ? "justify-content:center;" : ""}`;
+      if (ph) st += `color:${getComputedStyle(el, "::placeholder").color};-webkit-text-fill-color:currentColor;`;
+      root.setAttribute("style", st);
+      root.textContent = text;
+      textItem(
+        { ...b, layer: ctx.layer, key: key + 0.5, op: ctx.op, clip: clipFor(r, ctx.clip, ctx.layer), parentBox: boxIt || ctx.boxItem },
+        root,
+        { ...b },
+        cs,
+        ctx.layer,
+      );
+    }
+
+    function walk(el, ctx, parent) {
+      if (items.length >= MAX_ITEMS) return;
+      const tag = el.localName;
+      if (SKIP.has(tag) || el === env.host) return;
+      const cs = css(el);
+      const disp = cs.display;
+      if (disp === "none") return;
+      if (disp === "contents") {
+        // transparent wrapper (incl. <slot>): its loose text still renders, styled by it
+        let run = [];
+        const flushRun = () => {
+          if (ctx.key && run.some((n) => /\S/.test(n.data))) emitRun(el, cs, run, ctx);
+          run = [];
+        };
+        for (const c of kidsOf(el)) {
+          if (c.nodeType === 3) run.push(c);
+          else if (c.nodeType === 1) {
+            flushRun();
+            walk(c, ctx, parent);
+          }
+        }
+        flushRun();
+        return;
+      }
+      const op = ctx.op * parseFloat(cs.opacity);
+      if (!(op > 0.03)) return;
+      const r = el.getBoundingClientRect();
+      // "visually hidden" accessibility text: 1px boxes, clip:rect(0 0 0 0), clip-path:inset(50%)
+      // (html/body overflow belongs to the viewport, so a 0px-tall body clips nothing)
+      const clipsSelf = el !== html && el !== body && el !== env.scroller && cs.overflowX !== "visible" && cs.overflowY !== "visible";
+      if (clipsSelf && (r.width <= 2 || r.height <= 2)) return;
+      if (cs.position === "absolute" && /rect\(0px,? 0px,? 0px,? 0px\)/.test(cs.clip)) return;
+      if (/inset\(50%\)|circle\(0px/.test(cs.clipPath)) return;
+      if (cs.float !== "none" && r.width > 1 && r.height > 1) {
+        const n = (p) => parseFloat(cs.getPropertyValue(p)) || 0;
+        floats.push({ el, side: cs.float, l: r.left - n("margin-left"), t: r.top - n("margin-top"), r: r.right + n("margin-right"), b: r.bottom + n("margin-bottom") });
+      }
+      let layer = ctx.layer;
+      let clip = ctx.clip;
+      let zTop = ctx.zTop;
+      let posd = ctx.posd;
+      const pos = cs.position;
+      if (pos === "fixed" && layer !== "over") {
+        layer = "over";
+        clip = viewClip;
+      } else if (pos === "sticky" && layer === "world") {
+        // stuck (or sitting exactly where it would stick) at the top of its scroller
+        const top = parseFloat(cs.top);
+        if (!isNaN(top) && Math.abs(r.top - oy - top) < 2 && r.height < vh * 0.4) {
+          layer = "over";
+          clip = viewClip;
+        }
+      }
+      // z-index counts for positioned boxes and for flex/grid items (even when static)
+      const pe = el.parentElement;
+      const flexItem = pos === "static" && pe && /flex|grid/.test(css(pe).display);
+      if (pos !== "static" || flexItem) {
+        if (cs.zIndex !== "auto") {
+          if (zTop == null) zTop = parseInt(cs.zIndex, 10) || 0;
+        } else if (pos !== "static") posd = true;
+      }
+      const keyFn = () => (zTop || 0) * 1e7 + (posd ? 5e6 : 0) + order++;
+      if (layer === "over" && ctx.layer !== "over" && r.top <= 4 && r.width >= vw * 0.8 && r.height > 20 && r.height <= 200) {
+        bars.push({ node: null, r, start: items.length, key: (zTop || 0) * 1e7 + (posd ? 5e6 : 0) + order - 0.5 });
+      }
+      const isScroller = !env.isRoot && el === env.scroller;
+      const kidLayer = isScroller ? "world" : layer;
+      const box = conv(r, layer);
+      const visible = cs.visibility === "visible";
+      const sized = r.width >= 1 && r.height >= 1;
+      const emit = visible && sized && !!intersect(ltrb(r), clip) && inDoc(box, layer);
+
+      const node = {
+        el, tag, cls: (el.getAttribute && el.getAttribute("class")) || "", layer,
+        start: items.length, end: items.length, kids: [], box,
+      };
+      (parent ? parent.kids : roots).push(node);
+
+      if (REPLACED.has(tag) || FORMS.has(tag)) {
+        if (emit) {
+          if (FORMS.has(tag)) emitForm(el, cs, r, { ...ctx, layer, clip, op }, keyFn());
+          else emitMedia(el, cs, r, { ...ctx, layer, clip, op }, keyFn());
+        }
+        node.end = items.length;
+        return;
+      }
+
+      let boxItem = ctx.boxItem;
+      if (emit) {
+        const b = emitBox(el, cs, r, { ...ctx, layer, clip, op }, keyFn(), false);
+        if (b) boxItem = b;
+      }
+
+      let kidClip = clip;
+      if (isScroller) {
+        kidClip = fullClip;
+        portKey = keyFn();
+      }
+      else if (el !== html && el !== body && (cs.overflowX !== "visible" || cs.overflowY !== "visible")) {
+        const bl = parseFloat(cs.borderLeftWidth) || 0;
+        const bt = parseFloat(cs.borderTopWidth) || 0;
+        const br = parseFloat(cs.borderRightWidth) || 0;
+        const bb = parseFloat(cs.borderBottomWidth) || 0;
+        kidClip = intersect(clip, { l: r.left + bl, t: r.top + bt, r: r.right - br, b: r.bottom - bb });
+        if (!kidClip) {
+          node.end = items.length;
+          return;
+        }
+      }
+      const blend = cs.mixBlendMode !== "normal" ? cs.mixBlendMode : ctx.blend;
+      const kctx = { op, layer: kidLayer, clip: kidClip, zTop, posd, boxItem, key: keyFn, blend };
+
+      // Decide: one text leaf, or a mix of text runs and nested blocks.
+      // Closed <details> and content-visibility:hidden still report real boxes for
+      // content that isn't painted, so only the summary (or nothing) gets built.
+      if (cs.contentVisibility === "hidden") {
+        node.end = items.length;
+        return;
+      }
+      let kids = kidsOf(el);
+      if (tag === "details" && !el.open) {
+        const sum = kids.find((n) => n.nodeType === 1 && n.localName === "summary");
+        kids = sum ? [sum] : [];
+      }
+      const emptyEl = !kids.some((k) => (k.nodeType === 3 && /\S/.test(k.data)) || k.nodeType === 1);
+      const pctx = { ...kctx, layer, clip };
+      const directText = kids.some((n) => n.nodeType === 3 && /\S/.test(n.data));
+      const kinds = [];
+      let allRun = !el.shadowRoot;
+      let anyText = directText;
+      for (const n of kids) {
+        if (n.nodeType === 3) {
+          kinds.push(1);
+          continue;
+        }
+        if (n.nodeType !== 1 || SKIP.has(n.localName)) {
+          kinds.push(0);
+          continue;
+        }
+        const d = css(n).display;
+        if (d === "none") {
+          kinds.push(0);
+          continue;
+        }
+        let inl = false;
+        const nt = n.localName;
+        if (n.shadowRoot || nt === "slot") inl = false;
+        else if (nt === "br" || nt === "wbr") inl = true;
+        else if (d === "inline") inl = allInline(n);
+        else if (directText && d.startsWith("inline")) inl = true;
+        if (inl && !anyText && /\S/.test(n.textContent)) anyText = true;
+        kinds.push(inl ? 1 : 2);
+        if (!inl) allRun = false;
+      }
+
+      if (allRun && anyText && !isScroller) {
+        if (visible && sized && emit) emitLeaf(el, cs, r, { ...kctx, layer }, keyFn());
+        node.end = items.length;
+        return;
+      }
+      // (text leaves carry their pseudos inside the clone instead)
+      if (emit && visible) emitPseudoBox(el, cs, r, pctx, "::before", emptyEl);
+      const afterPseudo = () => {
+        if (emit && visible) emitPseudoBox(el, cs, r, pctx, "::after", emptyEl);
+      };
+
+      let run = [];
+      const flush = () => {
+        if (!run.length) return;
+        const hasText = run.some((n) => (n.nodeType === 3 ? /\S/.test(n.data) : /\S/.test(n.textContent)));
+        if (hasText) {
+          if (visible) emitRun(el, cs, run, kctx);
+        } else {
+          for (const n of run) if (n.nodeType === 1) walk(n, kctx, node);
+        }
+        run = [];
+      };
+      kids.forEach((n, i) => {
+        if (kinds[i] === 1) run.push(n);
+        else if (kinds[i] === 2) {
+          flush();
+          walk(n, kctx, node);
+        }
+      });
+      flush();
+      afterPseudo();
+      node.end = items.length;
+    }
+
+    const rootLayer = env.isRoot ? "world" : "under";
+    const rootClip = env.isRoot ? fullClip : viewClip;
+    walk(html, { op: 1, layer: rootLayer, clip: rootClip, zTop: null, posd: false, boxItem: null }, null);
+
+    // --------------------------------------------- repeated components (dup)
+    const groups = [];
+    const kindsSig = (n) => {
+      let s = "";
+      for (let i = n.start; i < n.end; i++) s += items[i].kind[0];
+      return s;
+    };
+    const similar = (a, b, loose) =>
+      a.w > 0 && b.w > 0 && a.h > 0 && b.h > 0 && a.h / b.h < 1.8 && b.h / a.h < 1.8 && (loose || (a.w / b.w < 1.6 && b.w / a.w < 1.6));
+    function findGroups(node, inCopy) {
+      if (inCopy) return;
+      const buckets = new Map();
+      for (const k of node.kids) {
+        const n = k.end - k.start;
+        if (n < 1 || n > 48) continue;
+        // long single paragraphs read better typed than duplicated
+        if (n === 1 && items[k.start].kind === "text" && items[k.start].text.length > 40) continue;
+        const sig = `${k.tag}|${k.cls}|${k.layer}|${kindsSig(k)}`;
+        if (!buckets.has(sig)) buckets.set(sig, []);
+        buckets.get(sig).push(k);
+      }
+      const copies = new Set();
+      for (const list of buckets.values()) {
+        if (list.length < 2) continue;
+        const m = list[0];
+        const loose = m.end - m.start === 1 && items[m.start].kind === "text";
+        const members = list.filter((k) => similar(k.box, m.box, loose));
+        if (members.length < 2) continue;
+        const g = { id: groups.length, master: members[0], copies: members.slice(1) };
+        groups.push(g);
+        for (const c of g.copies) copies.add(c);
+      }
+      for (const k of node.kids) findGroups(k, copies.has(k));
+    }
+    for (const r of roots) findGroups(r, false);
+
+    for (const g of groups) {
+      for (const c of g.copies) {
+        for (let i = c.start; i < c.end; i++) {
+          const it = items[i];
+          if (it.copyOf) continue;
+          it.copyOf = items[g.master.start + (i - c.start)];
+          it.group = g;
+        }
+      }
+    }
+
+    const twinKey = new Map();
+    for (const it of items) {
+      if (it.kind !== "text" || it.copyOf || !it.text) continue;
+      const k = `${it.layer}|${Math.round(it.tb.x / 4)}|${Math.round(it.tb.y / 4)}|${it.text}`;
+      const m = twinKey.get(k);
+      if (m) it.twinOf = m;
+      else twinKey.set(k, it);
+    }
+
+    // ------------------------------------------------------------- tasks
+    const tasks = [];
+    const mk = (y, spec, deps, layer) => {
+      const t = { id: tasks.length, y, spec, deps, state: "wait", doneAt: 0, layer };
+      tasks.push(t);
+      return t;
+    };
+    const KIND_TASK = { rect: "rect", image: "image", text: "text", line: "line" };
+    for (const it of items) {
+      if (it.copyOf) continue;
+      if (it.twinOf) {
+        it.final = it.twinOf.final;
+        continue;
+      }
+      const deps = it.parentBox && it.parentBox.final ? it.parentBox.final : [];
+      const y = it.kind === "text" ? it.tb.y : it.y;
+      it.task = mk(y, { type: KIND_TASK[it.kind], it }, deps, it.layer);
+      it.final = [it.task];
+    }
+    // inner groups first so outer copies can wait for them
+    for (let gi = groups.length - 1; gi >= 0; gi--) {
+      const g = groups[gi];
+      const mItems = items.slice(g.master.start, g.master.end);
+      const masterFinals = [];
+      for (const it of mItems) if (it.final) masterFinals.push(...it.final);
+      if (g.master.start < g.master.end && items[g.master.start].parentBox && items[g.master.start].parentBox.final)
+        masterFinals.push(...items[g.master.start].parentBox.final);
+      g.src = { items: mItems, box: g.master.box };
+      g.dst = g.copies.map((c, k) => {
+        const its = items.slice(c.start, c.end).filter((it) => it.group === g);
+        const minY = Math.min(...its.map((it) => (it.kind === "text" ? it.tb.y : it.y)));
+        const task = mk(minY, { type: "dup", g, k }, masterFinals, c.layer);
+        for (const it of its) {
+          it.dupTask = task;
+          it.final = [task];
+          const m = it.copyOf;
+          let type = null;
+          if (it.kind === "text" && it.sig !== m.sig) type = "edit";
+          else if (it.kind === "image" && it.sig !== m.sig) type = "swap";
+          else if (it.kind === "rect" && it.sig !== m.sig) type = "restyle";
+          if (type) {
+            it.editTask = mk(it.kind === "text" ? it.tb.y : it.y, { type, it }, [task], it.layer);
+            it.final = [task, it.editTask];
+          }
+        }
+        return { items: its, box: c.box, task };
+      });
+    }
+
+    // -------------------------------------------------- guides & snapping
+    const guides = [];
+    const texts = items.filter((it) => it.kind === "text" && it.task && it.layer === "world" && it.fs >= 13 && it.tb.w > 30);
+    const BAND = 900;
+    const bands = new Map();
+    for (const it of texts) {
+      const k = Math.floor(it.tb.y / BAND);
+      if (!bands.has(k)) bands.set(k, []);
+      bands.get(k).push(it);
+    }
+    for (const [, list] of [...bands.entries()].sort((a, b) => a[0] - b[0])) {
+      if (guides.length >= 16) break;
+      const byX = new Map();
+      for (const it of list) {
+        const x = Math.round(it.tb.x);
+        if (!byX.has(x)) byX.set(x, []);
+        byX.get(x).push(it);
+      }
+      let best = null;
+      for (const [x, l] of byX) if (l.length >= 3 && (!best || l.length > best[1].length)) best = [x, l];
+      if (best) {
+        const top = Math.min(...best[1].map((m) => m.tb.y));
+        const members = best[1].filter((m) => m.tb.y < top + 450).sort((a, b) => b.fs - a.fs).slice(0, 2);
+        const g = { axis: "x", pos: best[0], cur: best[0], op: 1, flash: 0, dragging: false, vis: false };
+        guides.push(g);
+        const gy = Math.min(...members.map((m) => m.tb.y)) - 30;
+        g.task = mk(gy, { type: "guide", g }, [], "world");
+        g.deps = [];
+        for (const m of members) {
+          m.task.spec.snap = g;
+          m.task.spec.snapDx = m.tb.x - best[0];
+          g.deps.push(m.task);
+        }
+      }
+      const byY = new Map();
+      for (const it of list) {
+        const y = Math.round(it.tb.y);
+        if (!byY.has(y)) byY.set(y, []);
+        byY.get(y).push(it);
+      }
+      let row = null;
+      for (const [y, l] of byY) if (l.length >= 3 && (!row || l.length > row[1].length)) row = [y, l];
+      if (row) {
+        const m = row[1].find((it) => !it.task.spec.snap);
+        if (m) {
+          const g = { axis: "y", pos: row[0], cur: row[0], op: 1, flash: 0, dragging: false, vis: false };
+          guides.push(g);
+          g.task = mk(row[0] - 30, { type: "guide", g }, [], "world");
+          g.deps = [m.task];
+          m.task.spec.snap = g;
+        }
+      }
+    }
+    for (const it of items) if (it.kind === "text" && it.task && it.fs >= 28 && it.tb.h < 400) it.task.spec.grow = true;
+    // deps always have lower ids, so one reverse pass propagates the earliest need
+    for (const t of tasks) t.gate = t.y;
+    for (let i = tasks.length - 1; i >= 0; i--) for (const d of tasks[i].deps) if (tasks[i].gate < d.gate) d.gate = tasks[i].gate;
+
+    // A sticky header that is transparent at the top of the page still needs
+    // something behind it once content scrolls underneath (sites add it on scroll).
+    const backdrops = [];
+    if (pageBg.image === "none")
+      for (const b of bars) {
+        const area = b.r.width * b.r.height;
+        const covered = items.some(
+          (it) => it.id >= b.start && it.layer === "over" && it.kind === "rect" && it.w * it.h >= area * 0.85 && /rgba?\(/.test(it.css) && !/background-color:\s*rgba\([^)]*,\s*0(\.\d+)?\)/.test(it.css),
+        );
+        if (!covered) backdrops.push({ x: b.r.left, y: b.r.top, w: b.r.width, h: b.r.height, key: b.key, color: pageBg.color });
+      }
+
+    return { items, tasks, groups, guides, docW, docH, backdrops, portKey };
+  }
+
+  // -------------------------------------------------------------- text reveal
+
+  function wsOf(n, root) {
+    for (let e = n; e && e !== root.parentNode; e = e.parentNode) {
+      const w = e.style && e.style.whiteSpace;
+      if (w) return w;
+    }
+    return "normal";
+  }
+
+  function prepText(it) {
+    const live = it.full.cloneNode(true);
+    const units = [];
+    let seq = "";
+    const boxes = [];
+    (function rec(n, box) {
+      for (const c of [...n.childNodes]) {
+        if (c.nodeType === 3) {
+          let s = c.data;
+          const ws = wsOf(n, live);
+          if (!/^pre|break-spaces/.test(ws)) s = s.replace(/[\t\n\r ]+/g, " ");
+          if (!s.length) {
+            c.remove();
+            continue;
+          }
+          units.push({ t: c, s, len: s.length, box });
+          seq += s;
+        } else if (c.nodeType === 1) {
+          // media, and empty styled boxes (mask icons, dots, swatches) appear in one keystroke
+          if (ATOMIC.has(c.localName) || c instanceof SVGElement || (!/\S/.test(c.textContent) && c.style && boxyStyle(c.style))) {
+            units.push({ e: c, len: 1, box, on: true });
+            seq += "□";
+          } else {
+            const b = c.style && boxyStyle(c.style) ? c : box;
+            if (b === c) boxes.push(c);
+            rec(c, b);
+          }
+        }
+      }
+    })(live, null);
+    for (const u of units) {
+      if (u.t) u.t.data = "";
+      else {
+        u.e.style.visibility = "hidden";
+        u.on = false;
+      }
+    }
+    for (const b of boxes) {
+      b.style.visibility = "hidden";
+      b.__on = false;
+    }
+    it.live = live;
+    it.units = units;
+    it.seq = seq;
+    it.total = seq.length;
+    it.shown = 0;
+    it.rshown = 0;
+  }
+
+  function reveal(it, n) {
+    let left = n;
+    let last = null;
+    for (const u of it.units) {
+      const k = left <= 0 ? 0 : left >= u.len ? u.len : left;
+      left -= k;
+      if (u.t) {
+        const want = k === u.len ? u.s : u.s.slice(0, k);
+        if (u.t.data !== want) u.t.data = want;
+        if (k) last = u.t;
+      } else {
+        const on = k > 0;
+        if (u.on !== on) {
+          u.e.style.visibility = on ? "" : "hidden";
+          u.on = on;
+        }
+        if (on) last = u.e;
+      }
+      if (k && u.box && u.box.__on === false) {
+        for (let b = u.box; b && b !== it.live; b = b.parentNode)
+          if (b.__on === false) {
+            b.style.visibility = "";
+            b.__on = true;
+          }
+      }
+    }
+    return last;
+  }
+
+  // ------------------------------------------------------------------ styles
+
+  const STYLE = `
+:host{all:initial}
+*{box-sizing:border-box}
+.bg{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
+.bg.on{opacity:1}
+.layer,.port{position:absolute;overflow:hidden;pointer-events:none}
+.layer{inset:0}
+.world{position:absolute;left:0;top:0;will-change:transform}
+.it{position:absolute;left:0;top:0;transform-origin:0 0}
+.it.settle{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.r{background-color:var(--ph,#D9D9D9);transition:background-color .22s ease,border-radius .22s ease}
+.r.st{background-color:transparent}
+.r>.f{position:absolute;inset:0;opacity:0;transition:opacity .22s ease,background-color .35s ease,border-radius .35s ease,box-shadow .35s ease,border-color .35s ease}
+.r.st>.f{opacity:1}
+.m{background-color:var(--ph,#D9D9D9);overflow:hidden}
+.m>.ph{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);opacity:.7;transition:opacity .2s}
+.m>.md{position:absolute;inset:0;width:100%;height:100%;opacity:0;clip-path:inset(0 0 100% 0);transition:opacity .35s ease,clip-path .6s cubic-bezier(.2,.75,.2,1)}
+.m.st{background-color:transparent;transition:background-color .3s ease .3s}
+.m.st>.ph{opacity:0}
+.m.st>.md{opacity:1;clip-path:inset(0 0 0 0)}
+.m>.md.swap{animation:swap .45s ease}
+@keyframes swap{from{opacity:0;filter:blur(6px)}}
+.m>.fr{position:absolute;inset:0;pointer-events:none}
+.l svg{position:absolute;left:0;top:0;overflow:visible}
+.bd{position:absolute;opacity:0;-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.06);pointer-events:none}
+.caret{display:inline-block;width:1.5px;height:1.1em;margin-left:1px;margin-right:-2.5px;vertical-align:text-bottom;background:currentColor;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sa{background-color:rgba(13,153,255,.28)!important}
+.ov{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.badges,.cursors{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.badge{position:absolute;transform:translate(-50%);padding:1px 4px;border-radius:2px;color:#fff;font:600 11px/16px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cursor{position:absolute;left:0;top:0;will-change:transform}
+.cursor svg{position:absolute;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.28))}
+.rulers{position:absolute;inset:0;pointer-events:none}
+.ruler{position:absolute;background:#2c2c2c;pointer-events:none}
+.ruler svg{display:block}
+.ruler-top{top:0;left:0;right:0;height:20px;border-bottom:1px solid #3a3a3a}
+.ruler-left{top:0;left:0;bottom:0;width:20px;border-right:1px solid #3a3a3a}
+.ruler-corner{position:absolute;top:0;left:0;width:20px;height:20px;background:#2c2c2c}
+.rtext{font:500 9px Inter,system-ui,-apple-system,sans-serif;fill:#8c8c8c}
+.rsel{fill:#0d99ff}
+.intro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.92);opacity:0;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.intro.on{opacity:1;transform:translate(-50%,-50%)}
+.intro.gone{opacity:0;transform:translate(-50%,-50%) scale(.9)}
+.intro img{display:block;width:60px;height:60px;object-fit:contain;filter:grayscale(1);opacity:.42;border-radius:14px}
+.intro .mono{width:60px;height:60px;border-radius:16px;background:#D7DADE;color:#fff;font:700 30px/60px Inter,system-ui,sans-serif;text-align:center}
+.hud{position:absolute;left:50%;bottom:20px;transform:translate(-50%,18px);opacity:0;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 10px;background:rgba(30,30,30,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.07);font:500 12px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:auto;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1);white-space:nowrap;user-select:none;z-index:5}
+.hud.on{opacity:1;transform:translate(-50%,0)}
+.hud .dots{display:flex;padding-left:5px}
+.hud .dots i{display:block;width:18px;height:18px;margin-left:-5px;border-radius:50%;border:2px solid #1e1e1e;font:700 9px/14px Inter,system-ui,sans-serif;font-style:normal;text-align:center;color:#fff;transition:background .3s}
+.hud .txt,.hud .status{display:flex;align-items:center;gap:7px;color:#cfcfcf;font-variant-numeric:tabular-nums}
+.hud .txt b{color:#fff;font-weight:600}
+.hud .sep{width:1px;height:12px;background:#444}
+.hud .bar{width:64px;height:3px;border-radius:2px;background:#3a3a3a;overflow:hidden}
+.hud .bar i{display:block;height:100%;width:0;background:#0D99FF;transition:width .35s ease}
+.hud button{all:unset;cursor:pointer;padding:7px 10px;border-radius:8px;background:#2c2c2c;color:#fff;font:500 12px/1 Inter,system-ui,-apple-system,sans-serif;transition:background .15s}
+.hud button:hover{background:#3a3a3a}
+.hud button.pri{background:#0D99FF}
+.hud button.pri:hover{background:#2aa6ff}
+.hud button.on{background:rgba(13,153,255,.22);color:#8fd0ff}
+.hud button[hidden]{display:none}
+.hud .x{padding:7px 9px;color:#aaa}
+.hud button.snd{display:flex;align-items:center;gap:6px;padding:6px 8px}
+.hud button.snd.off{color:#8a8a8a}
+.hud button.snd.tap{background:#0D99FF;animation:hudpulse 1.6s ease-in-out infinite}
+@keyframes hudpulse{50%{box-shadow:0 0 0 4px rgba(13,153,255,.28)}}
+.hud.hidden{opacity:0 !important;transform:translate(-50%,24px) !important;pointer-events:none !important}
+.hud-unhide{all:unset;position:absolute;left:50%;bottom:16px;transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:6px 12px;background:rgba(30,30,30,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#cfcfcf;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.07);font:500 11px/1 Inter,system-ui,-apple-system,sans-serif;cursor:pointer;transition:opacity .3s ease,transform .3s ease,background .15s,color .15s;z-index:6;user-select:none;box-sizing:border-box}
+.hud-unhide:hover{background:#3a3a3a;color:#fff}
+.hud-unhide.visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+`;
+
+  // -------------------------------------------------------------------- env
+
+  function detectEnv() {
+    const se = document.scrollingElement || document.documentElement;
+    let scroller = se;
+    let isRoot = true;
+    if (se.scrollHeight <= innerHeight + 4) {
+      let best = null;
+      let bestArea = 0;
+      const all = document.body ? document.body.getElementsByTagName("*") : [];
+      for (let i = 0; i < all.length && i < 20000; i++) {
+        const el = all[i];
+        if (el.scrollHeight <= el.clientHeight + 40 || el.clientHeight < innerHeight * 0.4) continue;
+        const oy = getComputedStyle(el).overflowY;
+        if (!/(auto|scroll|overlay)/.test(oy)) continue;
+        const r = el.getBoundingClientRect();
+        const area = r.width * r.height;
+        if (area > bestArea && r.width > innerWidth * 0.35) {
+          best = el;
+          bestArea = area;
+        }
+      }
+      if (best) {
+        scroller = best;
+        isRoot = false;
+      }
+    }
+    const env = {
+      scroller,
+      isRoot,
+      host: null,
+      pageBg: pageBackground(),
+      geom() {
+        if (isRoot) {
+          return {
+            ox: 0,
+            oy: 0,
+            sx: window.scrollX,
+            sy: window.scrollY,
+            vw: document.documentElement.clientWidth,
+            vh: window.innerHeight,
+          };
+        }
+        const r = scroller.getBoundingClientRect();
+        return {
+          ox: r.left + scroller.clientLeft,
+          oy: r.top + scroller.clientTop,
+          sx: scroller.scrollLeft,
+          sy: scroller.scrollTop,
+          vw: scroller.clientWidth,
+          vh: scroller.clientHeight,
+        };
+      },
+      scrollHeight: () => (isRoot ? Math.max(se.scrollHeight, document.body ? document.body.scrollHeight : 0) : scroller.scrollHeight),
+      scrollWidth: () => (isRoot ? se.scrollWidth : scroller.scrollWidth),
+      scrollTo(y, x) {
+        const opts = { top: y, behavior: "instant" };
+        if (x != null) opts.left = x;
+        if (isRoot) window.scrollTo(opts);
+        else scroller.scrollTo(opts);
+      },
+      scrollBy(dy) {
+        if (isRoot) window.scrollBy({ top: dy, behavior: "instant" });
+        else scroller.scrollBy({ top: dy, behavior: "instant" });
+      },
+    };
+    return env;
+  }
+
+  // ------------------------------------------------------------------- view
+
+  class View {
+    constructor(env) {
+      this.env = env;
+      this.frozen = null;
+      // (<swarm-rebuild> is the old host tag; an instance orphaned by an extension update can leave one behind)
+      for (const old of document.querySelectorAll("swarm-rebuild, [data-swarm-rebuild]")) old.remove();
+      // The overlay holds screenshot crops of cross-origin iframes and video, which the page's own
+      // scripts must never be able to read back. So: a closed shadow root, on a plain <div> rather
+      // than a custom tag (a page could define that tag and reach a closed root via ElementInternals).
+      const host = document.createElement("div");
+      host.setAttribute("data-swarm-rebuild", "");
+      host.style.cssText =
+        "all:initial !important;position:fixed !important;inset:0 !important;z-index:2147483647 !important;display:block !important;pointer-events:auto !important;contain:strict !important;opacity:1;transition:opacity .6s ease;";
+      env.host = host;
+      this.host = host;
+      const root = host.attachShadow({ mode: "closed" });
+      this.root = root;
+      root.innerHTML = `<style>${STYLE}</style>
+<div class="bg"></div>
+<div class="layer under"></div>
+<div class="port"><div class="world"></div></div>
+<div class="layer over"></div>
+<div class="intro"></div>
+<svg class="ov"></svg>
+<div class="badges"></div>
+<div class="cursors"></div>
+<div class="rulers"></div>
+<div class="hud">
+  <div class="dots"></div>
+  <div class="txt"><span class="status">Scanning page…</span></div>
+  <div class="bar"><i></i></div>
+  <button data-a="tour" title="Auto-scroll while the swarm builds">Tour</button>
+  <button data-a="speed" title="Build speed">1×</button>
+  <button data-a="sound" class="snd" title="Sound (M)"></button>
+  <button data-a="hide" title="Hide controls for recording (H)">Hide</button>
+  <button data-a="live" class="pri" hidden title="Fade back to the real page">Go live</button>
+  <button data-a="replay" hidden title="Wipe and rebuild again">Replay</button>
+  <button data-a="close" class="x" title="Exit (Esc)">✕</button>
+</div>
+<button class="hud-unhide" title="Show controls (H)">Show controls</button>`;
+      const $ = (s) => root.querySelector(s);
+      this.bg = $(".bg");
+      this.under = $(".under");
+      this.over = $(".over");
+      this.port = $(".port");
+      this.world = $(".world");
+      this.intro = $(".intro");
+      this.ov = $(".ov");
+      this.badges = $(".badges");
+      this.cursorsEl = $(".cursors");
+      this.rulers = $(".rulers");
+      this.hud = $(".hud");
+      this.unhideBtn = $(".hud-unhide");
+      this.status = $(".status");
+      this.barFill = $(".bar i");
+      this.dots = $(".dots");
+      this.cursorEls = new Map();
+      this._ovS = "";
+      this._ovB = "";
+      this._rulersOn = false;
+
+      const pb = env.pageBg;
+      this.bg.style.backgroundColor = pb.color;
+      const rgb = (pb.color.match(/[\d.]+/g) || [255, 255, 255]).map(Number);
+      const lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+      if (lum < 0.4) this.host.style.setProperty("--ph", "#3B3D42");
+      if (pb.image && pb.image !== "none") {
+        this.bg.style.backgroundImage = pb.image;
+        this.bg.style.backgroundSize = pb.size;
+        this.bg.style.backgroundPosition = pb.position;
+        this.bg.style.backgroundRepeat = pb.repeat;
+      }
+      this.makeIntroLogo();
+      document.documentElement.appendChild(host);
+      this.measure();
+    }
+
+    makeIntroLogo() {
+      const links = [...document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="shortcut icon"]')];
+      const sized = links
+        .map((l) => ({ href: l.href, s: parseInt((l.getAttribute("sizes") || "0").split("x")[0], 10) || (l.rel.includes("apple") ? 180 : 32) }))
+        .filter((l) => l.href)
+        .sort((a, b) => b.s - a.s);
+      const label = (document.title || location.hostname || "?").replace(/^www\./, "").trim();
+      const mono = () => {
+        this.intro.innerHTML = "";
+        const d = document.createElement("div");
+        d.className = "mono";
+        d.textContent = (label[0] || "?").toUpperCase();
+        this.intro.appendChild(d);
+      };
+      const href = sized.length ? sized[0].href : location.origin + "/favicon.ico";
+      const img = document.createElement("img");
+      img.onerror = mono;
+      img.src = href;
+      this.intro.appendChild(img);
+    }
+
+    measure() {
+      this.W = innerWidth;
+      this.H = innerHeight;
+      this.g = this.env.geom();
+      const g = this.g;
+      this.port.style.left = g.ox + "px";
+      this.port.style.top = g.oy + "px";
+      this.port.style.width = g.vw + "px";
+      this.port.style.height = g.vh + "px";
+    }
+
+    get vp() {
+      if (this.frozen) return this.frozen;
+      const g = this.env.geom();
+      return { ...g, ox: this.g.ox, oy: this.g.oy };
+    }
+
+    syncWorld() {
+      const vp = this.vp;
+      this.world.style.transform = `translate(${-vp.sx}px,${-vp.sy}px)`;
+    }
+
+    mount(model) {
+      this.world.style.width = model.docW + "px";
+      this.world.style.height = model.docH + "px";
+      const by = { world: [], under: [], over: [] };
+      for (const it of model.items) by[it.layer].push(it);
+      if (model.portKey != null) {
+        // inner scroller: its scrolling content sits at the scroller's own place in
+        // the stacking order (above its dialog/panel background, below later UI)
+        const screen = [...by.under, ...by.over].sort((a, b) => a.key - b.key);
+        const frag = document.createDocumentFragment();
+        let placed = false;
+        for (const it of screen) {
+          if (!placed && it.key > model.portKey) {
+            frag.appendChild(this.port);
+            placed = true;
+          }
+          frag.appendChild(this.makeNode(it));
+        }
+        if (!placed) frag.appendChild(this.port);
+        this.over.appendChild(frag);
+        const wl = by.world.sort((a, b) => a.key - b.key);
+        const wf = document.createDocumentFragment();
+        for (const it of wl) wf.appendChild(this.makeNode(it));
+        this.world.appendChild(wf);
+      } else
+        for (const layer of ["under", "world", "over"]) {
+          const list = by[layer].sort((a, b) => a.key - b.key);
+          const frag = document.createDocumentFragment();
+          for (const it of list) frag.appendChild(this.makeNode(it));
+          (layer === "world" ? this.world : this[layer]).appendChild(frag);
+        }
+      this.backdrops = (model.backdrops || []).map((b) => {
+        const d = document.createElement("div");
+        d.className = "bd";
+        const rgb = (b.color.match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3).join(",");
+        d.setAttribute("style", `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;background:rgba(${rgb},.82);`);
+        this.over.insertBefore(d, this.over.firstChild);
+        return d;
+      });
+      this.bdStart = this.env.geom().sy;
+    }
+
+    makeNode(it) {
+      const n = document.createElement("div");
+      n.style.display = "none";
+      it.node = n;
+      if (it.kind === "rect") {
+        n.className = "it r";
+        const f = document.createElement("div");
+        f.className = "f";
+        n.appendChild(f);
+      } else if (it.kind === "image") {
+        n.className = "it m";
+        n.innerHTML = IMG_ICON;
+      } else if (it.kind === "text") {
+        n.className = "it t";
+        prepText(it);
+      } else if (it.kind === "line") {
+        n.className = "it l";
+        n.innerHTML = '<svg width="1" height="1"><path fill="none"/></svg>';
+      }
+      if (it.op < 0.999) n.style.opacity = it.op;
+      if (it.blend) n.style.mixBlendMode = it.blend;
+      return n;
+    }
+
+    renderItem(it) {
+      const tw = it.twinOf;
+      if (tw && it._tv !== tw.v) {
+        it._tv = tw.v;
+        it.vis = tw.vis;
+        it.shown = tw.total ? Math.round((tw.shown / tw.total) * it.total) : it.total;
+        it.dx = tw.dx;
+        it.dy = tw.dy;
+        it.scale = tw.scale;
+        it.done = tw.done;
+        it.v++;
+      }
+      if (it.rv === it.v) return;
+      it.rv = it.v;
+      const n = it.node;
+      if (!it.vis) {
+        if (n.style.display !== "none") n.style.display = "none";
+        return;
+      }
+      if (n.style.display === "none") n.style.display = "";
+      if (it.settle) {
+        it.settle = false;
+        n.classList.add("settle");
+        clearTimeout(n._st);
+        n._st = setTimeout(() => n.classList.remove("settle"), 340);
+      }
+      if (it.kind === "line") {
+        n.style.transform = `translate(${it.dx}px,${it.dy}px)`;
+        const pts = it.pts.slice(0, it.placed);
+        const d = pts.map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ") + (it.shut ? " Z" : "");
+        const path = n.firstChild.firstChild;
+        path.setAttribute("d", d);
+        path.setAttribute("stroke", it.stroke);
+        path.setAttribute("stroke-width", it.sw);
+        path.setAttribute("stroke-linecap", "square");
+        if (it.dash) path.setAttribute("stroke-dasharray", it.dash);
+        return;
+      }
+      const w = it.draw ? it.draw.w : it.w;
+      const h = it.draw ? it.draw.h : it.h;
+      let tf = `translate(${it.x + it.dx}px,${it.y + it.dy}px)`;
+      if (it.scale !== 1) tf += ` scale(${it.scale})`;
+      n.style.transform = tf;
+      n.style.width = w + "px";
+      n.style.height = h + "px";
+      const c = it.clip;
+      n.style.clipPath =
+        it.done && c ? `inset(${Math.max(0, c.t - it.y)}px ${Math.max(0, it.x + it.w - c.r)}px ${Math.max(0, it.y + it.h - c.b)}px ${Math.max(0, c.l - it.x)}px)` : "";
+
+      if (it.kind === "rect") {
+        const css = it.mode === "master" ? it.copyOf.css : it.css;
+        if (n._css !== css) {
+          n.firstChild.setAttribute("style", css);
+          n._css = css;
+        }
+        n.classList.toggle("st", !!it.styled);
+        n.style.borderRadius = it.styled ? (it.mode === "master" ? it.copyOf.radius : it.radius) : "0px";
+      } else if (it.kind === "image") {
+        const src = it.mode === "master" ? it.copyOf : it;
+        if (n._src !== src) {
+          const old = n.querySelector(".md");
+          const m = src.media.cloneNode(true);
+          m.classList.add("md");
+          if (old) {
+            m.classList.add("swap");
+            old.replaceWith(m);
+          } else n.appendChild(m);
+          if (m.localName === "video") {
+            m.muted = true;
+            const t = parseFloat(m.getAttribute("data-t"));
+            if (t > 0) m.addEventListener("loadedmetadata", () => (m.currentTime = t), { once: true });
+            if (m.hasAttribute("data-play")) m.play().catch(() => {});
+          }
+          n._src = src;
+          if (src.frame) {
+            let fr = n.querySelector(".fr");
+            if (!fr) {
+              fr = document.createElement("div");
+              fr.className = "fr";
+              n.appendChild(fr);
+            }
+            fr.setAttribute("style", src.frame + `border-radius:${src.radius};`);
+          }
+        }
+        n.classList.toggle("st", !!it.styled);
+        n.style.borderRadius = it.styled ? src.radius : "0px";
+        n.style.boxShadow = it.styled ? src.shadow : "";
+        n.style.backgroundColor = it.styled && src.bg ? src.bg : "";
+      } else if (it.kind === "text") {
+        let content;
+        if (it.mode === "master") {
+          if (!it._mv) it._mv = it.copyOf.full.cloneNode(true);
+          content = it._mv;
+        } else content = it.live;
+        if (n.firstChild !== content) {
+          n.textContent = "";
+          n.appendChild(content);
+        }
+        if (it.mode !== "master" && it.rshown !== it.shown) {
+          it._last = reveal(it, it.shown);
+          it.rshown = it.shown;
+        }
+        content.classList.toggle("sa", !!it.selAll);
+        const wantCaret = it.editing && !it.selAll && it.mode !== "master";
+        if (wantCaret) {
+          if (!it._caret) {
+            it._caret = document.createElement("span");
+            it._caret.className = "caret";
+          }
+          const last = it._last;
+          if (last && last.parentNode) last.parentNode.insertBefore(it._caret, last.nextSibling);
+          else content.insertBefore(it._caret, content.firstChild);
+        } else if (it._caret && it._caret.parentNode) it._caret.remove();
+        if (it.scale !== 1) {
+          const ox = it.tb.x - it.x + (it.align === "center" ? it.tb.w / 2 : it.align === "right" || it.align === "end" ? it.tb.w : 0);
+          n.style.transformOrigin = `${ox}px ${it.tb.y - it.y}px`;
+        }
+      }
+    }
+
+    renderCursors(E) {
+      const vp = E.vp;
+      const seen = new Set();
+      for (const c of E.cursors) {
+        let el = this.cursorEls.get(c.id);
+        if (!el) {
+          el = document.createElement("div");
+          el.className = "cursor";
+          el.innerHTML = '<svg width="28" height="28" viewBox="0 0 28 28"></svg>';
+          this.cursorsEl.appendChild(el);
+          this.cursorEls.set(c.id, el);
+          el._shape = "";
+        }
+        seen.add(c.id);
+        const X = c.sticky ? c.x : c.x - vp.sx + vp.ox;
+        const Y = c.sticky ? c.y : c.y - vp.sy + vp.oy;
+        el.style.transform = `translate(${f1(X)}px,${f1(Y)}px)`;
+        const svg = el.firstChild;
+        if (el._shape !== c.shape) {
+          svg.innerHTML = cursorSVG(c.shape, c.color);
+          el._shape = c.shape;
+          const [hx, hy] = HOT[c.shape];
+          el._hx = hx;
+          el._hy = hy;
+          svg.style.transformOrigin = `${hx}px ${hy}px`;
+        }
+        const s = 1 - c.press * 0.12;
+        svg.style.transform = `translate(${-el._hx}px,${-el._hy}px) rotate(${f1(c.angle)}deg) scale(${s})`;
+      }
+      for (const [id, el] of this.cursorEls)
+        if (!seen.has(id)) {
+          el.remove();
+          this.cursorEls.delete(id);
+        }
+    }
+
+    renderOverlay(E) {
+      const vp = E.vp;
+      const W = this.W;
+      const H = this.H;
+      const X = (x, st) => f1(st ? x : x - vp.sx + vp.ox);
+      const Y = (y, st) => f1(st ? y : y - vp.sy + vp.oy);
+      let s = "";
+      let b = "";
+      for (const g of E.guides) {
+        if (!g.vis || g.op <= 0) continue;
+        const sw = 1 + g.flash;
+        const flt = g.flash > 0 ? ` style="filter:drop-shadow(0 0 ${f1(2 + g.flash * 3)}px ${RED})"` : "";
+        if (g.axis === "x") {
+          const x = X(g.cur);
+          s += `<line x1="${x}" x2="${x}" y1="0" y2="${H}" stroke="${RED}" stroke-width="${sw}" opacity="${f1(g.op)}"${flt}/>`;
+        } else {
+          const y = Y(g.cur);
+          s += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="${RED}" stroke-width="${sw}" opacity="${f1(g.op)}"${flt}/>`;
+        }
+      }
+      for (const it of E.editLines) {
+        const st = it.layer !== "world";
+        const pts = it.pts.slice(0, it.placed).map((p) => [X(p.x + it.dx, st), Y(p.y + it.dy, st)]);
+        const o = it.owner;
+        const all = o ? [...pts, [X(o.x, o.sticky), Y(o.y, o.sticky)]] : pts;
+        s += `<polyline points="${all.map((p) => p.join(",")).join(" ")}${it.shut && pts[0] ? " " + pts[0].join(",") : ""}" fill="none" stroke="${BLUE}" stroke-width="1.5"/>`;
+        for (const p of pts) s += `<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="#fff" stroke="${BLUE}" stroke-width="1.5"/>`;
+      }
+      const rt = E.rulers.t;
+      for (const c of E.cursors) {
+        if (!c.ov) continue;
+        const st = c.sticky;
+        for (const v of c.ov()) {
+          if (v.t === "box") {
+            const x = X(v.b.x, st);
+            const y = Y(v.b.y, st);
+            const w = f1(v.b.w);
+            const h = f1(v.b.h);
+            const col = v.color === "red" ? RED : BLUE;
+            s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${col}" stroke-width="1"/>`;
+            if (v.underline && v.underline.w > 0) {
+              const u = v.underline;
+              s += `<line x1="${X(u.x, st)}" x2="${X(u.x + u.w, st)}" y1="${Y(u.y, st)}" y2="${Y(u.y, st)}" stroke="${BLUE}" stroke-width="1.5"/>`;
+            }
+            if (v.rulerLines && rt > 0.05)
+              s += `<g stroke="${BLUE}" stroke-width="1" stroke-dasharray="2 2" opacity="${f1(rt)}"><line x1="${RULER}" x2="${x}" y1="${f1(y + h / 2)}" y2="${f1(y + h / 2)}"/><line x1="${f1(x + w / 2)}" x2="${f1(x + w / 2)}" y1="${RULER}" y2="${y}"/></g>`;
+            if (v.handles)
+              for (const [hx, hy] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]])
+                s += `<rect x="${f1(hx - 3.5)}" y="${f1(hy - 3.5)}" width="7" height="7" fill="#fff" stroke="${col}" stroke-width="1"/>`;
+            if (v.badge && w > 0) b += `<div class="badge" style="left:${f1(x + w / 2)}px;top:${f1(y + h + 8)}px;background:${col}">${v.badge}</div>`;
+          } else if (v.t === "measure") {
+            const a = { x: X(v.a.x, st), y: Y(v.a.y, st) };
+            const z = { x: X(v.b.x, st), y: Y(v.b.y, st) };
+            s += `<line x1="${a.x}" y1="${a.y}" x2="${z.x}" y2="${z.y}" stroke="${RED}" stroke-width="1"/>`;
+            const horiz = a.y === z.y;
+            b += `<div class="badge" style="left:${f1(horiz ? (a.x + z.x) / 2 : a.x + 18)}px;top:${f1(horiz ? a.y + 8 : (a.y + z.y) / 2 - 9)}px;background:${RED}">${v.label}</div>`;
+          }
+        }
+      }
+      if (s !== this._ovS) {
+        this.ov.innerHTML = s;
+        this._ovS = s;
+      }
+      if (b !== this._ovB) {
+        this.badges.innerHTML = b;
+        this._ovB = b;
+      }
+    }
+
+    renderRulers(E) {
+      const t = E.rulers.t;
+      if (t <= 0.001) {
+        if (this._rulersOn) {
+          this.rulers.innerHTML = "";
+          this._rulersOn = false;
+        }
+        return;
+      }
+      this._rulersOn = true;
+      const vp = E.vp;
+      const W = this.W;
+      const H = this.H;
+      const step = 100;
+      let u = "";
+      let a = "";
+      const x0 = Math.floor((vp.sx - vp.ox) / step) * step;
+      for (let c = x0; c - vp.sx + vp.ox < W; c += step / 2) {
+        const x = f1(c - vp.sx + vp.ox);
+        const major = c % step === 0;
+        u += `<line x1="${x}" x2="${x}" y1="${major ? 13 : 16}" y2="${RULER}" stroke="#5E5E5E"/>`;
+        if (major) u += `<text x="${f1(x + 3)}" y="11" class="rtext">${c}</text>`;
+      }
+      const y0 = Math.floor((vp.sy - vp.oy) / step) * step;
+      for (let c = y0; c - vp.sy + vp.oy < H; c += step / 2) {
+        const y = f1(c - vp.sy + vp.oy);
+        const major = c % step === 0;
+        a += `<line y1="${y}" y2="${y}" x1="${major ? 13 : 16}" x2="${RULER}" stroke="#5E5E5E"/>`;
+        if (major) a += `<text x="11" y="${f1(y - 3)}" class="rtext" transform="rotate(-90 11 ${f1(y - 3)})">${c}</text>`;
+      }
+      for (const c of E.cursors) {
+        if (!c.ov || c.sticky) continue;
+        for (const v of c.ov()) {
+          if (v.t !== "box" || !v.handles) continue;
+          const l = f1(v.b.x - vp.sx + vp.ox);
+          const r = f1(v.b.x + v.b.w - vp.sx + vp.ox);
+          const tp = f1(v.b.y - vp.sy + vp.oy);
+          const bt = f1(v.b.y + v.b.h - vp.sy + vp.oy);
+          u = `<rect x="${l}" y="0" width="${f1(r - l)}" height="${RULER}" fill="rgba(13,153,255,0.22)"/>` + u + `<text x="${f1(l + 3)}" y="11" class="rtext rsel">${Math.round(v.b.x)}</text>`;
+          a = `<rect y="${tp}" x="0" height="${f1(bt - tp)}" width="${RULER}" fill="rgba(13,153,255,0.22)"/>` + a;
+        }
+      }
+      for (const g of E.guides) {
+        if (!g.dragging) continue;
+        if (g.axis === "x") {
+          const x = f1(g.cur - vp.sx + vp.ox);
+          u += `<line x1="${x}" x2="${x}" y1="0" y2="${RULER}" stroke="${RED}"/><text x="${f1(x + 4)}" y="11" class="rtext" fill="${RED}" style="fill:${RED}">${Math.round(g.cur)}</text>`;
+        } else {
+          const y = f1(g.cur - vp.sy + vp.oy);
+          a += `<line y1="${y}" y2="${y}" x1="0" x2="${RULER}" stroke="${RED}"/>`;
+        }
+      }
+      this.rulers.innerHTML =
+        `<div class="ruler ruler-top" style="transform:translateY(${f1((t - 1) * 100)}%)"><svg width="${W}" height="${RULER}">${u}</svg></div>` +
+        `<div class="ruler ruler-left" style="transform:translateX(${f1((t - 1) * 100)}%)"><svg width="${RULER}" height="${H}">${a}</svg></div>` +
+        `<div class="ruler-corner" style="opacity:${f1(t)}"></div>`;
+    }
+
+    render(E) {
+      this.syncWorld();
+      if (this.backdrops && this.backdrops.length) {
+        const o = f1(clamp((Math.abs(E.vp.sy - this.bdStart) - 8) / 80, 0, 1));
+        if (o !== this._bdO) {
+          this._bdO = o;
+          for (const d of this.backdrops) d.style.opacity = o;
+        }
+      }
+      if (E.items) for (const it of E.items) this.renderItem(it);
+      this.renderOverlay(E);
+      this.renderCursors(E);
+      this.renderRulers(E);
+    }
+  }
+
+  // ----------------------------------------------------------------- engine
+
+  class Engine {
+    constructor(view) {
+      this.view = view;
+      this.vp = view.vp;
+      this.items = null;
+      this.tasks = [];
+      this.groups = [];
+      this.guides = [];
+      this.editLines = new Set();
+      this.cursors = [];
+      this.started = false;
+      this.ready = false;
+      this.frontier = 0;
+      this.vel = 0;
+      this.tempo = 1;
+      this.speed = 1;
+      this.time = 0;
+      this.rulers = { want: 0, t: 0, lastNeed: -10 };
+      this.lastScroll = null;
+      this.nextId = 0;
+      this.spawnCooldown = 0;
+      this.flocking = false;
+      this.lastT = null;
+      this.tv = { x: 0, y: 0 };
+      this.mouse = null;
+      this.retired = 0;
+      this.doneCount = 0;
+      this.waitCount = 0;
+      const vp = this.vp;
+      for (let n = 0; n < INTRO_AGENTS; n++) {
+        const side = n % 2 === 0;
+        const p = this.fromViewport(side ? vp.ox - 40 - rand(0, 200) : vp.ox + vp.vw + 40 + rand(0, 200), vp.oy + rand(0.05, 0.95) * vp.vh);
+        const c = this.makeCursor(p.x, p.y, n < MIN_AGENTS);
+        c.follow = true;
+        this.cursors.push(c);
+      }
+    }
+
+    setModel(m) {
+      this.items = m.items;
+      this.tasks = m.tasks;
+      this.groups = m.groups;
+      this.guides = m.guides;
+      this.guideDeps = new Map(m.guides.map((g) => [g, g.deps || []]));
+      this.waitCount = m.tasks.length;
+      this.ready = true;
+    }
+
+    makeCursor(x, y, home = false) {
+      const id = this.nextId++;
+      const fast = Math.random() < 0.25;
+      return {
+        id, x, y, home,
+        name: NAMES[id % NAMES.length],
+        color: COLORS[id % COLORS.length],
+        shape: "arrow", press: 0, task: null, gen: null, ov: null,
+        idleFor: 0, leaving: false, worked: false, sticky: false,
+        vx: 0, vy: 0, angle: 0,
+        speed: fast ? rand(1000, 1500) : rand(300, 750),
+        force: fast ? rand(3500, 6000) : rand(700, 1800),
+        spin: fast ? rand(2.2, 3.4) : rand(0.8, 1.8),
+        curl: rand(-1, 1), orbit: rand(70, 170), follow: false,
+      };
+    }
+
+    get viewTop() {
+      return this.vp.sy;
+    }
+    get viewBot() {
+      return this.vp.sy + this.vp.vh;
+    }
+    fromViewport(x, y) {
+      const vp = this.vp;
+      return { x: x - vp.ox + vp.sx, y: y - vp.oy + vp.sy };
+    }
+    taskY(t) {
+      return t.layer === "world" ? t.y : this.viewTop + t.y;
+    }
+
+    // screen position of a cursor / an item (for panning and loudness)
+    scr(c) {
+      const vp = this.vp;
+      return c.sticky ? { x: c.x, y: c.y } : { x: c.x - vp.sx + vp.ox, y: c.y - vp.sy + vp.oy };
+    }
+
+    sfxPlace(kind, it, b) {
+      if (!this.sfx) return;
+      const vp = this.vp;
+      b = b || this.bounds(it);
+      let x = b.x + b.w / 2;
+      let y = b.y + b.h / 2;
+      if (!it || it.layer === "world") {
+        x += vp.ox - vp.sx;
+        y += vp.oy - vp.sy;
+      }
+      this.sfx.place(kind, x, y, b.w, b.h, vp.vw, vp.vh, (it && it.fs) || 0);
+    }
+
+    start() {
+      if (this.started || !this.ready) return;
+      this.started = true;
+      this.startTime = this.time;
+      for (const c of this.cursors) {
+        c.follow = false;
+        c.gen = null;
+        c.angle = ((((c.angle + 180) % 360) + 360) % 360) - 180;
+      }
+      if (this.sfx) this.sfx.start();
+      if (this.onStart) this.onStart();
+    }
+
+    bounds(it) {
+      if (it.kind === "text") {
+        let h = it.tb.h;
+        if (it.editing && !it.selAll && it.total) {
+          const lines = Math.max(1, Math.round(it.tb.h / it.lh));
+          h = Math.min(it.tb.h, Math.max(it.lh, Math.ceil((it.shown / it.total) * lines) * it.lh));
+        }
+        const s = it.scale;
+        const ax = it.align === "center" ? it.tb.w * (1 - s) / 2 : it.align === "right" || it.align === "end" ? it.tb.w * (1 - s) : 0;
+        return { x: it.tb.x + it.dx + ax, y: it.tb.y + it.dy, w: it.tb.w * s, h: h * s };
+      }
+      if (it.kind === "line") {
+        return { x: it.x + it.dx, y: it.y + it.dy, w: it.w, h: it.h };
+      }
+      return {
+        x: it.x + it.dx,
+        y: it.y + it.dy,
+        w: it.draw ? it.draw.w : it.w,
+        h: it.draw ? it.draw.h : it.h,
+      };
+    }
+
+    unionBounds(list) {
+      const bs = list.map((it) => this.bounds(it));
+      const x = Math.min(...bs.map((b) => b.x));
+      const y = Math.min(...bs.map((b) => b.y));
+      return { x, y, w: Math.max(...bs.map((b) => b.x + b.w)) - x, h: Math.max(...bs.map((b) => b.y + b.h)) - y };
+    }
+
+    underline(it, b) {
+      return { x: b.x, y: b.y + (it.lh * 0.5 + it.fs * 0.42) * it.scale, w: Math.min(b.w, it.tb.w * it.scale), h: 0 };
+    }
+
+    selection(it, extra) {
+      const b = this.bounds(it);
+      return Object.assign(
+        {
+          t: "box",
+          b,
+          handles: true,
+          badge: `${Math.round(b.w)} × ${Math.round(b.h)}`,
+          rulerLines: true,
+          underline: it.kind === "text" ? this.underline(it, b) : undefined,
+        },
+        extra,
+      );
+    }
+
+    available() {
+      const out = [];
+      for (const t of this.tasks) {
+        if (t.state !== "wait") continue;
+        if (t.layer === "world" && t.gate > this.frontier) continue;
+        let ok = true;
+        for (const d of t.deps)
+          if (d.state !== "done") {
+            ok = false;
+            break;
+          }
+        if (ok) out.push(t);
+      }
+      return out;
+    }
+
+    pick(c, list) {
+      let best = null;
+      let bestS = Infinity;
+      const top = this.viewTop - 40;
+      const bot = this.viewBot;
+      const cy = c.sticky ? c.y + this.viewTop : c.y;
+      for (const t of list) {
+        const y = this.taskY(t);
+        const u = y >= top && y <= bot ? 0 : y < top ? 1 : 2;
+        const s = u * 1e6 + (u === 1 ? top - y : y) * 0.6 + Math.abs(y - cy) * 0.4 - (t.spec.type === "guide" ? 5e5 : 0);
+        if (s < bestS) {
+          bestS = s;
+          best = t;
+        }
+      }
+      return best;
+    }
+
+    // work that's unlocked but unfinished (things past the frontier need scrolling, not waiting)
+    backlog() {
+      let n = 0;
+      for (const t of this.tasks) if (t.state !== "done" && (t.layer !== "world" || t.gate <= this.frontier)) n++;
+      return n;
+    }
+
+    step(dt) {
+      dt = Math.min(dt, 0.05);
+      this.time += dt;
+      const vp = (this.vp = this.view.vp);
+      const sv = Math.abs(vp.sy - (this.lastScroll == null ? vp.sy : this.lastScroll)) / Math.max(dt, 0.001);
+      this.lastScroll = vp.sy;
+      this.vel = Math.max(this.vel * Math.exp(-dt * 1.2), this.vel * 0.7 + sv * 0.3);
+      if (this.started) this.frontier = Math.max(this.frontier, this.viewBot);
+      const avail = this.started ? this.available() : [];
+      this.tempo = clamp(2.1 + this.vel / 900 + (avail.length / Math.max(1, this.cursors.length)) * 0.5, 2.1, 4.5) * this.speed;
+
+      if (this.rulers.want > 0) this.rulers.lastNeed = this.time;
+      const rt = this.time - this.rulers.lastNeed < 0.7 ? 1 : 0;
+      this.rulers.t += (rt - this.rulers.t) * Math.min(1, dt * 10);
+      if (Math.abs(rt - this.rulers.t) < 0.002) this.rulers.t = rt;
+
+      for (const g of this.guides) {
+        if (!g.vis) continue;
+        if (g.flash > 0) g.flash = Math.max(0, g.flash - dt * 1.5);
+        const deps = this.guideDeps.get(g) || [];
+        if (g.shownAt == null) g.shownAt = this.time;
+        if (!g.dragging && g.op > 0 && this.time - g.shownAt > 7 && !deps.some((t) => t.state === "active")) g.op = Math.max(0, g.op - dt * 1.2);
+        else if (!g.dragging && deps.every((t) => t.state === "done")) {
+          const last = Math.max(0, ...deps.map((t) => t.doneAt));
+          if (this.time - last > 1.2 && g.op > 0) g.op = Math.max(0, g.op - dt * 1.2);
+        }
+      }
+
+      if (!this.flocking && this.started && this.waitCount === 0) {
+        for (const c of this.cursors)
+          if (!c.task && !c.follow) {
+            c.follow = true;
+            c.gen = null;
+            c.leaving = false;
+            c.ov = null;
+            c.shape = "arrow";
+          }
+        if (this.cursors.every((c) => c.follow)) {
+          this.flocking = true;
+          this.endTime = this.time;
+          if (this.onComplete) this.onComplete();
+        }
+      }
+      if (this.flocking) {
+        this.flock(dt);
+        return;
+      }
+      if (!this.started) {
+        const center = this.fromViewport(vp.ox + vp.vw / 2, vp.oy + vp.vh / 2);
+        if (this.follow(dt, this.cursors, center, 0.7) && this.ready) this.start();
+        return;
+      }
+      if (this.cursors.some((c) => c.follow))
+        this.follow(
+          dt,
+          this.cursors.filter((c) => c.follow),
+        );
+
+      this.spawnCooldown -= dt;
+      const want = clamp(MIN_AGENTS + Math.floor(this.vel / 40) + Math.floor(avail.length / 2), MIN_AGENTS, MAX_AGENTS);
+      const active = this.cursors.filter((c) => !c.leaving).length;
+      const busy = this.cursors.filter((c) => c.task).length;
+      if (active < want && avail.length > active - busy && this.spawnCooldown <= 0) {
+        const left = Math.random() < 0.5;
+        const p = this.fromViewport(left ? vp.ox - 40 : vp.ox + vp.vw + 40, vp.oy + rand(0.2, 0.8) * vp.vh);
+        this.cursors.push(this.makeCursor(p.x, p.y));
+        this.spawnCooldown = 0.035;
+      }
+
+      for (const c of this.cursors) {
+        if (c.task || c.leaving || c.follow) continue;
+        const t = this.pick(c, avail);
+        if (!t) continue;
+        avail.splice(avail.indexOf(t), 1);
+        t.state = "active";
+        this.waitCount--;
+        c.task = t;
+        c.worked = true;
+        c.idleFor = 0;
+        if (t.layer !== "world") {
+          c.sticky = true;
+          c.x += vp.ox - vp.sx;
+          c.y += vp.oy - vp.sy;
+        }
+        c.gen = this.run(c, t);
+      }
+
+      for (const c of [...this.cursors]) {
+        if (c.follow) continue;
+        c.press = Math.max(0, c.press - dt * 6);
+        if (c.angle !== 0) c.angle = Math.abs(c.angle) < 0.5 ? 0 : c.angle * (1 - Math.min(1, dt * 10));
+        if (!c.task) {
+          c.idleFor += dt;
+          if (!c.leaving && c.idleFor > 2.5 && this.cursors.filter((m) => !m.leaving).length > MIN_AGENTS && !c.home) {
+            c.leaving = true;
+            c.gen = this.leave(c);
+          }
+          if (!c.gen) c.gen = this.idle(c);
+        }
+        if (c.gen.next(dt).done) {
+          if (c.task) {
+            c.task.state = "done";
+            c.task.doneAt = this.time;
+            this.doneCount++;
+            c.task = null;
+            c.ov = null;
+            if (c.sticky) {
+              c.sticky = false;
+              c.x -= vp.ox - vp.sx;
+              c.y -= vp.oy - vp.sy;
+            }
+            c.shape = "arrow";
+          }
+          c.gen = null;
+          if (c.leaving) {
+            if (c.worked) this.retired++;
+            this.cursors.splice(this.cursors.indexOf(c), 1);
+          }
+        }
+      }
+    }
+
+    flockTarget() {
+      if (this.mouse) return this.fromViewport(this.mouse.x, this.mouse.y);
+      const t = this.time;
+      const vp = this.vp;
+      return this.fromViewport(vp.ox + vp.vw * (0.5 + 0.28 * Math.sin(t * 0.37)), vp.oy + vp.vh * (0.5 + 0.25 * Math.sin(t * 0.53 + 1)));
+    }
+
+    flock(dt) {
+      this.spawnCooldown -= dt;
+      if (this.cursors.length < FLOCK_AGENTS && this.spawnCooldown <= 0 && !this.releasing) {
+        const vp = this.vp;
+        const left = Math.random() < 0.5;
+        const p = this.fromViewport(left ? vp.ox - 30 : vp.ox + vp.vw + 30, vp.oy + rand(0.1, 0.9) * vp.vh);
+        const c = this.makeCursor(p.x, p.y);
+        c.follow = true;
+        this.cursors.push(c);
+        this.spawnCooldown = 0.04;
+      }
+      if (this.releasing) {
+        for (const c of [...this.cursors]) {
+          if (!c.gen) c.gen = this.leave(c);
+          if (c.gen.next(dt).done) this.cursors.splice(this.cursors.indexOf(c), 1);
+        }
+        return;
+      }
+      this.follow(dt, this.cursors);
+    }
+
+    // Boids-ish orbit around a target, ported from the original.
+    follow(dt, list, target, scale = 1) {
+      const m = this.mouse ? this.fromViewport(this.mouse.x, this.mouse.y) : null;
+      const o = target || this.flockTarget();
+      const time = this.time;
+      if (m && this.lastT && dt > 0) {
+        const k = Math.min(1, dt * 18);
+        this.tv.x += ((m.x - this.lastT.x) / dt - this.tv.x) * k;
+        this.tv.y += ((m.y - this.lastT.y) / dt - this.tv.y) * k;
+      }
+      this.lastT = m;
+      const R = 135 * scale * (1 + 0.18 * Math.sin(time * 0.55));
+      const swirl = Math.tanh(Math.cos(time * 0.11) * 3);
+      const want = [];
+      for (const c of list) {
+        const vx = c.x - o.x;
+        const vy = c.y - o.y;
+        const d = Math.hypot(vx, vy) || 0.01;
+        const nx = vx / d;
+        const ny = vy / d;
+        const ang = Math.atan2(vy, vx);
+        const off = (c.orbit - 120) * 0.55 * scale;
+        const rr = R * (1 + 0.3 * Math.sin(3 * ang + time * 0.7)) + off;
+        const tang = 300 * (0.7 + c.spin * 0.2) * swirl;
+        const rad = clamp((rr - d) * 4, -2600, 1400);
+        const far = Math.min(1, Math.max(0, (d - rr) / 600));
+        want.push([-ny * tang + nx * rad - ny * c.curl * 400 * far, nx * tang + ny * rad + nx * c.curl * 400 * far]);
+      }
+      for (let i = 0; i < list.length; i++) {
+        const c = list[i];
+        let ax = 0;
+        let ay = 0;
+        let wsum = 0;
+        for (let j = 0; j < list.length; j++) {
+          if (j === i) continue;
+          const q = list[j];
+          const d = Math.hypot(q.x - c.x, q.y - c.y);
+          if (d > 90) continue;
+          const w = 1 - d / 90;
+          ax += q.vx * w;
+          ay += q.vy * w;
+          wsum += w;
+        }
+        let [fx, fy] = want[i];
+        if (wsum > 0) {
+          fx = fx * 0.7 + (ax / wsum) * 0.3;
+          fy = fy * 0.7 + (ay / wsum) * 0.3;
+        }
+        const dist = Math.max(0, Math.hypot(c.x - o.x, c.y - o.y) - 180 * scale);
+        const maxV = c.speed * (1.3 + Math.min(3.2, dist / 90));
+        const L = Math.hypot(fx, fy);
+        if (L > maxV) {
+          fx *= maxV / L;
+          fy *= maxV / L;
+        }
+        let gx = (fx - c.vx) * 6;
+        let gy = (fy - c.vy) * 6;
+        const maxF = c.force * (1.4 + Math.min(5, dist / 50));
+        const G = Math.hypot(gx, gy);
+        if (G > maxF) {
+          gx *= maxF / G;
+          gy *= maxF / G;
+        }
+        c.vx += gx * dt;
+        c.vy += gy * dt;
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+      }
+      const R0 = 48;
+      let touched = false;
+      if (m)
+        for (const c of list) {
+          const vx = c.x - m.x;
+          const vy = c.y - m.y;
+          const d = Math.hypot(vx, vy) || 0.01;
+          if (d >= R0) continue;
+          touched = true;
+          const nx = vx / d;
+          const ny = vy / d;
+          c.x = m.x + nx * R0;
+          c.y = m.y + ny * R0;
+          const rel = (c.vx - this.tv.x) * nx + (c.vy - this.tv.y) * ny;
+          if (rel < 0) {
+            c.vx -= nx * rel * 1.6;
+            c.vy -= ny * rel * 1.6;
+          }
+          c.vx += nx * 260;
+          c.vy += ny * 260;
+        }
+      for (const c of list) {
+        if (Math.hypot(c.vx, c.vy) < 30) continue;
+        const d = ((((Math.atan2(c.vy, c.vx) * 180) / Math.PI + 128 - c.angle + 540) % 360) + 360) % 360 - 180;
+        c.angle += d * Math.min(1, dt * 8);
+        c.press = Math.max(0, c.press - dt * 6);
+      }
+      return touched;
+    }
+
+    // ------------------------------------------------------- primitives
+
+    *wait(t) {
+      let n = 0;
+      while (n < t) n += (yield) * this.tempo;
+    }
+
+    *moveTo(c, target, o = {}) {
+      const get = typeof target === "function" ? target : () => target;
+      const x0 = c.x;
+      const y0 = c.y;
+      const p0 = get();
+      const dist = Math.hypot(p0.x - x0, p0.y - y0);
+      if (dist < 0.5) {
+        c.x = p0.x;
+        c.y = p0.y;
+        if (o.onStep) o.onStep();
+        return;
+      }
+      const dur = clamp(0.12 + Math.sqrt(dist) * 0.021, 0.14, 0.9) / (o.speed || 1);
+      const bend = (o.bend != null ? o.bend : (Math.random() < 0.5 ? -1 : 1) * rand(0.04, 0.14)) * Math.min(dist, 600);
+      let t = 0;
+      while (t < dur) {
+        t += (yield) * this.tempo;
+        const k = Math.min(1, t / dur);
+        const e = o.drag || k < 0.15 ? easeInOut(k) : easeOut(k);
+        const p = get();
+        const dx = p.x - x0;
+        const dy = p.y - y0;
+        const L = Math.hypot(dx, dy) || 1;
+        const off = Math.sin(Math.PI * e) * bend;
+        c.x = x0 + dx * e + (-dy / L) * off;
+        c.y = y0 + dy * e + (dx / L) * off;
+        if (o.onStep) o.onStep();
+      }
+      const p = get();
+      c.x = p.x;
+      c.y = p.y;
+      if (o.onStep) o.onStep();
+    }
+
+    *click(c) {
+      c.press = 1;
+      if (this.sfx) this.sfx.press(this.scr(c).x, this.vp.vw);
+      yield* this.wait(0.07);
+    }
+
+    *type(it, c) {
+      const N = it.total;
+      const k = clamp(70 / Math.max(1, N), 0.06, 1);
+      let budget = 0;
+      let i = it.shown;
+      while (i < N) {
+        budget += (yield) * this.tempo;
+        while (i < N && budget > 0) {
+          const ch = it.seq[i];
+          let d = rand(0.012, 0.04);
+          if (ch === " ") d += rand(0, 0.03);
+          if (ch === "\n") d += 0.1;
+          if (Math.random() < 0.025) d += rand(0.08, 0.2);
+          budget -= d * k;
+          i++;
+        }
+        if (c && this.sfx && i > it.shown) this.sfx.key(this.scr(c).x, this.vp.vw, c.id, i - it.shown, /\s/.test(it.seq.slice(it.shown, i)) ? 1 : 0);
+        it.shown = i;
+        bump(it);
+      }
+    }
+
+    *idle(c) {
+      for (;;) {
+        const vp = this.vp;
+        const top = this.viewTop;
+        const bot = this.viewBot;
+        const p = { x: rand(vp.sx + vp.vw * 0.17, vp.sx + vp.vw * 0.83), y: rand(top + (bot - top) * 0.2, top + (bot - top) * 0.8) };
+        yield* this.moveTo(c, p, { speed: 0.35 });
+        let w = rand(0.4, 1.4);
+        while (w > 0) {
+          w -= yield;
+          if (c.y < this.viewTop || c.y > this.viewBot) break;
+        }
+      }
+    }
+
+    *leave(c) {
+      const right = c.x > this.vp.sx + this.vp.vw / 2;
+      yield* this.moveTo(
+        c,
+        () => {
+          const vp = this.vp;
+          return this.fromViewport(right ? vp.ox + vp.vw + 60 : vp.ox - 60, c.y - this.viewTop + vp.oy);
+        },
+        { speed: 0.8 },
+      );
+    }
+
+    run(c, t) {
+      const s = t.spec;
+      switch (s.type) {
+        case "rect":
+          return this.drawBox(c, s.it, false);
+        case "image":
+          return this.drawBox(c, s.it, true);
+        case "line":
+          return this.drawLine(c, s.it);
+        case "text":
+          return this.drawText(c, s.it, s.snap || null, !!s.grow);
+        case "guide":
+          return this.dragGuide(c, s.g);
+        case "dup":
+          return this.duplicate(c, s.g, s.k);
+        case "edit":
+          return this.editText(c, s.it);
+        case "restyle":
+        case "swap":
+          return this.restyle(c, s.it);
+      }
+      return this.wait(0.1);
+    }
+
+    // Where a drag should end so a huge box doesn't drag the cursor off-screen.
+    dragEnd(c, it) {
+      const vp = this.vp;
+      const screen = c.sticky;
+      const right = screen ? vp.ox + vp.vw : vp.sx + vp.vw;
+      const bot = screen ? vp.oy + vp.vh : this.viewBot;
+      const x = it.x + it.w > right - 16 ? Math.max(it.x + Math.min(it.w, 40), right - 30) : it.x + it.w;
+      const y = it.y + it.h > bot - 16 ? Math.max(it.y + Math.min(it.h, 40), bot - 40) : it.y + it.h;
+      return { x: Math.min(x, it.x + it.w), y: Math.min(y, it.y + it.h) };
+    }
+
+    *drawBox(c, it, isImg) {
+      c.shape = "cross";
+      yield* this.moveTo(c, { x: it.x, y: it.y });
+      c.press = 1;
+      it.vis = true;
+      if (it.big) it.styled = true;
+      it.draw = { w: 0, h: 0 };
+      bump(it);
+      c.ov = () => [this.selection(it)];
+      const end = this.dragEnd(c, it);
+      yield* this.moveTo(c, end, {
+        speed: 0.75,
+        drag: true,
+        bend: 0,
+        onStep: () => {
+          it.draw = { w: Math.max(0, c.x - it.x), h: Math.max(0, c.y - it.y) };
+          bump(it);
+        },
+      });
+      if (end.x < it.x + it.w - 0.5 || end.y < it.y + it.h - 0.5) {
+        const w0 = it.draw.w;
+        const h0 = it.draw.h;
+        let k = 0;
+        while (k < 1) {
+          k = Math.min(1, k + ((yield) * this.tempo) / 0.5);
+          const e = easeOut(k);
+          it.draw = { w: w0 + (it.w - w0) * e, h: h0 + (it.h - h0) * e };
+          bump(it);
+        }
+      }
+      it.draw = null;
+      bump(it);
+      c.shape = "arrow";
+      yield* this.wait(rand(0.18, 0.3));
+      it.styled = true;
+      bump(it);
+      this.sfxPlace(isImg ? "image" : "rect", it);
+      yield* this.wait(isImg ? 0.5 : 0.35);
+      c.ov = null;
+      it.done = true;
+      bump(it);
+    }
+
+    *drawLine(c, it) {
+      c.shape = "pen-add";
+      yield* this.moveTo(c, it.pts[0]);
+      yield* this.click(c);
+      it.vis = true;
+      it.edit = true;
+      it.placed = 1;
+      it.owner = c;
+      bump(it);
+      this.editLines.add(it);
+      c.shape = "pen";
+      for (let i = 1; i < it.pts.length; i++) {
+        yield* this.moveTo(c, it.pts[i], { bend: rand(-0.03, 0.03) });
+        yield* this.click(c);
+        it.placed = i + 1;
+        bump(it);
+        yield* this.wait(rand(0.04, 0.12));
+      }
+      it.owner = null;
+      bump(it);
+      yield* this.moveTo(c, { x: c.x + rand(14, 30), y: c.y + rand(10, 24) }, { speed: 1.4 });
+      yield* this.wait(0.3);
+      it.edit = false;
+      this.editLines.delete(it);
+      it.done = true;
+      bump(it);
+      this.sfxPlace("line", it);
+    }
+
+    *drawText(c, it, guide, grow) {
+      if (guide) {
+        if (guide.axis === "x") {
+          it.dx = rand(28, 64);
+          it.dy = rand(-8, 8);
+        } else {
+          it.dx = rand(-8, 8);
+          it.dy = rand(18, 34) * (Math.random() < 0.5 ? -1 : 1);
+        }
+      }
+      if (grow) it.scale = Math.min(1, 18 / it.fs);
+      const b0 = this.bounds(it);
+      c.shape = "cross";
+      yield* this.moveTo(c, { x: b0.x, y: b0.y });
+      const lineH = Math.min(b0.h, it.lh * it.scale);
+      if (b0.w < 140 && it.tb.h < it.lh * 1.6) {
+        yield* this.click(c);
+      } else {
+        c.press = 1;
+        const ghost = { x: b0.x, y: b0.y, w: 0, h: 0 };
+        c.ov = () => [{ t: "box", b: ghost, handles: true, badge: `${Math.round(ghost.w)} × ${Math.round(ghost.h)}`, rulerLines: true }];
+        yield* this.moveTo(
+          c,
+          { x: b0.x + b0.w, y: b0.y + lineH },
+          {
+            speed: 0.9,
+            drag: true,
+            bend: 0,
+            onStep: () => {
+              ghost.w = Math.max(0, c.x - b0.x);
+              ghost.h = Math.max(0, c.y - b0.y);
+            },
+          },
+        );
+      }
+      it.vis = true;
+      it.editing = true;
+      it.shown = 0;
+      bump(it);
+      c.shape = "ibeam";
+      c.ov = () => [{ t: "box", b: this.bounds(it) }];
+      yield* this.moveTo(c, { x: c.x + rand(-30, 10), y: c.y + rand(10, 30) }, { speed: 1.5 });
+      yield* this.type(it, c);
+      yield* this.wait(0.12);
+      it.editing = false;
+      bump(it);
+      this.sfxPlace("text", it);
+      c.shape = "arrow";
+      c.ov = () => [this.selection(it)];
+      if (grow) {
+        const steps = [24, 32, 40, 48, 56, 64, 72, 88, 104].filter((s) => s < it.fs && s > 18);
+        let k = 0;
+        for (const s of [...steps, it.fs]) {
+          yield* this.wait(0.06);
+          it.scale = s / it.fs;
+          bump(it);
+          if (this.sfx) this.sfx.grow(k++, this.scr(c).x, this.vp.vw);
+        }
+        it.scale = 1;
+        bump(it);
+        yield* this.wait(0.15);
+      }
+      if (guide) {
+        // give the guide a moment to land; never block a cursor on it
+        let waited = 0;
+        while (guide.task.state !== "done" && waited < 1.6) waited += (yield) * this.tempo;
+        if (guide.task.state !== "done") guide = null;
+      }
+      if (guide) {
+        const u = this.bounds(it);
+        const a = { x: u.x + Math.min(u.w * 0.4, 60) + rand(-6, 6), y: u.y + Math.min(u.h * 0.5, 22) };
+        yield* this.moveTo(c, a);
+        c.press = 1;
+        const p = { x: a.x - it.dx, y: a.y - it.dy };
+        const m = {
+          x: p.x + (guide.axis === "x" ? -rand(2, 5) : rand(-6, 6)),
+          y: p.y + (guide.axis === "y" ? -rand(2, 5) : rand(-3, 3)),
+        };
+        const drag = () => {
+          let h = c.x - p.x;
+          let v = c.y - p.y;
+          if (guide.axis === "x" && Math.abs(h) < 9) {
+            if (h !== 0 && it.dx !== 0) {
+              if (guide.flash < 0.5 && this.sfx) this.sfx.snap(this.scr(c).x, this.vp.vw);
+              guide.flash = 1;
+            }
+            h = 0;
+          }
+          if (guide.axis === "y" && Math.abs(v) < 9) {
+            if (v !== 0 && it.dy !== 0) {
+              if (guide.flash < 0.5 && this.sfx) this.sfx.snap(this.scr(c).x, this.vp.vw);
+              guide.flash = 1;
+            }
+            v = 0;
+          }
+          it.dx = h;
+          it.dy = v;
+          bump(it);
+        };
+        yield* this.moveTo(c, m, { speed: 0.6, drag: true, onStep: drag });
+        yield* this.wait(0.1);
+        yield* this.moveTo(c, p, { speed: 2, onStep: drag });
+        it.dx = 0;
+        it.dy = 0;
+        bump(it);
+        yield* this.wait(0.25);
+      } else if (it.dx || it.dy) {
+        const dx0 = it.dx;
+        const dy0 = it.dy;
+        let k = 0;
+        while (k < 1) {
+          k = Math.min(1, k + ((yield) * this.tempo) / 0.3);
+          const e = easeInOut(k);
+          it.dx = dx0 * (1 - e);
+          it.dy = dy0 * (1 - e);
+          bump(it);
+        }
+        yield* this.wait(0.15);
+      } else yield* this.wait(0.2);
+      c.ov = null;
+      it.done = true;
+      bump(it);
+    }
+
+    *dragGuide(c, g) {
+      this.rulers.want++;
+      try {
+        const r = rand(-0.15, 0.15);
+        const from = () => {
+          const vp = this.vp;
+          return g.axis === "x"
+            ? this.fromViewport(vp.ox + 10, vp.oy + vp.vh * (0.45 + r))
+            : this.fromViewport(vp.ox + vp.vw * 0.3 + r * 200, vp.oy + 10);
+        };
+        c.shape = "arrow";
+        yield* this.moveTo(c, from);
+        while (this.rulers.t < 0.95) yield;
+        yield* this.moveTo(c, from, { speed: 3 });
+        c.press = 1;
+        c.shape = g.axis === "x" ? "ew" : "ns";
+        g.vis = true;
+        g.dragging = true;
+        g.op = 1;
+        const upd = () => {
+          g.cur = g.axis === "x" ? c.x : c.y;
+        };
+        upd();
+        const to = () => {
+          const s = from();
+          return g.axis === "x" ? { x: g.pos, y: s.y + 40 } : { x: s.x + 30, y: g.pos };
+        };
+        yield* this.moveTo(c, to, { speed: 0.55, drag: true, onStep: upd });
+        g.cur = g.pos;
+        g.dragging = false;
+        if (this.sfx) {
+          const p = this.scr(c);
+          this.sfx.place("guide", p.x, p.y, 1, 1, this.vp.vw, this.vp.vh, 0);
+        }
+        c.shape = "arrow";
+        yield* this.wait(0.25);
+      } finally {
+        this.rulers.want--;
+      }
+    }
+
+    *duplicate(c, g, k) {
+      const dst = g.dst[k];
+      let src = g.src;
+      const cand = [g.src, ...g.dst.filter((d) => d.task.state === "done")];
+      const dd = (a) => Math.hypot(a.box.x - dst.box.x, a.box.y - dst.box.y);
+      for (const s of cand) if (dd(s) < dd(src)) src = s;
+      const sb = this.unionBounds(src.items);
+      c.shape = "arrow";
+      const u = { x: sb.x + Math.min(sb.w * 0.45, 70) + rand(-8, 8), y: sb.y + Math.min(sb.h * 0.45, 30) + rand(-4, 4) };
+      yield* this.moveTo(c, u);
+      yield* this.click(c);
+      c.ov = () => [{ t: "box", b: sb, handles: true, badge: `${Math.round(sb.w)} × ${Math.round(sb.h)}` }];
+      yield* this.wait(rand(0.15, 0.3));
+      c.shape = "dup";
+      yield* this.wait(0.12);
+      c.press = 1;
+      const ox = src.box.x - dst.box.x;
+      const oy = src.box.y - dst.box.y;
+      for (const it of dst.items) {
+        it.vis = true;
+        it.mode = "master";
+        it.dx = ox;
+        it.dy = oy;
+        if (it.kind === "rect" || it.kind === "image") {
+          it.styled = true;
+          it.draw = null;
+        }
+        if (it.kind === "line") {
+          it.placed = it.pts.length;
+        }
+        bump(it);
+      }
+      const m = { x: u.x - ox, y: u.y - oy };
+      c.ov = () => {
+        const cb = this.unionBounds(dst.items);
+        const h = [
+          { t: "box", b: sb, color: "red" },
+          { t: "box", b: cb, color: "red" },
+        ];
+        const sp = this.spacing(sb, cb);
+        if (sp) h.push(sp);
+        return h;
+      };
+      yield* this.moveTo(c, m, {
+        speed: 0.6,
+        drag: true,
+        onStep: () => {
+          for (const it of dst.items) {
+            it.dx = ox + (c.x - u.x);
+            it.dy = oy + (c.y - u.y);
+            bump(it);
+          }
+        },
+      });
+      this.sfxPlace("dup", dst.items[0], this.unionBounds(dst.items));
+      for (const it of dst.items) {
+        it.dx = 0;
+        it.dy = 0;
+        it.settle = true;
+        if (!it.editTask) it.mode = "own";
+        if (it.kind === "text" && it.mode === "own") it.shown = it.total;
+        bump(it);
+      }
+      yield* this.wait(0.1);
+      c.shape = "arrow";
+      c.ov = () => {
+        const cb = this.unionBounds(dst.items);
+        return [{ t: "box", b: cb, handles: true, badge: `${Math.round(cb.w)} × ${Math.round(cb.h)}` }];
+      };
+      yield* this.wait(0.35);
+      for (const it of dst.items)
+        if (!it.editTask) {
+          it.done = true;
+          bump(it);
+        }
+    }
+
+    spacing(a, b) {
+      const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+      const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+      if (oy > 0) {
+        const y = Math.max(a.y, b.y) + oy / 2;
+        const [l, r] = a.x < b.x ? [a, b] : [b, a];
+        const gap = r.x - (l.x + l.w);
+        if (gap > 0) return { t: "measure", a: { x: l.x + l.w, y }, b: { x: r.x, y }, label: String(Math.round(gap)) };
+      } else if (ox > 0) {
+        const x = Math.max(a.x, b.x) + ox / 2;
+        const [t, btm] = a.y < b.y ? [a, b] : [b, a];
+        const gap = btm.y - (t.y + t.h);
+        if (gap > 0) return { t: "measure", a: { x, y: t.y + t.h }, b: { x, y: btm.y }, label: String(Math.round(gap)) };
+      }
+      return null;
+    }
+
+    *editText(c, it) {
+      c.shape = "arrow";
+      const b = this.bounds(it);
+      yield* this.moveTo(c, { x: b.x + Math.min(b.w * 0.5, 50) + rand(-5, 5), y: b.y + Math.min(it.lh, b.h) * 0.55 });
+      yield* this.click(c);
+      yield* this.wait(0.08);
+      yield* this.click(c);
+      it.selAll = true;
+      it.editing = true;
+      bump(it);
+      c.shape = "ibeam";
+      c.ov = () => [{ t: "box", b: this.bounds(it) }];
+      yield* this.wait(rand(0.2, 0.35));
+      it.mode = "own";
+      it.selAll = false;
+      it.shown = 0;
+      bump(it);
+      yield* this.type(it, c);
+      yield* this.wait(0.12);
+      it.editing = false;
+      bump(it);
+      c.shape = "arrow";
+      c.ov = () => [this.selection(it)];
+      this.sfxPlace("edit", it);
+      yield* this.wait(0.3);
+      c.ov = null;
+      it.done = true;
+      bump(it);
+    }
+
+    *restyle(c, it) {
+      c.shape = "arrow";
+      const b = this.bounds(it);
+      yield* this.moveTo(c, { x: b.x + Math.min(b.w * 0.5, 60) + rand(-6, 6), y: b.y + Math.min(b.h * 0.5, 30) + rand(-4, 4) });
+      yield* this.click(c);
+      c.ov = () => [this.selection(it)];
+      yield* this.wait(rand(0.15, 0.3));
+      it.mode = "own";
+      bump(it);
+      this.sfxPlace(it.kind === "image" ? "image" : "restyle", it);
+      yield* this.wait(0.4);
+      c.ov = null;
+      it.done = true;
+      bump(it);
+    }
+  }
+
+  // ------------------------------------------------------------------ sound
+
+  // A glass piano in E. Every finished piece of the page plays one note of the
+  // E major pentatonic, quantized to a soft 16th-note grid, so a busy swarm comes
+  // out as a generative melody: big sections low, small things high, pitch rising
+  // left to right, panned to where the cursor is. Typing and clicks are quiet
+  // paper ticks underneath. All synthesized; no audio files.
+  const PENTA = [0, 2, 4, 7, 9]; // E F# G# B C#
+  const E2 = 40;
+  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  let soundPref = true;
+  const SPK_ICON = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6v4h2.5l3.5 3V3L5 6z" fill="currentColor"/>';
+
+  class Sound {
+    constructor() {
+      this.on = soundPref;
+      this.ctx = null;
+      this.bpm = 104;
+      this.slots = new Map();
+      this.lastKey = new Map();
+      this.keyTimes = [];
+      this.pressTimes = [];
+      this.ends = []; // when each sounding piano voice dies out
+      this.fakeNow = null; // offline renders drive the clock explicitly
+    }
+
+    init(offline) {
+      if (this.ctx) return true;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        this.ctx = offline || new Ctx({ latencyHint: "interactive" });
+      } catch (_) {
+        return false;
+      }
+      const ctx = this.ctx;
+      const out = ctx.createGain();
+      out.gain.value = this.on ? 1 : 0;
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -18;
+      comp.knee.value = 14;
+      comp.ratio.value = 5;
+      comp.attack.value = 0.003;
+      comp.release.value = 0.3;
+      const master = ctx.createGain();
+      master.gain.value = 0.9;
+      master.connect(comp);
+      comp.connect(out);
+      out.connect(ctx.destination);
+      const verb = ctx.createConvolver();
+      verb.buffer = this.impulse(3.2, 2.4);
+      const wet = ctx.createGain();
+      wet.gain.value = 0.5;
+      verb.connect(wet);
+      wet.connect(master);
+      this.out = out;
+      this.master = master;
+      this.verb = verb;
+      this.noiseBuf = this.noise(1.5);
+      this.t0 = this.now();
+      return true;
+    }
+
+    now() {
+      return this.fakeNow != null ? this.fakeNow : this.ctx.currentTime;
+    }
+
+    // Generated room: decaying stereo noise, darkened as it rings out.
+    impulse(secs, decay) {
+      const sr = this.ctx.sampleRate;
+      const n = Math.floor(sr * secs);
+      const b = this.ctx.createBuffer(2, n, sr);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = b.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < n; i++) {
+          const k = i / n;
+          const a = 0.55 - 0.4 * k; // lowpass closes over time: warm tail
+          lp += a * (Math.random() * 2 - 1 - lp);
+          d[i] = lp * Math.pow(1 - k, decay) * (i < sr * 0.012 ? i / (sr * 0.012) : 1);
+        }
+      }
+      return b;
+    }
+
+    noise(secs) {
+      const sr = this.ctx.sampleRate;
+      const b = this.ctx.createBuffer(1, Math.floor(sr * secs), sr);
+      const d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      return b;
+    }
+
+    setOn(on) {
+      this.on = soundPref = on;
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      this.out.gain.cancelScheduledValues(t);
+      this.out.gain.setTargetAtTime(on ? 1 : 0, t, 0.05);
+      if (on) this.resume();
+    }
+
+    resume() {
+      if (this.ctx && this.ctx.state === "suspended" && this.ctx.resume) this.ctx.resume().catch(() => {});
+    }
+
+    get blocked() {
+      return !!this.ctx && this.ctx.state !== "running" && this.fakeNow == null;
+    }
+
+    log(fn, args) {
+      if (Array.isArray(window.__swarmSfxLog)) window.__swarmSfxLog.push({ t: performance.now() / 1000, fn, args });
+    }
+
+    ready() {
+      return this.ctx && this.on && (this.fakeNow != null || this.ctx.state === "running");
+    }
+
+    // next 16th-note on the grid (or 8th for slow, low events)
+    grid(div = 4) {
+      const step = 60 / this.bpm / div;
+      const now = this.now() + 0.015;
+      const k = Math.ceil((now - this.t0) / step);
+      return { when: this.t0 + k * step, slot: `${div}:${k}` };
+    }
+
+    pan(x, vw) {
+      return clamp((x / Math.max(1, vw)) * 1.6 - 0.8, -0.8, 0.8);
+    }
+
+    bus(when, pan, send) {
+      const g = this.ctx.createGain();
+      const p = this.ctx.createStereoPanner();
+      p.pan.setValueAtTime(pan, when);
+      g.connect(p);
+      p.connect(this.master);
+      if (send) {
+        const s = this.ctx.createGain();
+        s.gain.value = send;
+        p.connect(s);
+        s.connect(this.verb);
+      }
+      return g;
+    }
+
+    // Glass piano: a few sine partials (one inharmonic, for the glass) with a
+    // soft felt-hammer tick, long exponential ring.
+    piano(midi, when, vel, pan, ring = 2.4) {
+      const now = this.now();
+      this.ends = this.ends.filter((e) => e > now);
+      if (this.ends.length >= 28) return;
+      const ctx = this.ctx;
+      const f = mtof(midi);
+      const v = this.bus(when, pan, 0.85);
+      v.gain.value = 0.3 * vel;
+      const hi = f > 900;
+      const parts = [
+        [1, 1, 1],
+        [2, 0.38, 0.55],
+        [3, 0.12, 0.32],
+        [2.756, 0.16, 0.42],
+        [5.4, 0.05, 0.16],
+      ];
+      let last = null;
+      for (const [r, a, d] of parts) {
+        if (f * r > 15000) continue;
+        const o = ctx.createOscillator();
+        o.type = "sine";
+        o.frequency.value = f * r * (1 + (Math.random() - 0.5) * 0.002);
+        const g = ctx.createGain();
+        const dec = ring * d * (hi ? 0.65 : 1);
+        g.gain.setValueAtTime(0, when);
+        g.gain.linearRampToValueAtTime(a, when + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0006, when + dec);
+        o.connect(g);
+        g.connect(v);
+        o.start(when);
+        o.stop(when + dec + 0.05);
+        last = o;
+      }
+      this.hammer(when, v, f, 0.5);
+      this.ends.push(when + ring * (hi ? 0.65 : 1));
+      if (last) last.onended = () => v.disconnect();
+    }
+
+    hammer(when, dest, f, amt) {
+      const ctx = this.ctx;
+      const src = ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = Math.min(9000, f * 4 + 1200);
+      bp.Q.value = 1.2;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, when);
+      g.gain.linearRampToValueAtTime(0.25 * amt, when + 0.001);
+      g.gain.exponentialRampToValueAtTime(0.0005, when + 0.03);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(dest);
+      src.start(when, Math.random());
+      src.stop(when + 0.05);
+    }
+
+    // short filtered-noise ticks: typing and clicks
+    tick(when, pan, freq, q, vel, len) {
+      const ctx = this.ctx;
+      const src = ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = freq;
+      bp.Q.value = q;
+      const g = this.bus(when, pan, 0.06);
+      g.gain.setValueAtTime(0, when);
+      g.gain.linearRampToValueAtTime(vel, when + 0.0008);
+      g.gain.exponentialRampToValueAtTime(0.0004, when + len);
+      src.connect(bp);
+      bp.connect(g);
+      src.start(when, Math.random() * 1.2);
+      src.stop(when + len + 0.02);
+      src.onended = () => g.disconnect();
+    }
+
+    // ---- events (screen coords in; all plain numbers so a log can be replayed)
+
+    // one mechanical key: a sharp click on top of a short "thock" (deeper for space)
+    clack(when, pan, space, vel = 1) {
+      this.tick(when, pan, rand(3600, 5600), 2.2, rand(0.2, 0.3) * vel, rand(0.006, 0.011));
+      this.tick(when + rand(0.001, 0.005), pan, space ? rand(380, 560) : rand(850, 1500), 1.6, (space ? 0.26 : rand(0.13, 0.2)) * vel, space ? 0.065 : rand(0.025, 0.042));
+    }
+
+    key(x, vw, id, n = 1, space = 0) {
+      this.log("key", [x, vw, id, n, space]);
+      if (!this.ready()) return;
+      const t = this.now();
+      if (t - (this.lastKey.get(id) || -1) < 0.024) return;
+      this.keyTimes = this.keyTimes.filter((k) => t - k < 1);
+      if (this.keyTimes.length > 80) return;
+      this.lastKey.set(id, t);
+      const pan = this.pan(x, vw);
+      // a burst of characters in one frame becomes a quick roll of keys
+      let at = t + 0.004;
+      for (let k = 0; k < Math.min(n, 3) && this.keyTimes.length <= 80; k++) {
+        this.keyTimes.push(t);
+        this.clack(at, pan, space && k === 0, rand(0.75, 1));
+        at += rand(0.018, 0.032);
+      }
+    }
+
+    // a mouse button: press click, then a lighter release
+    press(x, vw) {
+      this.log("press", [x, vw]);
+      if (!this.ready()) return;
+      const t = this.now();
+      this.pressTimes = this.pressTimes.filter((k) => t - k < 1);
+      if (this.pressTimes.length > 40) return;
+      this.pressTimes.push(t);
+      const pan = this.pan(x, vw);
+      this.tick(t + 0.004, pan, rand(2100, 2700), 4, 0.32, 0.012);
+      this.tick(t + 0.005, pan, rand(650, 850), 2, 0.16, 0.022);
+      this.tick(t + rand(0.055, 0.075), pan, rand(2900, 3400), 4, 0.15, 0.008);
+    }
+
+    // a finished element: rect, image, text, line, dup, guide, edit, restyle
+    place(kind, x, y, w, h, vw, vh, fs) {
+      this.log("place", [kind, x, y, w, h, vw, vh, fs]);
+      if (!this.ready()) return;
+      // only boxes, media, duplicates and guides sing; text and lines stay percussive
+      if (kind === "text" || kind === "edit" || kind === "line") return;
+      const area = (w * h) / Math.max(1, vw * vh);
+      let oct;
+      if (kind === "text") oct = fs >= 40 ? 2 : fs >= 22 ? 3 : 4;
+      else if (kind === "guide") oct = 5;
+      else oct = area > 0.08 ? 1 : area > 0.015 ? 2 : area > 0.002 ? 3 : 4;
+      const deg = Math.floor(clamp(x / Math.max(1, vw), 0, 0.999) * 5);
+      const midi = E2 + oct * 12 + PENTA[deg];
+      const { when, slot } = this.grid(2);
+      const seen = this.slots.get(slot) || [];
+      if (seen.length >= 1) return;
+      seen.push(midi);
+      this.slots.set(slot, seen);
+      if (this.slots.size > 64) this.slots.delete(this.slots.keys().next().value);
+      const off = y < -40 || y > vh + 40 ? 0.45 : 1;
+      const pan = this.pan(x, vw);
+      const vel = ({ rect: 0.55, image: 0.5, dup: 0.5, guide: 0.3, restyle: 0.34 }[kind] || 0.4) * 0.42;
+      const ring = oct <= 1 ? 3.6 : oct >= 4 ? 1.6 : 2.4;
+      this.piano(midi, when, vel * off, pan, ring);
+      if (kind === "image") this.piano(midi + (PENTA[(deg + 2) % 5] - PENTA[deg] + 12) % 12, when + 0.04, vel * 0.6 * off, pan, ring);
+      if (kind === "dup") this.piano(E2 + 12 + (deg % 2 ? 7 : 0), when, 0.15 * off, pan * 0.5, 2.8);
+    }
+
+    // headings stepping up in size: a little rising run
+    grow(step, x, vw) {
+      this.log("grow", [step, x, vw]);
+      if (!this.ready()) return;
+      const t = this.now() + 0.004;
+      this.tick(t, this.pan(x, vw), 2400 + step * 260, 5, 0.12, 0.01);
+    }
+
+    snap(x, vw) {
+      this.log("snap", [x, vw]);
+      if (!this.ready()) return;
+      const t = this.now() + 0.004;
+      const pan = this.pan(x, vw);
+      this.tick(t, pan, 4800, 3, 0.36, 0.012);
+      this.tick(t + 0.002, pan, 1200, 2, 0.2, 0.03);
+    }
+
+    // the page dissolving: an airy swell over a low open fifth
+    intro() {
+      this.log("intro", []);
+      if (!this.ready()) return;
+      const ctx = this.ctx;
+      const t = this.now() + 0.02;
+      const src = ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      src.loop = true;
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.Q.value = 0.8;
+      bp.frequency.setValueAtTime(260, t);
+      bp.frequency.exponentialRampToValueAtTime(2400, t + 0.9);
+      bp.frequency.exponentialRampToValueAtTime(900, t + 1.8);
+      const g = this.bus(t, 0, 0.6);
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.16, t + 0.7);
+      g.gain.exponentialRampToValueAtTime(0.0005, t + 2.2);
+      src.connect(bp);
+      bp.connect(g);
+      src.start(t);
+      src.stop(t + 2.3);
+      src.onended = () => g.disconnect();
+      for (const [m, d] of [[E2, 0], [E2 + 7, 0.08], [E2 + 12, 0.16]]) this.pad(m, t + 0.3 + d, 0.07, 2.6);
+    }
+
+    pad(midi, when, vel, len) {
+      const ctx = this.ctx;
+      const g = this.bus(when, 0, 0.9);
+      g.gain.setValueAtTime(0, when);
+      g.gain.linearRampToValueAtTime(vel, when + len * 0.4);
+      g.gain.exponentialRampToValueAtTime(0.0005, when + len);
+      for (const det of [-4, 4]) {
+        const o = ctx.createOscillator();
+        o.type = "triangle";
+        o.frequency.value = mtof(midi);
+        o.detune.value = det;
+        o.connect(g);
+        o.start(when);
+        o.stop(when + len + 0.05);
+      }
+    }
+
+    // the swarm fans out: E G# B E arpeggio on the grid
+    start() {
+      this.log("start", []);
+      if (!this.ready()) return;
+      const { when } = this.grid(4);
+      const step = 60 / this.bpm / 4;
+      [E2 + 24, E2 + 28, E2 + 31, E2 + 36, E2 + 40].forEach((m, i) => this.piano(m, when + i * step, 0.2, -0.5 + i * 0.25, 2));
+    }
+
+    // the last chord rings: E major add9, strummed
+    finale() {
+      this.log("finale", []);
+      if (!this.ready()) return;
+      const { when } = this.grid(2);
+      const chord = [E2, E2 + 7, E2 + 12, E2 + 16, E2 + 19, E2 + 26, E2 + 28, E2 + 31, E2 + 36, E2 + 43];
+      chord.forEach((m, i) => this.piano(m, when + i * 0.035, 0.34 - i * 0.015, -0.6 + (i / chord.length) * 1.2, 5.5));
+      this.pad(E2 + 12, when, 0.05, 5);
+    }
+
+    // back to the real page: a falling sweep
+    release() {
+      this.log("release", []);
+      if (!this.ready()) return;
+      const ctx = this.ctx;
+      const t = this.now() + 0.01;
+      const src = ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      src.loop = true;
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.Q.value = 1;
+      bp.frequency.setValueAtTime(3000, t);
+      bp.frequency.exponentialRampToValueAtTime(220, t + 1);
+      const g = this.bus(t, 0, 0.5);
+      g.gain.setValueAtTime(0.12, t);
+      g.gain.exponentialRampToValueAtTime(0.0005, t + 1.1);
+      src.connect(bp);
+      bp.connect(g);
+      src.start(t);
+      src.stop(t + 1.2);
+      this.piano(E2 + 12, t + 0.05, 0.3, 0, 2.5);
+    }
+
+    close(after = 0) {
+      if (!this.ctx || this.fakeNow != null) return;
+      const ctx = this.ctx;
+      const t = ctx.currentTime;
+      this.out.gain.cancelScheduledValues(t);
+      this.out.gain.setValueAtTime(this.out.gain.value, t);
+      this.out.gain.linearRampToValueAtTime(0, t + Math.max(0.05, after));
+      setTimeout(() => ctx.close().catch(() => {}), (after + 0.2) * 1000);
+    }
+  }
+
+  // -------------------------------------------------------------------- app
+
+  class App {
+    constructor() {
+      this.dead = false;
+      this.t0 = performance.now();
+      this.tour = false;
+      this.tourV = 0;
+      this.tourAcc = 0;
+      this.speeds = [1, 2, 3];
+      this.speedIx = 0;
+      this.complete = false;
+      this.timing = {};
+      this.hudHidden = false;
+    }
+
+    setHudHidden(hidden) {
+      this.hudHidden = hidden;
+      // see pointermove: not armed if the pointer is already in the bottom strip (e.g. it just clicked Hide)
+      const m = this.engine && this.engine.mouse;
+      this.pillArmed = !(m && m.y >= window.innerHeight - 44);
+      if (this.view) {
+        this.view.hud.classList.toggle("hidden", hidden);
+        if (this.view.unhideBtn) {
+          this.view.unhideBtn.classList.remove("visible");
+        }
+      }
+    }
+
+    toggleHud() {
+      this.setHudHidden(!this.hudHidden);
+    }
+
+    async loadShot() {
+      let src = window.__swarmShot;
+      window.__swarmShot = null;
+      if (src) lastShot = { src, at: this.env.geom() };
+      else if (lastShot) src = lastShot.src; // Replay reuses the click-time screenshot
+      if (!src) return null;
+      const img = new Image();
+      img.src = src;
+      try {
+        await img.decode();
+      } catch (_) {
+        return null;
+      }
+      const g = lastShot && lastShot.src === src ? lastShot.at : this.env.geom();
+      return { img, sx: g.sx, sy: g.sy, scale: img.naturalWidth / innerWidth, valid: false };
+    }
+
+    async run() {
+      this.env = detectEnv();
+      const shotP = this.loadShot();
+      this.view = new View(this.env);
+      this.engine = new Engine(this.view);
+      this.sfx = new Sound();
+      this.sfx.init();
+      this.engine.sfx = this.sfx;
+      this.engine.onStart = () => this.view.intro.classList.add("gone");
+      this.engine.onComplete = () => this.onComplete();
+      this.bind();
+      this.last = performance.now();
+      this.raf = requestAnimationFrame((t) => this.frame(t));
+      await nextFrame();
+      this.renderSoundBtn();
+      this.sfx.intro();
+      this.view.bg.classList.add("on");
+      this.view.intro.classList.add("on");
+      this.view.hud.classList.add("on");
+      const mark = (k) => (this.timing[k] = Math.round(performance.now() - this.t0));
+      await sleep(520);
+      await unhidePage();
+      mark("blank");
+      if (this.dead) return;
+      await this.scan();
+      mark("scan");
+      if (this.dead) return;
+      try {
+        await Promise.race([document.fonts.ready, sleep(1200)]);
+      } catch (_) {}
+      mark("fonts");
+      this.view.measure();
+      const shot = await shotP;
+      if (shot) {
+        const g = this.env.geom();
+        shot.valid = Math.abs(g.sx - shot.sx) < 1 && Math.abs(g.sy - shot.sy) < 1;
+      }
+      let model;
+      try {
+        model = captureModel(this.env, shot);
+      } catch (err) {
+        console.error("[swarm-rebuild] capture failed", err);
+        model = { items: [], tasks: [], groups: [], guides: [], docW: 0, docH: 0 };
+      }
+      mark("capture");
+      if (this.dead) return;
+      this.view.mount(model);
+      this.engine.setModel(model);
+      this.model = model;
+      mark("mount");
+      const wait = 1500 - (performance.now() - this.t0);
+      if (wait > 0) await sleep(wait);
+      if (this.dead) return;
+      this.engine.start();
+    }
+
+    async scan() {
+      const env = this.env;
+      const g = env.geom();
+      const H = env.scrollHeight();
+      if (H <= g.vh * 1.25) return;
+      this.view.frozen = { ...this.view.vp };
+      const steps = Math.min(28, Math.ceil(H / (g.vh * 0.85)));
+      for (let i = 1; i <= steps && !this.dead; i++) {
+        env.scrollTo(Math.min(H, (H / steps) * i));
+        await nextFrame();
+        await sleep(30);
+      }
+      env.scrollTo(g.sy, g.sx);
+      await nextFrame();
+      await sleep(750);
+      env.scrollTo(g.sy, g.sx);
+      this.view.frozen = null;
+    }
+
+    bind() {
+      const on = (t, ev, fn, o) => {
+        t.addEventListener(ev, fn, o);
+        (this.unbinds || (this.unbinds = [])).push(() => t.removeEventListener(ev, fn, o));
+      };
+      const scrollTarget = this.env.isRoot ? window : this.env.scroller;
+      on(scrollTarget, "scroll", () => {
+        if (!this.view.frozen) this.view.syncWorld();
+      }, { passive: true });
+      on(window, "resize", () => this.view.measure());
+      on(window, "wheel", () => {
+        if (this.engine.ready) this.engine.start();
+      }, { passive: true });
+      on(window, "pointermove", (e) => {
+        this.engine.mouse = { x: e.clientX, y: e.clientY };
+        if (this.hudHidden && this.view.unhideBtn) {
+          // The strip overlaps where the toolbar was, so wait until the pointer has left it once:
+          // otherwise clicking Hide puts "Show controls" right back under the cursor.
+          const nearBottom = e.clientY >= window.innerHeight - 44;
+          if (!nearBottom) this.pillArmed = true;
+          this.view.unhideBtn.classList.toggle("visible", nearBottom && this.pillArmed);
+        }
+      }, { passive: true });
+      on(document.documentElement, "pointerleave", () => {
+        this.engine.mouse = null;
+        if (this.view.unhideBtn) this.view.unhideBtn.classList.remove("visible");
+      });
+      on(window, "keydown", (e) => {
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          stop(false);
+        } else if ((e.key === "m" || e.key === "M") && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          // ours while the swarm covers the page: don't also type into a field the page had focused
+          e.preventDefault();
+          e.stopPropagation();
+          if (!e.repeat) {
+            this.sfx.setOn(!this.sfx.on);
+            this.renderSoundBtn();
+          }
+        } else if ((e.key === "h" || e.key === "H") && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!e.repeat) this.toggleHud(); // holding H mustn't flicker it
+        }
+        this.unlockSound();
+      }, true);
+      // browsers only let audio start after a click/keypress on the page
+      on(window, "pointerdown", () => this.unlockSound(), true);
+      if (!this.env.isRoot) {
+        on(this.view.host, "wheel", (e) => {
+          e.preventDefault();
+          this.env.scroller.scrollBy({ top: e.deltaY, left: e.deltaX, behavior: "instant" });
+        }, { passive: false });
+      }
+      if (this.view.unhideBtn) {
+        on(this.view.unhideBtn, "click", () => this.setHudHidden(false));
+      }
+      on(this.view.hud, "click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        const a = b.dataset.a;
+        if (a === "close") stop(false);
+        else if (a === "live") stop(true);
+        else if (a === "replay") restart();
+        else if (a === "hide") this.setHudHidden(true);
+        else if (a === "tour") {
+          this.tour = !this.tour;
+          b.classList.toggle("on", this.tour);
+          b.textContent = this.tour ? "Touring" : "Tour";
+          if (this.tour) this.engine.start();
+        } else if (a === "sound") {
+          if (this.sfx.on && this.sfx.blocked) this.sfx.resume();
+          else this.sfx.setOn(!this.sfx.on);
+          setTimeout(() => this.renderSoundBtn(), 60);
+        } else if (a === "speed") {
+          this.speedIx = (this.speedIx + 1) % this.speeds.length;
+          this.engine.speed = this.speeds[this.speedIx];
+          b.textContent = this.speeds[this.speedIx] + "×";
+        }
+      });
+    }
+
+    unlockSound() {
+      if (this.dead || !this.sfx || !this.sfx.blocked) return;
+      this.sfx.resume();
+      setTimeout(() => this.renderSoundBtn(), 80);
+    }
+
+    renderSoundBtn() {
+      const b = this.view.root.querySelector('[data-a="sound"]');
+      if (!b || !this.sfx) return;
+      const tap = this.sfx.on && this.sfx.blocked;
+      const key = this.sfx.on ? (tap ? "tap" : "on") : "off";
+      if (b._k === key) return;
+      b._k = key;
+      b.classList.toggle("off", key === "off");
+      b.classList.toggle("tap", tap);
+      const waves = '<path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8"/>';
+      const mute = '<path d="M11 6l4 4M15 6l-4 4"/>';
+      b.innerHTML = `${SPK_ICON}${key === "off" ? mute : waves}</svg>${tap ? "<span>Tap for sound</span>" : ""}`;
+      b.title = key === "off" ? "Sound off (M)" : "Sound on (M)";
+    }
+
+    frame(now) {
+      if (this.dead) return;
+      const dt = Math.min(0.05, (now - this.last) / 1000);
+      this.last = now;
+      try {
+        this.engine.step(dt);
+        if (this.tour) this.tourStep(dt);
+        this.view.render(this.engine);
+        if (!this._hudT || now - this._hudT > 200) {
+          this._hudT = now;
+          this.updateHud();
+          this.renderSoundBtn();
+        }
+      } catch (err) {
+        console.error("[swarm-rebuild]", err);
+      }
+      this.raf = requestAnimationFrame((t) => this.frame(t));
+    }
+
+    tourStep(dt) {
+      const E = this.engine;
+      if (!E.started) return;
+      const g = this.env.geom();
+      const maxY = this.env.scrollHeight() - g.vh;
+      if (g.sy >= maxY - 1) {
+        this.tourV = 0;
+        return;
+      }
+      const crew = Math.max(MIN_AGENTS, E.cursors.filter((c) => !c.leaving).length);
+      const backlog = E.backlog();
+      const target = backlog <= Math.max(4, crew * 0.6) ? 230 : backlog <= crew * 1.5 ? 80 : 0;
+      this.tourV += (target - this.tourV) * Math.min(1, dt * 2.5);
+      this.tourAcc += this.tourV * dt;
+      if (this.tourAcc >= 1) {
+        const d = Math.floor(this.tourAcc);
+        this.tourAcc -= d;
+        this.env.scrollBy(d);
+      }
+    }
+
+    updateHud() {
+      const E = this.engine;
+      const v = this.view;
+      if (!E.ready) return;
+      const workers = E.cursors.filter((c) => c.worked).length + E.retired;
+      const total = E.tasks.length;
+      const done = E.doneCount;
+      if (this.complete) return;
+      if (!E.started) v.status.innerHTML = `<b>${E.cursors.length}</b> agents ready<span class="sep"></span>${total.toLocaleString()} layers`;
+      else {
+        const pend = E.tasks.length - done;
+        const below = E.tasks.some((t) => t.state === "wait" && t.layer === "world" && t.gate > E.frontier);
+        v.status.innerHTML =
+          `<b>${workers}</b> agents<span class="sep"></span><b>${done.toLocaleString()}</b> / ${total.toLocaleString()} layers` +
+          (below && pend && !this.tour && E.backlog() === 0 ? `<span class="sep"></span>scroll to keep building` : "");
+      }
+      v.barFill.style.width = total ? `${(done / total) * 100}%` : "0%";
+      const busy = E.cursors.filter((c) => c.task).slice(-5);
+      const key = busy.map((c) => c.id).join(",");
+      if (key !== this._dots) {
+        this._dots = key;
+        v.dots.innerHTML = busy.map((c) => `<i style="background:${c.color}" title="${c.name}">${c.name[0]}</i>`).join("");
+      }
+    }
+
+    onComplete() {
+      this.complete = true;
+      // a hidden toolbar stays hidden so the end of a recording stays clean (H or the bottom edge brings it back)
+      if (this.sfx) this.sfx.finale();
+      const E = this.engine;
+      const v = this.view;
+      const workers = E.cursors.filter((c) => c.worked).length + E.retired;
+      const secs = (E.endTime - E.startTime).toFixed(1);
+      v.status.innerHTML = `Rebuilt by <b>${workers}</b> agents in <b>${secs}s</b>`;
+      v.barFill.style.width = "100%";
+      v.dots.innerHTML = "";
+      v.root.querySelector('[data-a="live"]').hidden = false;
+      v.root.querySelector('[data-a="replay"]').hidden = false;
+      v.root.querySelector('[data-a="tour"]').hidden = true;
+      v.root.querySelector('[data-a="speed"]').hidden = true;
+      this.tour = false;
+    }
+
+    destroy(reveal) {
+      unhidePage();
+      if (this.sfx) {
+        if (reveal) this.sfx.release();
+        this.sfx.close(reveal ? 1.4 : 0.25);
+      }
+      if (!this.view) {
+        // startup failed before the overlay existed
+        this.dead = true;
+        cancelAnimationFrame(this.raf);
+        return;
+      }
+      const finish = () => {
+        this.dead = true;
+        cancelAnimationFrame(this.raf);
+        for (const u of this.unbinds || []) u();
+        this.view.host.remove();
+      };
+      if (reveal) {
+        this.engine.releasing = true;
+        this.engine.flocking = true;
+        for (const c of this.engine.cursors) {
+          c.gen = null;
+          c.follow = false;
+        }
+        this.view.hud.classList.remove("on");
+        setTimeout(() => {
+          this.view.host.style.setProperty("opacity", "0", "important");
+        }, 450);
+        setTimeout(finish, 1150);
+      } else {
+        this.view.host.style.setProperty("transition", "opacity .25s ease", "important");
+        this.view.host.style.setProperty("opacity", "0", "important");
+        this.dead = true;
+        cancelAnimationFrame(this.raf);
+        for (const u of this.unbinds || []) u();
+        setTimeout(() => this.view.host.remove(), 260);
+      }
+    }
+  }
+
+  // background.js may have hidden everything but media for its screenshot;
+  // put the page back once our canvas covers it (or if we bail out early).
+  async function unhidePage() {
+    if (!window.__swarmHidden) return;
+    window.__swarmHidden = false;
+    try {
+      if (typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.sendMessage) await chrome.runtime.sendMessage({ type: "swarm:unhide" });
+    } catch (_) {}
+    if (typeof window.__swarmUnhide === "function") {
+      try {
+        window.__swarmUnhide();
+      } catch (_) {}
+    }
+    await nextFrame();
+  }
+
+  let app = null;
+  let lastShot = null;
+
+  function start() {
+    if (app) return;
+    const a = (app = new App());
+    a.run().catch((err) => {
+      console.error("[swarm-rebuild]", err);
+      // A failed start must not leave the page hidden, an invisible overlay over it, or a
+      // half-started app that makes the next click "toggle off" instead of starting again.
+      unhidePage();
+      if (app === a) stop(false);
+    });
+  }
+
+  function stop(reveal) {
+    if (!app) return;
+    const a = app;
+    app = null;
+    // Session over: the next click must take a fresh screenshot, never reuse this one
+    // (or one a failed start never consumed). Replay goes through restart(), which keeps it.
+    lastShot = null;
+    window.__swarmShot = null;
+    a.destroy(reveal);
+  }
+
+  function restart() {
+    if (app) {
+      const a = app;
+      app = null;
+      a.dead = true;
+      cancelAnimationFrame(a.raf);
+      for (const u of a.unbinds || []) u();
+      a.view.host.remove();
+      if (a.sfx) a.sfx.close(0.1);
+      // rebuild from where the first run started so screenshot crops line up again
+      if (lastShot) a.env.scrollTo(lastShot.at.sy, lastShot.at.sx);
+    }
+    start();
+  }
+
+  window[KEY] = {
+    toggle() {
+      if (app) stop(false);
+      else start();
+    },
+    start,
+    stop,
+    get app() {
+      return app;
+    },
+    debug: { captureModel, detectEnv, Sound },
+  };
+  start();
+})();
 }
-if (typeof module !== "undefined" && module.exports) module.exports = { version: "1.0.0", effects, list, get, createPrompt };
+
+// Elastic Toggle • <button type="button" data-elastic-toggle aria-label="Alternar"></button>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const knob = make(
+      "span",
+      "display:inline-block;width:18px;height:18px;background:currentColor;border-radius:50%;vertical-align:middle",
+    );
+    Object.assign(el.style, {
+      width: "52px",
+      padding: "4px",
+      textAlign: "left",
+      borderRadius: "24px",
+    });
+    function render(on) {
+      el.setAttribute("aria-pressed", String(on));
+      knob.style.translate = on ? "20px" : "0";
+      el.style.backgroundColor = on ? "#22c98c" : "#999";
+      animate(knob, { scale: ["1.6 .7", ".8 1.15", "1 1"] }, 370);
+    }
+    render(el.getAttribute("aria-pressed") === "true");
+    el.addEventListener("click", () =>
+      render(el.getAttribute("aria-pressed") !== "true"),
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-elastic-toggle]")) {
+      const mounted = Symbol.for("syntex.Elastic-Toggle");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Hold to Confirm • <button type="button" data-hold-to-confirm>Confirmar</button>
+// Escute o evento confirm para executar a ação após um segundo de pressão.
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer, progress;
+    function cancel() {
+      clearTimeout(timer);
+      progress?.cancel();
+    }
+    function begin() {
+      cancel();
+      progress = el.animate({ backgroundSize: ["0% 100%", "100% 100%"] }, 1000);
+      timer = setTimeout(() => {
+        cancel();
+        el.dispatchEvent(new CustomEvent("confirm", { bubbles: true }));
+      }, 1000);
+    }
+    el.style.backgroundImage = "linear-gradient(#21c88477,#21c88477)";
+    el.style.backgroundRepeat = "no-repeat";
+    el.style.backgroundSize = "0% 100%";
+    el.onpointerdown = (e) => {
+      if (e.button === 0) begin();
+    };
+    for (const type of [
+      "pointerup",
+      "pointerleave",
+      "pointercancel",
+      "blur",
+      "keyup",
+    ])
+      el.addEventListener(type, cancel);
+    el.onkeydown = (e) => {
+      if ([" ", "Enter"].includes(e.key) && !e.repeat) {
+        e.preventDefault();
+        begin();
+      }
+    };
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-hold-to-confirm]")) {
+      const mounted = Symbol.for("syntex.Hold-to-Confirm");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Sliding Tabs • <div data-sliding-tabs><button>A</button><button>B</button></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const line = make(
+      "span",
+      "position:absolute;height:3px;bottom:0;left:0;background:currentColor;transition:" +
+        (reduce ? "none" : "all .3s"),
+    );
+    function select(a) {
+      items.forEach((x) => {
+        x.setAttribute("aria-selected", x === a);
+        const panel = document.getElementById(x.getAttribute("aria-controls"));
+        if (panel) panel.hidden = x !== a;
+      });
+      line.style.width = a.offsetWidth + "px";
+      line.style.left = a.offsetLeft + "px";
+    }
+    items.forEach((a) => a.addEventListener("click", () => select(a)));
+    if (items.length) select(items[0]);
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-sliding-tabs]")) {
+      const mounted = Symbol.for("syntex.Sliding-Tabs");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Skeleton Sweep • <div data-skeleton-sweep aria-busy="true">Conteúdo</div>
+// Mude aria-busy para false quando os dados chegarem.
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const layer = make(
+      "span",
+      "position:absolute;inset:0;background:linear-gradient(110deg,#999 35%,#ddd,#999 65%) 0 0/300% 100%;border-radius:inherit;pointer-events:none",
+    );
+    animate(layer, { backgroundPosition: ["100% 0", "0% 0"] }, 1400, {
+      iterations: Infinity,
+    });
+    function update() {
+      const busy = el.getAttribute("aria-busy") === "true";
+      layer.hidden = !busy;
+      if (!busy) animate(el, { opacity: [0.4, 1] });
+    }
+    new MutationObserver(update).observe(el, {
+      attributes: true,
+      attributeFilter: ["aria-busy"],
+    });
+    update();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-skeleton-sweep]")) {
+      const mounted = Symbol.for("syntex.Skeleton-Sweep");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Button Morph Progress • <button data-button-morph-progress aria-busy="true">Enviar</button>
+// Mude aria-busy para false ao concluir.
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const bar = make(
+      "span",
+      "position:absolute;bottom:0;left:0;height:4px;background:currentColor;width:40%",
+    );
+    animate(bar, { translate: ["0 0", "150% 0"] }, 700, {
+      iterations: Infinity,
+      direction: "alternate",
+    });
+    function update() {
+      const busy = el.getAttribute("aria-busy") === "true";
+      bar.hidden = !busy;
+      el.style.borderRadius = busy ? "32px" : "";
+      animate(el, { scale: [".85 1", "1 1"] }, 300);
+    }
+    new MutationObserver(update).observe(el, {
+      attributes: true,
+      attributeFilter: ["aria-busy"],
+    });
+    update();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll(
+      "[data-button-morph-progress]",
+    )) {
+      const mounted = Symbol.for("syntex.Button-Morph-Progress");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Origin Expanding Menu • <div data-origin-expanding-menu><button>Abrir</button><nav tabindex="-1">Menu</nav></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const [button, panel] = items;
+    if (!panel) return;
+    panel.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    function toggle() {
+      panel.hidden = !panel.hidden;
+      button.setAttribute("aria-expanded", !panel.hidden);
+      if (!panel.hidden) {
+        panel.style.transformOrigin = "top left";
+        animate(
+          panel,
+          { transform: ["scale(.1)", "scale(1)"], opacity: [0, 1] },
+          320,
+        );
+        panel.focus();
+      } else button.focus();
+    }
+    button.addEventListener("click", toggle);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.hidden) toggle();
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll(
+      "[data-origin-expanding-menu]",
+    )) {
+      const mounted = Symbol.for("syntex.Origin-Expanding-Menu");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Expandable Search • <div data-expandable-search><button>Abrir</button><input type="search" aria-label="Buscar"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const [button, panel] = items;
+    if (!panel) return;
+    panel.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    function toggle() {
+      panel.hidden = !panel.hidden;
+      button.setAttribute("aria-expanded", !panel.hidden);
+      if (!panel.hidden) {
+        panel.style.transformOrigin = "top left";
+        animate(
+          panel,
+          { transform: ["scaleX(0)", "scale(1)"], opacity: [0, 1] },
+          320,
+        );
+        panel.focus();
+      } else button.focus();
+    }
+    button.addEventListener("click", toggle);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.hidden) toggle();
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-expandable-search]")) {
+      const mounted = Symbol.for("syntex.Expandable-Search");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Spring Slider Tooltip • <div data-spring-slider-tooltip><input type="range" aria-label="Valor"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const slider = items[0],
+      tip = make(
+        "output",
+        "position:absolute;top:-1.5em;transform:translateX(-50%);transition:" +
+          (reduce ? "none" : "left .25s cubic-bezier(.2,1.7,.4,1)"),
+      );
+    slider.style.width = "100%";
+    slider.oninput = () => {
+      tip.value = slider.value;
+      tip.style.left =
+        (100 * (slider.value - slider.min)) /
+          ((slider.max || 100) - slider.min) +
+        "%";
+    };
+    slider.oninput();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll(
+      "[data-spring-slider-tooltip]",
+    )) {
+      const mounted = Symbol.for("syntex.Spring-Slider-Tooltip");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Liquid Heart • <button data-liquid-heart aria-label="Curtir"></button>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const heart = make(
+      "span",
+      "font-size:2em;color:transparent;background:linear-gradient(#fe3264,#fe3264) bottom/100% 0% no-repeat;background-clip:text;-webkit-text-stroke:1px #fe3264",
+    );
+    heart.textContent = "♥";
+    el.onclick = () => {
+      const on = el.getAttribute("aria-pressed") !== "true";
+      el.setAttribute("aria-pressed", on);
+      heart.style.backgroundSize = on ? "100% 100%" : "100% 0%";
+      animate(
+        heart,
+        {
+          backgroundSize: on
+            ? ["100% 0%", "100% 75%", "100% 55%", "100% 100%"]
+            : ["100% 100%", "100% 0%"],
+        },
+        600,
+      );
+    };
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-liquid-heart]")) {
+      const mounted = Symbol.for("syntex.Liquid-Heart");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Liquid Glass Theme Toggle • <button type="button" data-liquid-glass-theme-toggle aria-label="Alternar"></button>
+// O script altera color-scheme na raiz. Use cores de sistema ou light-dark() no tema.
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    const knob = make(
+      "span",
+      "display:inline-block;width:18px;height:18px;background:currentColor;border-radius:50%;vertical-align:middle",
+    );
+    Object.assign(el.style, {
+      width: "52px",
+      padding: "4px",
+      textAlign: "left",
+      borderRadius: "24px",
+    });
+    function render(on) {
+      el.setAttribute("aria-pressed", String(on));
+      knob.style.translate = on ? "20px" : "0";
+      el.style.backgroundColor = on ? "#22c98c" : "#999";
+      document.documentElement.style.colorScheme = on ? "dark" : "light";
+      knob.style.background = "transparent";
+      knob.textContent = on ? "☾" : "☀";
+      Object.assign(el.style, {
+        backdropFilter: "blur(16px) saturate(155%)",
+        background: "linear-gradient(135deg,#ffffff50,#ffffff12)",
+        boxShadow: "inset 0 1px 2px #fffa,0 10px 28px #0002",
+        borderRadius: "18px",
+      });
+    }
+    render(el.getAttribute("aria-pressed") === "true");
+    el.addEventListener("click", () =>
+      render(el.getAttribute("aria-pressed") !== "true"),
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll(
+      "[data-liquid-glass-theme-toggle]",
+    )) {
+      const mounted = Symbol.for("syntex.Liquid-Glass-Theme-Toggle");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Comet Ring • <div data-comet-ring role="status" aria-label="Carregando"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Object.assign(el.style, {
+      display: "inline-flex",
+      width: "80px",
+      height: "80px",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "4px",
+    });
+    const ring = make(
+      "span",
+      "width:60px;height:60px;background:conic-gradient(transparent,currentColor);border-radius:50%;mask:radial-gradient(transparent 56%,black 58%)",
+    );
+    animate(ring, { rotate: ["0deg", "360deg"] }, 900, {
+      iterations: Infinity,
+      easing: "linear",
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-comet-ring]")) {
+      const mounted = Symbol.for("syntex.Comet-Ring");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Elastic Dots • <div data-elastic-dots role="status" aria-label="Carregando"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Object.assign(el.style, {
+      display: "inline-flex",
+      width: "80px",
+      height: "80px",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "4px",
+    });
+    for (let i = 0; i < 3; i++) {
+      const dot = make(
+        "span",
+        "background:currentColor;width:12px;height:12px;border-radius:50%",
+      );
+      animate(
+        dot,
+        {
+          translate: ["0 0", "0 -18px", "0 0"],
+          scale: ["1.2 .8", ".9 1.1", "1 1"],
+        },
+        1050,
+        { iterations: Infinity, delay: i * 120 },
+      );
+    }
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-elastic-dots]")) {
+      const mounted = Symbol.for("syntex.Elastic-Dots");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Liquid Fill • <div data-liquid-fill role="status" aria-label="Carregando"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Object.assign(el.style, {
+      display: "inline-flex",
+      width: "80px",
+      height: "80px",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "4px",
+    });
+    el.style.overflow = "hidden";
+    el.style.border = "2px solid";
+    el.style.borderRadius = "50%";
+    const water = make(
+      "span",
+      "position:absolute;top:40%;width:160%;height:160%;background:currentColor;border-radius:43%",
+    );
+    animate(
+      water,
+      { rotate: ["0deg", "360deg"], top: ["70%", "15%", "70%"] },
+      3500,
+      { iterations: Infinity, easing: "linear" },
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-liquid-fill]")) {
+      const mounted = Symbol.for("syntex.Liquid-Fill");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Odometer • <strong data-odometer>1234</strong>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (items.length || reduce) return;
+    const original = el.textContent;
+    el.textContent = "";
+    for (const c of original) {
+      const digit = make(
+        "span",
+        "display:inline-block;overflow:hidden;height:1em;line-height:1;font-variant-numeric:tabular-nums",
+      );
+      const strip = document.createElement("span");
+      strip.style.display = "block";
+      digit.append(strip);
+      strip.textContent = c;
+      if (/[0-9]/.test(c)) {
+        strip.style.whiteSpace = "pre";
+        strip.textContent = Array.from({ length: +c + 1 }, (_, i) => i).join(
+          "\n",
+        );
+        strip.style.translate = "0 -" + c + "em";
+        animate(strip, { translate: ["0 0", strip.style.translate] }, 900);
+      }
+    }
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-odometer]")) {
+      const mounted = Symbol.for("syntex.Odometer");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Halftone Blob • <div data-halftone-blob role="status" aria-label="Carregando"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Object.assign(el.style, {
+      display: "inline-flex",
+      width: "80px",
+      height: "80px",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "4px",
+    });
+    const blob = make(
+      "span",
+      "width:100%;height:100%;border-radius:50%;background:radial-gradient(currentColor 2px,transparent 3px) 0 0/7px 7px",
+    );
+    animate(
+      blob,
+      { borderRadius: ["30% 70%", "65% 35%"], rotate: ["0deg", "90deg"] },
+      1700,
+      { iterations: Infinity, direction: "alternate" },
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-halftone-blob]")) {
+      const mounted = Symbol.for("syntex.Halftone-Blob");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Tilted Orbit • <div data-tilted-orbit role="status" aria-label="Carregando"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Object.assign(el.style, {
+      display: "inline-flex",
+      width: "80px",
+      height: "80px",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "4px",
+    });
+    el.style.transform = "perspective(200px) rotateX(60deg) rotateY(-15deg)";
+    for (let i = 0; i < 5; i++) {
+      const dot = make(
+        "span",
+        "position:absolute;top:4px;width:10px;height:10px;border-radius:50%;background:currentColor;transform-origin:5px 36px;rotate:" +
+          72 * i +
+          "deg",
+      );
+      animate(dot, { transform: ["rotate(0deg)", "rotate(360deg)"] }, 1700, {
+        iterations: Infinity,
+        easing: "linear",
+      });
+    }
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-tilted-orbit]")) {
+      const mounted = Symbol.for("syntex.Tilted-Orbit");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Pulse Bars • <div data-pulse-bars role="status" aria-label="Carregando"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Object.assign(el.style, {
+      display: "inline-flex",
+      width: "80px",
+      height: "80px",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "4px",
+    });
+    for (let i = 0; i < 6; i++) {
+      const dot = make(
+        "span",
+        "background:currentColor;width:6px;height:50px;border-radius:5px",
+      );
+      animate(dot, { scale: ["1 .2", "1 1", "1 .2"] }, 1050, {
+        iterations: Infinity,
+        delay: i * 120,
+      });
+    }
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-pulse-bars]")) {
+      const mounted = Symbol.for("syntex.Pulse-Bars");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Check Morph • <div data-check-morph role="status" aria-label="Carregando"></div>
+// Após a operação real concluir com sucesso, use elemento.dispatchEvent(new Event('complete')).
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Object.assign(el.style, {
+      display: "inline-flex",
+      width: "80px",
+      height: "80px",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "4px",
+    });
+    const circle = make(
+      "span",
+      "width:32px;height:32px;border:3px solid;border-radius:50%",
+    );
+    el.addEventListener("complete", () => {
+      circle.style =
+        "width:16px;height:32px;border:solid currentColor;border-width:0 4px 4px 0;rotate:45deg";
+      animate(circle, { borderRadius: ["50%", "0%"], scale: [0.5, 1] }, 450);
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-check-morph]")) {
+      const mounted = Symbol.for("syntex.Check-Morph");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Hourglass Flip • <div data-hourglass-flip role="status" aria-label="Carregando"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Object.assign(el.style, {
+      display: "inline-flex",
+      width: "80px",
+      height: "80px",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "4px",
+    });
+    const glass = make(
+      "span",
+      "width:40px;height:56px;background:linear-gradient(transparent 48%,currentColor 50%) 0 100%/100% 200%;clip-path:polygon(0 0,100% 0,52% 50%,100% 100%,0 100%,48% 50%)",
+    );
+    animate(
+      glass,
+      {
+        rotate: ["0deg", "0deg", "180deg"],
+        backgroundPosition: ["0 100%", "0 50%", "0 100%"],
+        offset: [0, 0.75, 1],
+      },
+      1800,
+      { iterations: Infinity },
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-hourglass-flip]")) {
+      const mounted = Symbol.for("syntex.Hourglass-Flip");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Infinity Trace • <div data-infinity-trace role="status" aria-label="Carregando"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Object.assign(el.style, {
+      display: "inline-flex",
+      width: "80px",
+      height: "80px",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "4px",
+    });
+    el.innerHTML =
+      '<svg viewBox="0 0 100 50"><path d="M50 25 C0 -40 -10 90 50 25 S110 90 50 25" fill="none" stroke="currentColor" stroke-width="5" pathLength="100" stroke-dasharray="35 65"/></svg>';
+    animate(el.querySelector("path"), { strokeDashoffset: [0, -100] }, 1500, {
+      iterations: Infinity,
+      easing: "linear",
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-infinity-trace]")) {
+      const mounted = Symbol.for("syntex.Infinity-Trace");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Card Shuffle • <div data-card-shuffle role="status" aria-label="Carregando"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Object.assign(el.style, {
+      display: "inline-flex",
+      width: "80px",
+      height: "80px",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "4px",
+    });
+    for (let i = 0; i < 3; i++) {
+      const card = make(
+        "span",
+        "position:absolute;background:Canvas;border:2px solid;width:36px;height:50px;border-radius:5px;rotate:" +
+          (i - 1) * 12 +
+          "deg",
+      );
+      animate(
+        card,
+        { translate: ["0 0", "32px -8px", "0 0"], zIndex: [3, 1, 1] },
+        2100,
+        { iterations: Infinity, delay: -i * 700 },
+      );
+    }
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-card-shuffle]")) {
+      const mounted = Symbol.for("syntex.Card-Shuffle");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Grid Ripple • <div data-grid-ripple role="status" aria-label="Carregando"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Object.assign(el.style, {
+      display: "inline-flex",
+      width: "80px",
+      height: "80px",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "4px",
+    });
+    el.style.display = "grid";
+    el.style.gridTemplateColumns = "repeat(4,10px)";
+    el.style.alignContent = "center";
+    for (let i = 0; i < 16; i++) {
+      const dot = make(
+        "span",
+        "background:currentColor;width:10px;height:10px;border-radius:50%",
+      );
+      animate(dot, { scale: [0.45, 1, 0.45], opacity: [0.3, 1, 0.3] }, 1050, {
+        iterations: Infinity,
+        delay: ((i % 4) + Math.floor(i / 4)) * 110,
+      });
+    }
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-grid-ripple]")) {
+      const mounted = Symbol.for("syntex.Grid-Ripple");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Thinking Text • <span data-thinking-text>Pensando…</span>
+(() => {
+  "use strict";
+  function init(el) {
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.style.background =
+      "linear-gradient(100deg,#888 35%,#eee,#888 65%) 0 0/300% 100%";
+    el.style.backgroundClip = "text";
+    el.style.color = "transparent";
+    animate(el, { backgroundPosition: ["100% 0", "0% 0"] }, 1800, {
+      iterations: Infinity,
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-thinking-text]")) {
+      const mounted = Symbol.for("syntex.Thinking-Text");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Newton’s Cradle • <div data-newtons-cradle role="status" aria-label="Carregando"></div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Object.assign(el.style, {
+      display: "inline-flex",
+      width: "80px",
+      height: "80px",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "4px",
+    });
+    el.style.gap = "0";
+    for (let i = 0; i < 5; i++) {
+      const ball = make(
+        "span",
+        "width:13px;height:13px;border-radius:50%;background:currentColor;transform-origin:50% -40px;margin-top:40px",
+      );
+      if (i === 0 || i === 4)
+        animate(
+          ball,
+          { rotate: ["0deg", i ? "-35deg" : "35deg", "0deg", "0deg", "0deg"] },
+          1200,
+          { iterations: Infinity, delay: i ? -600 : 0 },
+        );
+    }
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-newtons-cradle]")) {
+      const mounted = Symbol.for("syntex.Newtons-Cradle");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Particle Dissolve • <button data-particle-dissolve><span>SYNTEX</span></button>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const target = items[0];
+    if (!target || reduce) return;
+    el.addEventListener("click", () => {
+      animate(target, { opacity: [1, 0, 0, 1] }, 1600);
+      for (let i = 0; i < 80; i++) {
+        const dot = make(
+          "span",
+          "position:absolute;width:4px;height:4px;background:currentColor;pointer-events:none;left:" +
+            Math.random() * 100 +
+            "%;top:" +
+            Math.random() * 100 +
+            "%",
+        );
+        const shift =
+          (Math.random() - 0.5) * 160 + "px " + -Math.random() * 110 + "px";
+        animate(
+          dot,
+          { translate: ["0 0", shift, "0 0"], opacity: [0, 1, 0] },
+          1600,
+        ).onfinish = () => dot.remove();
+      }
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-particle-dissolve]")) {
+      const mounted = Symbol.for("syntex.Particle-Dissolve");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Brush Reveal • <button data-brush-reveal><img src="foto.jpg" alt="Foto"></button>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    if (!items.length) return;
+    const c = make(
+      "canvas",
+      "position:absolute;inset:0;width:100%;height:100%;pointer-events:none",
+    );
+    c.width = 800;
+    c.height = 500;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#184372";
+    ctx.fillRect(0, 0, 800, 500);
+    ctx.strokeStyle = "#ffffff50";
+    for (let i = 0; i < 800; i += 25) {
+      ctx.strokeRect(i, 0, 25, 500);
+      ctx.strokeRect(0, i, 800, 25);
+    }
+    ctx.globalCompositeOperation = "destination-out";
+    el.onpointermove = (e) => {
+      const r = el.getBoundingClientRect();
+      ctx.beginPath();
+      ctx.arc(
+        ((e.clientX - r.left) * 800) / r.width,
+        ((e.clientY - r.top) * 500) / r.height,
+        65,
+        0,
+        7,
+      );
+      ctx.fill();
+    };
+    el.addEventListener("click", () => c.remove(), { once: true });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-brush-reveal]")) {
+      const mounted = Symbol.for("syntex.Brush-Reveal");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Gravity Physics Page • <div data-gravity-physics-page style="height:300px"><span>●</span><span>◆</span></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    if (getComputedStyle(el).position === "static")
+      el.style.position = "relative";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    el.style.overflow = "hidden";
+    const bodies = items.map((a) => {
+      const body = { a, x: a.offsetLeft, y: a.offsetTop, v: 0 };
+      a.style = "position:absolute;left:0;top:0;touch-action:none";
+      a.onpointerdown = (e) => {
+        a.setPointerCapture(e.pointerId);
+        body.drag = true;
+      };
+      a.onlostpointercapture = () => (body.drag = false);
+      a.onpointermove = (e) => {
+        if (body.drag) {
+          body.x += e.movementX;
+          body.y += e.movementY;
+          body.v = 0;
+        }
+      };
+      return body;
+    });
+    function step() {
+      for (const b of bodies) {
+        const { a } = b;
+        b.x = Math.max(0, Math.min(b.x, el.clientWidth - a.offsetWidth));
+        if (!b.drag) {
+          let floor = el.clientHeight - a.offsetHeight;
+          for (const o of bodies)
+            if (
+              o !== b &&
+              b.y + a.offsetHeight <= o.y + 1 &&
+              b.x < o.x + o.a.offsetWidth &&
+              b.x + a.offsetWidth > o.x
+            )
+              floor = Math.min(floor, o.y - a.offsetHeight);
+          b.y += b.v += 0.35;
+          if (b.y >= floor) {
+            b.y = floor;
+            b.v *= -0.58;
+          }
+        }
+        a.style.translate = b.x + "px " + b.y + "px";
+      }
+      if (el.isConnected) requestAnimationFrame(step);
+    }
+    step();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-gravity-physics-page]")) {
+      const mounted = Symbol.for("syntex.Gravity-Physics-Page");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Exploded View • <div data-exploded-view><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+// Use elementos HTML separados para as peças. Esta versão usa transformações CSS 3D.
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let open = false;
+    el.style.transformStyle = "preserve-3d";
+    el.style.perspective = "700px";
+    el.addEventListener("click", () => {
+      open = !open;
+      items.forEach((a, i) => {
+        a.style.transition = reduce ? "none" : "transform .6s";
+        const d = i - (items.length - 1) / 2;
+        a.style.transform = open
+          ? "translate3d(" +
+            d * 30 +
+            "px," +
+            d * 40 +
+            "px," +
+            d * 65 +
+            "px) rotateY(22deg)"
+          : "";
+      });
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-exploded-view]")) {
+      const mounted = Symbol.for("syntex.Exploded-View");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Jelly Scroll • <div data-jelly-scroll><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    let last = scrollY,
+      timer;
+    window.addEventListener(
+      "scroll",
+      () => {
+        el.style.transform =
+          "skewY(" +
+          Math.max(-5, Math.min(5, (scrollY - last) * 0.11)) +
+          "deg)";
+        last = scrollY;
+        clearTimeout(timer);
+        timer = setTimeout(() => (el.style.transform = ""), 95);
+      },
+      { passive: true },
+    );
+    el.style.transition = "transform .16s";
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-jelly-scroll]")) {
+      const mounted = Symbol.for("syntex.Jelly-Scroll");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Scroll Road Journey • <div data-scroll-road-journey><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function update() {
+      const box = el.getBoundingClientRect(),
+        p = Math.max(
+          0,
+          Math.min(1, (innerHeight - box.top) / (innerHeight + box.height)),
+        );
+      if (!reduce)
+        items.forEach(
+          (a, i) =>
+            (a.style.transform =
+              "perspective(600px) rotateX(48deg) translateZ(" +
+              (p * 350 - i * 100) +
+              "px)"),
+        );
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-scroll-road-journey]")) {
+      const mounted = Symbol.for("syntex.Scroll-Road-Journey");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Flavor Spin • <div data-flavor-spin><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function update() {
+      const box = el.getBoundingClientRect(),
+        p = Math.max(
+          0,
+          Math.min(1, (innerHeight - box.top) / (innerHeight + box.height)),
+        );
+      items.forEach((a, i) => {
+        a.hidden =
+          i !== Math.min(items.length - 1, Math.floor(p * items.length));
+        if (!reduce)
+          a.style.transform = "perspective(800px) rotateY(" + p * 360 + "deg)";
+      });
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-flavor-spin]")) {
+      const mounted = Symbol.for("syntex.Flavor-Spin");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Photo Tunnel • <div data-photo-tunnel><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function update() {
+      const box = el.getBoundingClientRect(),
+        p = Math.max(
+          0,
+          Math.min(1, (innerHeight - box.top) / (innerHeight + box.height)),
+        );
+      if (reduce) return;
+      el.style.perspective = "600px";
+      el.style.display = "grid";
+      items.forEach((a, i) => {
+        const d = p * (items.length - 1) - i;
+        a.style.gridArea = "1/1";
+        a.style.transform =
+          "translate3d(" +
+          Math.cos(i * 2) * 70 +
+          "px," +
+          Math.sin(i * 2) * 50 +
+          "px," +
+          d * 320 +
+          "px)";
+        a.style.opacity = Math.max(0, 1 - Math.abs(d) * 0.34);
+      });
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-photo-tunnel]")) {
+      const mounted = Symbol.for("syntex.Photo-Tunnel");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Spiral Gallery • <div data-spiral-gallery><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function update() {
+      const box = el.getBoundingClientRect(),
+        p = Math.max(
+          0,
+          Math.min(1, (innerHeight - box.top) / (innerHeight + box.height)),
+        );
+      if (reduce) return;
+      el.style.perspective = "600px";
+      el.style.display = "grid";
+      items.forEach((a, i) => {
+        const d = p * (items.length - 1) - i;
+        a.style.gridArea = "1/1";
+        a.style.transform =
+          "rotateY(" +
+          d * 55 +
+          "deg) translateZ(170px) translateY(" +
+          d * 45 +
+          "px)";
+        a.style.opacity = Math.max(0, 1 - Math.abs(d) * 0.34);
+      });
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-spiral-gallery]")) {
+      const mounted = Symbol.for("syntex.Spiral-Gallery");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Letter Portal • <div data-letter-portal><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function update() {
+      const box = el.getBoundingClientRect(),
+        p = Math.max(
+          0,
+          Math.min(1, (innerHeight - box.top) / (innerHeight + box.height)),
+        );
+      if (reduce) return;
+      const mask =
+        'url("data:image/svg+xml,' +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="85" text-anchor="middle" font-size="100" font-family="sans-serif" font-weight="900">I</text></svg>',
+        ) +
+        '")';
+      el.style.mask =
+        mask + " center / " + (100 + 1100 * p * p) + "% auto no-repeat";
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-letter-portal]")) {
+      const mounted = Symbol.for("syntex.Letter-Portal");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Liquid Glass Controls • <div data-liquid-glass-controls><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    Object.assign(el.style, {
+      backdropFilter: "blur(16px) saturate(155%)",
+      background: "linear-gradient(135deg,#ffffff50,#ffffff12)",
+      boxShadow: "inset 0 1px 2px #fffa,0 10px 28px #0002",
+      borderRadius: "18px",
+    });
+    el.addEventListener("pointermove", (event) => {
+      const b = el.getBoundingClientRect(),
+        x = (event.clientX - b.left) / b.width - 0.5,
+        y = (event.clientY - b.top) / b.height - 0.5;
+      el.style.backgroundImage =
+        "radial-gradient(circle at " +
+        (x + 0.5) * 100 +
+        "% " +
+        (y + 0.5) * 100 +
+        "%,#fff9,transparent 45%)";
+    });
+    el.addEventListener("pointerleave", () => {});
+  }
+  function mount() {
+    for (const el of document.querySelectorAll(
+      "[data-liquid-glass-controls]",
+    )) {
+      const mounted = Symbol.for("syntex.Liquid-Glass-Controls");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Icon Menu to Close • <button type="button" data-icon-menu-close aria-label="Icon Menu to Close"></button>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = make("span", "display:inline-flex;vertical-align:middle");
+    svg.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+    const path = svg.querySelector("path");
+    function render(active) {
+      path.setAttribute(
+        "d",
+        active ? "M5 5L19 19 M5 19L19 5" : "M3 5H21 M3 12H21 M3 19H21",
+      );
+    }
+    render(false);
+    let active = false;
+    el.addEventListener("click", () => {
+      active = !active;
+      el.setAttribute("aria-pressed", active);
+      render(active);
+      animate(svg, { scale: [0.65, 1.12, 1] }, 300);
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-icon-menu-close]")) {
+      const mounted = Symbol.for("syntex.Icon-Menu-Close");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Icon Play to Pause • <button type="button" data-icon-play-pause aria-label="Icon Play to Pause"></button>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = make("span", "display:inline-flex;vertical-align:middle");
+    svg.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+    const path = svg.querySelector("path");
+    function render(active) {
+      path.setAttribute("d", active ? "M7 4V20 M17 4V20" : "M6 3L21 12L6 21Z");
+    }
+    render(false);
+    let active = false;
+    el.addEventListener("click", () => {
+      active = !active;
+      el.setAttribute("aria-pressed", active);
+      render(active);
+      animate(svg, { scale: [0.65, 1.12, 1] }, 300);
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-icon-play-pause]")) {
+      const mounted = Symbol.for("syntex.Icon-Play-Pause");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Icon Add to List • <button type="button" data-icon-add-to-list aria-label="Icon Add to List"></button>
+// Após a operação real concluir com sucesso, use elemento.dispatchEvent(new Event('complete')).
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = make("span", "display:inline-flex;vertical-align:middle");
+    svg.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+    const path = svg.querySelector("path");
+    function render(active) {
+      path.setAttribute("d", active ? "M4 12L10 18L20 6" : "M12 4V20 M4 12H20");
+    }
+    render(false);
+    let timer;
+    function success() {
+      clearTimeout(timer);
+      render(true);
+      animate(svg, { scale: [0.5, 1.2, 1] }, 300);
+      timer = setTimeout(() => render(false), 1600);
+    }
+    el.addEventListener("complete", success);
+    el.addEventListener("click", () =>
+      animate(svg, { translate: ["0 0", "0 -2px", "0 0"] }, 300),
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-icon-add-to-list]")) {
+      const mounted = Symbol.for("syntex.Icon-Add-to-List");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Icon Copy Feedback • <button type="button" data-icon-copy-feedback aria-label="Icon Copy Feedback"></button>
+// Use data-copy com o texto a copiar em contexto seguro ou sinalize o sucesso pelo evento complete.
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = make("span", "display:inline-flex;vertical-align:middle");
+    svg.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+    const path = svg.querySelector("path");
+    function render(active) {
+      path.setAttribute(
+        "d",
+        active ? "M4 12L10 18L20 6" : "M8 8H21V21H8Z M4 16H3V3H16V4",
+      );
+    }
+    render(false);
+    let timer;
+    function success() {
+      clearTimeout(timer);
+      render(true);
+      animate(svg, { scale: [0.5, 1.2, 1] }, 300);
+      timer = setTimeout(() => render(false), 1600);
+    }
+    el.addEventListener("complete", success);
+    if (el.hasAttribute("data-copy"))
+      el.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(el.dataset.copy);
+          success();
+        } catch {
+          el.dispatchEvent(new Event("copyerror"));
+        }
+      });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-icon-copy-feedback]")) {
+      const mounted = Symbol.for("syntex.Icon-Copy-Feedback");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Icon Download Feedback • <button type="button" data-icon-download-feedback aria-label="Icon Download Feedback"></button>
+// Após a operação real concluir com sucesso, use elemento.dispatchEvent(new Event('complete')).
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = make("span", "display:inline-flex;vertical-align:middle");
+    svg.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+    const path = svg.querySelector("path");
+    function render(active) {
+      path.setAttribute(
+        "d",
+        active
+          ? "M4 12L10 18L20 6"
+          : "M12 3V16 M6 10L12 16L18 10 M3 18V21H21V18",
+      );
+    }
+    render(false);
+    let timer;
+    function success() {
+      clearTimeout(timer);
+      render(true);
+      animate(svg, { scale: [0.5, 1.2, 1] }, 300);
+      timer = setTimeout(() => render(false), 1600);
+    }
+    el.addEventListener("complete", success);
+    el.addEventListener("click", () =>
+      animate(svg, { translate: ["0 0", "0 8px", "0 0"] }, 300),
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll(
+      "[data-icon-download-feedback]",
+    )) {
+      const mounted = Symbol.for("syntex.Icon-Download-Feedback");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Icon Send Feedback • <button type="button" data-icon-send-feedback aria-label="Icon Send Feedback"></button>
+// Após a operação real concluir com sucesso, use elemento.dispatchEvent(new Event('complete')).
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = make("span", "display:inline-flex;vertical-align:middle");
+    svg.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+    const path = svg.querySelector("path");
+    function render(active) {
+      path.setAttribute(
+        "d",
+        active ? "M4 12L10 18L20 6" : "M2 10L22 2L14 22L10 14Z M10 14L22 2",
+      );
+    }
+    render(false);
+    let timer;
+    function success() {
+      clearTimeout(timer);
+      render(true);
+      animate(svg, { scale: [0.5, 1.2, 1] }, 300);
+      timer = setTimeout(() => render(false), 1600);
+    }
+    el.addEventListener("complete", success);
+    el.addEventListener("click", () =>
+      animate(svg, { translate: ["0 0", "8px -8px", "0 0"] }, 300),
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-icon-send-feedback]")) {
+      const mounted = Symbol.for("syntex.Icon-Send-Feedback");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Icon Pin Toggle • <button type="button" data-icon-pin-toggle aria-label="Icon Pin Toggle"></button>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = make("span", "display:inline-flex;vertical-align:middle");
+    svg.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+    const path = svg.querySelector("path");
+    function render(active) {
+      path.setAttribute(
+        "d",
+        active
+          ? "M6 3H18L16 5V11L20 15H4L8 11V5Z M12 15V22"
+          : "M6 3H18L16 5V11L20 15H4L8 11V5Z M12 15V22",
+      );
+      svg.style.rotate = active ? "0deg" : "35deg";
+    }
+    render(false);
+    let active = false;
+    el.addEventListener("click", () => {
+      active = !active;
+      el.setAttribute("aria-pressed", active);
+      render(active);
+      animate(svg, { scale: [0.65, 1.12, 1] }, 300);
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-icon-pin-toggle]")) {
+      const mounted = Symbol.for("syntex.Icon-Pin-Toggle");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Icon Bookmark Toggle • <button type="button" data-icon-bookmark-toggle aria-label="Icon Bookmark Toggle"></button>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = make("span", "display:inline-flex;vertical-align:middle");
+    svg.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+    const path = svg.querySelector("path");
+    function render(active) {
+      path.setAttribute(
+        "d",
+        active ? "M5 3H19V21L12 16L5 21Z" : "M5 3H19V21L12 16L5 21Z",
+      );
+      path.style.fill = active ? "currentColor" : "none";
+    }
+    render(false);
+    let active = false;
+    el.addEventListener("click", () => {
+      active = !active;
+      el.setAttribute("aria-pressed", active);
+      render(active);
+      animate(svg, { scale: [0.65, 1.12, 1] }, 300);
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-icon-bookmark-toggle]")) {
+      const mounted = Symbol.for("syntex.Icon-Bookmark-Toggle");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Icon Delete Feedback • <button type="button" data-icon-delete-feedback aria-label="Icon Delete Feedback"></button>
+// Após a operação real concluir com sucesso, use elemento.dispatchEvent(new Event('complete')).
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = make("span", "display:inline-flex;vertical-align:middle");
+    svg.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+    const path = svg.querySelector("path");
+    function render(active) {
+      path.setAttribute(
+        "d",
+        active ? "M4 12L10 18L20 6" : "M5 7L7 21H17L19 7 M3 5H21 M9 5V2H15V5",
+      );
+    }
+    render(false);
+    let timer;
+    function success() {
+      clearTimeout(timer);
+      render(true);
+      animate(svg, { scale: [0.5, 1.2, 1] }, 300);
+      timer = setTimeout(() => render(false), 1600);
+    }
+    el.addEventListener("complete", success);
+    el.addEventListener("click", () =>
+      animate(svg, { translate: ["0 0", "0 -4px", "0 0"] }, 300),
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-icon-delete-feedback]")) {
+      const mounted = Symbol.for("syntex.Icon-Delete-Feedback");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Icon Refresh Spin • <button type="button" data-icon-refresh-spin aria-label="Icon Refresh Spin"></button>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = make("span", "display:inline-flex;vertical-align:middle");
+    svg.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+    const path = svg.querySelector("path");
+    function render(active) {
+      path.setAttribute(
+        "d",
+        active
+          ? "M20 9A8 8 0 1 0 19 17 M15 9H21V3"
+          : "M20 9A8 8 0 1 0 19 17 M15 9H21V3",
+      );
+    }
+    render(false);
+    el.addEventListener("click", () =>
+      animate(svg, { rotate: ["0deg", "360deg"] }, 700),
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-icon-refresh-spin]")) {
+      const mounted = Symbol.for("syntex.Icon-Refresh-Spin");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Icon Mute Toggle • <button type="button" data-icon-mute-toggle aria-label="Icon Mute Toggle"></button>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = make("span", "display:inline-flex;vertical-align:middle");
+    svg.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+    const path = svg.querySelector("path");
+    function render(active) {
+      path.setAttribute(
+        "d",
+        active
+          ? "M9 5A3 3 0 0 1 15 5V11A3 3 0 0 1 9 11Z M5 10Q5 18 12 18T19 10 M12 18V22 M2 2L22 22"
+          : "M9 5A3 3 0 0 1 15 5V11A3 3 0 0 1 9 11Z M5 10Q5 18 12 18T19 10 M12 18V22",
+      );
+    }
+    render(false);
+    let active = false;
+    el.addEventListener("click", () => {
+      active = !active;
+      el.setAttribute("aria-pressed", active);
+      render(active);
+      animate(svg, { scale: [0.65, 1.12, 1] }, 300);
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-icon-mute-toggle]")) {
+      const mounted = Symbol.for("syntex.Icon-Mute-Toggle");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
+
+// Icon Show to Hide • <button type="button" data-icon-visibility-toggle aria-label="Icon Show to Hide"></button>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = make("span", "display:inline-flex;vertical-align:middle");
+    svg.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+    const path = svg.querySelector("path");
+    function render(active) {
+      path.setAttribute(
+        "d",
+        active
+          ? "M2 12Q12 24 22 12 M5 15L3 18 M12 18V21 M19 15L21 18"
+          : "M2 12Q12 -3 22 12Q12 27 2 12Z M9 12A3 3 0 1 0 15 12A3 3 0 1 0 9 12",
+      );
+    }
+    render(false);
+    let active = false;
+    el.addEventListener("click", () => {
+      active = !active;
+      el.setAttribute("aria-pressed", active);
+      render(active);
+      animate(svg, { scale: [0.65, 1.12, 1] }, 300);
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll(
+      "[data-icon-visibility-toggle]",
+    )) {
+      const mounted = Symbol.for("syntex.Icon-Visibility-Toggle");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();

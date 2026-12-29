@@ -1,15 +1,41 @@
-// SYNTEX UI Effects | Curved Carousel — contexto para IA
-// Anexe este arquivo ao agente de programação; não é um runtime visual.
-// Pode também ser carregado em Node.js com require() em contexto CommonJS.
-"use strict";
-const effect = {
-  "version": "1.0.0",
-  "id": "Curved-Carousel",
-  "name": "Curved Carousel",
-  "category": "Componente",
-  "objective": "Apresentar galeria horizontal com sensação de arco e profundidade.",
-  "implementation": "Use scroll-snap com cards e aplique transform perspective/rotateY/translateY calculados pela distância ao centro; ofereça botões anterior/próximo, navegação por teclado e toque.",
-  "validation": "Teste primeiro/último slide, resize, foco, swipe e conteúdo sem JavaScript.",
-  "prompt": "# CURVED CAROUSEL — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nApresentar galeria horizontal com sensação de arco e profundidade.\n\n## Implementação específica\nUse scroll-snap com cards e aplique transform perspective/rotateY/translateY calculados pela distância ao centro; ofereça botões anterior/próximo, navegação por teclado e toque.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste primeiro/último slide, resize, foco, swipe e conteúdo sem JavaScript.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-};
-if (typeof module !== "undefined" && module.exports) module.exports = effect;
+// Curved Carousel • <div data-curved-carousel><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    Object.assign(el.style, {
+      display: "flex",
+      overflowX: "auto",
+      paddingBlock: "40px",
+      gap: "1rem",
+      scrollSnapType: "x mandatory",
+    });
+    function curve() {
+      const b = el.getBoundingClientRect();
+      items.forEach((a) => {
+        a.style.flex = "0 0 40%";
+        a.style.scrollSnapAlign = "center";
+        const r = a.getBoundingClientRect(),
+          x = Math.max(
+            -1,
+            Math.min(1, ((r.left + r.width / 2 - b.left) / b.width) * 2 - 1),
+          );
+        a.style.transform =
+          "translateY(" + x * x * 30 + "px) rotate(" + x * 9 + "deg)";
+      });
+    }
+    el.addEventListener("scroll", curve);
+    curve();
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-curved-carousel]")) {
+      const mounted = Symbol.for("syntex.Curved-Carousel");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();

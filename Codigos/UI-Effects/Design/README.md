@@ -2,7 +2,7 @@
 
 Efeitos classificados nesta categoria.
 
-| Efeito | Prompt | Referência JS | Prévia |
+| Efeito | Prompt | JavaScript | Prévia |
 | --- | --- | --- | --- |
 | [Glassmorphism](./Glassmorphism/README.md) | [TXT](./Glassmorphism/Glassmorphism.txt) | [JS](./Glassmorphism/Glassmorphism.js) | [GIF](./Glassmorphism/preview.gif) |
 | [Animated Mesh Gradients](./Mesh-Gradients/README.md) | [TXT](./Mesh-Gradients/Mesh-Gradients.txt) | [JS](./Mesh-Gradients/Mesh-Gradients.js) | [GIF](./Mesh-Gradients/preview.gif) |

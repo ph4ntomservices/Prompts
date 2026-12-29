@@ -1,5 +1,12 @@
 # Photo Tunnel
 
+## Uso direto
+
+```html
+<div data-photo-tunnel><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Photo-Tunnel.js"></script>
+```
+
 **Categoria:** 3D
 
 ## Prévia visual

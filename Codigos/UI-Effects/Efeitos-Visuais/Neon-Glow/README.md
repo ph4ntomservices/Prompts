@@ -1,5 +1,12 @@
 # Neon Glow
 
+## Uso direto
+
+```html
+<div data-neon-glow><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Neon-Glow.js"></script>
+```
+
 **Categoria:** Efeito visual
 
 ## Prévia visual

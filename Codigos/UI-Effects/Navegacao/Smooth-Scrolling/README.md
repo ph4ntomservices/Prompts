@@ -1,5 +1,12 @@
 # Smooth Scrolling
 
+## Uso direto
+
+```html
+<html data-smooth-scrolling>
+<script defer src="./Smooth-Scrolling.js"></script>
+```
+
 **Categoria:** Navegação
 
 ## Prévia visual

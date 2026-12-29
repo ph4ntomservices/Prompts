@@ -2,7 +2,7 @@
 
 Efeitos classificados nesta categoria.
 
-| Efeito | Prompt | Referência JS | Prévia |
+| Efeito | Prompt | JavaScript | Prévia |
 | --- | --- | --- | --- |
 | [Curved Carousel](./Curved-Carousel/README.md) | [TXT](./Curved-Carousel/Curved-Carousel.txt) | [JS](./Curved-Carousel/Curved-Carousel.js) | [GIF](./Curved-Carousel/preview.gif) |
 | [Magnetic Buttons](./Magnetic-Buttons/README.md) | [TXT](./Magnetic-Buttons/Magnetic-Buttons.txt) | [JS](./Magnetic-Buttons/Magnetic-Buttons.js) | [GIF](./Magnetic-Buttons/preview.gif) |

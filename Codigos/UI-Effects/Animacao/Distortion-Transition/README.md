@@ -1,5 +1,14 @@
 # Distortion Transition
 
+## Uso direto
+
+```html
+<div data-distortion-transition><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Distortion-Transition.js"></script>
+```
+
+Para repetir, use elemento.dispatchEvent(new Event('transition-in')).
+
 **Categoria:** Animação
 
 ## Prévia visual

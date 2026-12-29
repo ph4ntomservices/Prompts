@@ -1,5 +1,14 @@
 # Button Morph Progress
 
+## Uso direto
+
+```html
+<button data-button-morph-progress aria-busy="true">Enviar</button>
+<script defer src="./Button-Morph-Progress.js"></script>
+```
+
+Mude aria-busy para false ao concluir.
+
 **Categoria:** Componentes
 
 ## Prévia visual

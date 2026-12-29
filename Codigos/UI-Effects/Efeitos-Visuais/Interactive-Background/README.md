@@ -1,5 +1,12 @@
 # Interactive Background
 
+## Uso direto
+
+```html
+<div data-interactive-background><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Interactive-Background.js"></script>
+```
+
 **Categoria:** Efeito visual
 
 ## Prévia visual

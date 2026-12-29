@@ -1,5 +1,12 @@
 # Particle Dissolve
 
+## Uso direto
+
+```html
+<button data-particle-dissolve><span>SYNTEX</span></button>
+<script defer src="./Particle-Dissolve.js"></script>
+```
+
 **Categoria:** Efeitos visuais
 
 ## Prévia visual

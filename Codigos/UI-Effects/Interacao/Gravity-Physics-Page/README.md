@@ -1,5 +1,12 @@
 # Gravity Physics Page
 
+## Uso direto
+
+```html
+<div data-gravity-physics-page style="height:300px"><span>●</span><span>◆</span></div>
+<script defer src="./Gravity-Physics-Page.js"></script>
+```
+
 **Categoria:** Interação
 
 ## Prévia visual

@@ -1,5 +1,14 @@
 # Hold to Confirm
 
+## Uso direto
+
+```html
+<button type="button" data-hold-to-confirm>Confirmar</button>
+<script defer src="./Hold-to-Confirm.js"></script>
+```
+
+Escute o evento confirm para executar a ação após um segundo de pressão.
+
 **Categoria:** Interação
 
 ## Prévia visual

@@ -1,5 +1,14 @@
 # Icon Add to List
 
+## Uso direto
+
+```html
+<button type="button" data-icon-add-to-list aria-label="Icon Add to List"></button>
+<script defer src="./Icon-Add-to-List.js"></script>
+```
+
+Após a operação real concluir com sucesso, use elemento.dispatchEvent(new Event('complete')).
+
 **Categoria:** Interação — microinterações de ícones
 
 ## Prévia visual

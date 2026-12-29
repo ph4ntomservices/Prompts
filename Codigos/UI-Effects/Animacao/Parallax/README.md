@@ -1,5 +1,12 @@
 # Parallax
 
+## Uso direto
+
+```html
+<div data-parallax><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Parallax.js"></script>
+```
+
 **Categoria:** Animação
 
 ## Prévia visual

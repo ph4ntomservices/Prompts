@@ -1,15 +1,20 @@
-// SYNTEX UI Effects | Bloom — contexto para IA
-// Anexe este arquivo ao agente de programação; não é um runtime visual.
-// Pode também ser carregado em Node.js com require() em contexto CommonJS.
-"use strict";
-const effect = {
-  "version": "1.0.0",
-  "id": "Bloom",
-  "name": "Bloom",
-  "category": "3D",
-  "objective": "Realçar áreas emissivas de objetos tridimensionais sem estourar toda a imagem.",
-  "implementation": "Use pós-processamento bloom seletivo no renderer 3D, intensidade e threshold ajustáveis; desligue em modo econômico e preserve exposição do texto e UI.",
-  "validation": "Teste objetos não emissivos, troca de qualidade e fallback sem pós-processamento.",
-  "prompt": "# BLOOM — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nRealçar áreas emissivas de objetos tridimensionais sem estourar toda a imagem.\n\n## Implementação específica\nUse pós-processamento bloom seletivo no renderer 3D, intensidade e threshold ajustáveis; desligue em modo econômico e preserve exposição do texto e UI.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste objetos não emissivos, troca de qualidade e fallback sem pós-processamento.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-};
-if (typeof module !== "undefined" && module.exports) module.exports = effect;
+// Bloom • <div data-bloom><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+// Aplique a uma camada emissiva isolada. Esta versão usa filtros CSS.
+(() => {
+  "use strict";
+  function init(el) {
+    el.style.filter =
+      "drop-shadow(0 0 4px currentColor) drop-shadow(0 0 16px color-mix(in srgb,currentColor 45%,transparent))";
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-bloom]")) {
+      const mounted = Symbol.for("syntex.Bloom");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();

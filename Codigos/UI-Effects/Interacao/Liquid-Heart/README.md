@@ -1,5 +1,12 @@
 # Liquid Heart
 
+## Uso direto
+
+```html
+<button data-liquid-heart aria-label="Curtir"></button>
+<script defer src="./Liquid-Heart.js"></script>
+```
+
 **Categoria:** Interação
 
 ## Prévia visual

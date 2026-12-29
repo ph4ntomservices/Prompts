@@ -1,15 +1,40 @@
-// SYNTEX UI Effects | Animated Loader — contexto para IA
-// Anexe este arquivo ao agente de programação; não é um runtime visual.
-// Pode também ser carregado em Node.js com require() em contexto CommonJS.
-"use strict";
-const effect = {
-  "version": "1.0.0",
-  "id": "Animated-Loader",
-  "name": "Animated Loader",
-  "category": "Componente",
-  "objective": "Comunicar carregamento real com animação curta e leve.",
-  "implementation": "Use spinner CSS ou skeleton sem simular progresso; relacione estado à operação real, aria-busy e status, substitua por conteúdo ou erro.",
-  "validation": "Teste resposta rápida, timeout, cancelamento e falha.",
-  "prompt": "# ANIMATED LOADER — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nComunicar carregamento real com animação curta e leve.\n\n## Implementação específica\nUse spinner CSS ou skeleton sem simular progresso; relacione estado à operação real, aria-busy e status, substitua por conteúdo ou erro.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste resposta rápida, timeout, cancelamento e falha.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-};
-if (typeof module !== "undefined" && module.exports) module.exports = effect;
+// Animated Loader • <div data-animated-loader role="status">Carregando </div>
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ring = make(
+      "span",
+      "display:inline-block;width:1em;height:1em;border:3px solid;border-right-color:transparent;border-radius:50%",
+    );
+    animate(ring, { rotate: ["0deg", "360deg"] }, 800, {
+      iterations: Infinity,
+      easing: "linear",
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-animated-loader]")) {
+      const mounted = Symbol.for("syntex.Animated-Loader");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();

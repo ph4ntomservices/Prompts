@@ -1,5 +1,12 @@
 # Jelly Scroll
 
+## Uso direto
+
+```html
+<div data-jelly-scroll><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Jelly-Scroll.js"></script>
+```
+
 **Categoria:** Animação
 
 ## Prévia visual

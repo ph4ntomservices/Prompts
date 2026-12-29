@@ -1,5 +1,12 @@
 # Icon Mute Toggle
 
+## Uso direto
+
+```html
+<button type="button" data-icon-mute-toggle aria-label="Icon Mute Toggle"></button>
+<script defer src="./Icon-Mute-Toggle.js"></script>
+```
+
 **Categoria:** Interação — microinterações de ícones
 
 ## Prévia visual

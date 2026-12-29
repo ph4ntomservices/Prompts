@@ -1,14 +1,54 @@
-// SYNTEX UI Effects | Liquid Glass Theme Toggle — contexto para IA
-// Referência estruturada; não é um runtime visual.
-"use strict";
-const effect = {
-  "version": "1.0.0",
-  "id": "Liquid-Glass-Theme-Toggle",
-  "name": "Liquid Glass Theme Toggle",
-  "category": "Componentes",
-  "objective": "Comutador claro/escuro translúcido com transição de sol e lua.",
-  "implementation": "Aplique temas com CSS variables, thumb com blur/reflexo sutil, ícones originais sol/lua e transição de cores; persista preferência e respeite sistema.",
-  "validation": "Teste acessibilidade, contraste, recarga e sem backdrop-filter.",
-  "prompt": "# LIQUID GLASS THEME TOGGLE — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nComutador claro/escuro translúcido com transição de sol e lua.\n\n## Implementação específica\nAplique temas com CSS variables, thumb com blur/reflexo sutil, ícones originais sol/lua e transição de cores; persista preferência e respeite sistema.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste acessibilidade, contraste, recarga e sem backdrop-filter.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-};
-if (typeof module !== "undefined" && module.exports) module.exports = effect;
+// Liquid Glass Theme Toggle • <button type="button" data-liquid-glass-theme-toggle aria-label="Alternar"></button>
+// O script altera color-scheme na raiz. Use cores de sistema ou light-dark() no tema.
+(() => {
+  "use strict";
+  function init(el) {
+    function make(tag, css) {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      el.append(node);
+      return node;
+    }
+    const knob = make(
+      "span",
+      "display:inline-block;width:18px;height:18px;background:currentColor;border-radius:50%;vertical-align:middle",
+    );
+    Object.assign(el.style, {
+      width: "52px",
+      padding: "4px",
+      textAlign: "left",
+      borderRadius: "24px",
+    });
+    function render(on) {
+      el.setAttribute("aria-pressed", String(on));
+      knob.style.translate = on ? "20px" : "0";
+      el.style.backgroundColor = on ? "#22c98c" : "#999";
+      document.documentElement.style.colorScheme = on ? "dark" : "light";
+      knob.style.background = "transparent";
+      knob.textContent = on ? "☾" : "☀";
+      Object.assign(el.style, {
+        backdropFilter: "blur(16px) saturate(155%)",
+        background: "linear-gradient(135deg,#ffffff50,#ffffff12)",
+        boxShadow: "inset 0 1px 2px #fffa,0 10px 28px #0002",
+        borderRadius: "18px",
+      });
+    }
+    render(el.getAttribute("aria-pressed") === "true");
+    el.addEventListener("click", () =>
+      render(el.getAttribute("aria-pressed") !== "true"),
+    );
+  }
+  function mount() {
+    for (const el of document.querySelectorAll(
+      "[data-liquid-glass-theme-toggle]",
+    )) {
+      const mounted = Symbol.for("syntex.Liquid-Glass-Theme-Toggle");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();

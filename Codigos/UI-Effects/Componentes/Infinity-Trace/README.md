@@ -1,5 +1,12 @@
 # Infinity Trace
 
+## Uso direto
+
+```html
+<div data-infinity-trace role="status" aria-label="Carregando"></div>
+<script defer src="./Infinity-Trace.js"></script>
+```
+
 **Categoria:** Componentes
 
 ## Prévia visual

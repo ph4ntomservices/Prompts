@@ -1,5 +1,12 @@
 # Image Comparison Slider
 
+## Uso direto
+
+```html
+<div data-image-comparison><img src="antes.jpg" alt="Antes"><img src="depois.jpg" alt="Depois"></div>
+<script defer src="./Image-Comparison.js"></script>
+```
+
 **Categoria:** Componente
 
 ## Prévia visual

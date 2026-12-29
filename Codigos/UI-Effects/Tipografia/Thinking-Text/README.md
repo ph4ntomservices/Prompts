@@ -1,5 +1,12 @@
 # Thinking Text
 
+## Uso direto
+
+```html
+<span data-thinking-text>Pensando…</span>
+<script defer src="./Thinking-Text.js"></script>
+```
+
 **Categoria:** Tipografia
 
 ## Prévia visual

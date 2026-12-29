@@ -1,5 +1,12 @@
 # Animated Loader
 
+## Uso direto
+
+```html
+<div data-animated-loader role="status">Carregando </div>
+<script defer src="./Animated-Loader.js"></script>
+```
+
 **Categoria:** Componente
 
 ## Prévia visual

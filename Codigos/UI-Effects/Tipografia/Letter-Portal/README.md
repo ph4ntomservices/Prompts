@@ -1,5 +1,12 @@
 # Letter Portal
 
+## Uso direto
+
+```html
+<div data-letter-portal><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Letter-Portal.js"></script>
+```
+
 **Categoria:** Tipografia
 
 ## Prévia visual

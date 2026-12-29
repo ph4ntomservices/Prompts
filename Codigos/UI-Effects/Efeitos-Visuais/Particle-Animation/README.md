@@ -1,5 +1,12 @@
 # Particle Animation
 
+## Uso direto
+
+```html
+<div data-particle-animation><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Particle-Animation.js"></script>
+```
+
 **Categoria:** Efeito visual
 
 ## Prévia visual

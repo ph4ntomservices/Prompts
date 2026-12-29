@@ -1,5 +1,12 @@
 # Animated Mesh Gradients
 
+## Uso direto
+
+```html
+<div data-mesh-gradients><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Mesh-Gradients.js"></script>
+```
+
 **Categoria:** Design
 
 ## Prévia visual

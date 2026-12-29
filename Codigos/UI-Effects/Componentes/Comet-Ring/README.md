@@ -1,5 +1,12 @@
 # Comet Ring
 
+## Uso direto
+
+```html
+<div data-comet-ring role="status" aria-label="Carregando"></div>
+<script defer src="./Comet-Ring.js"></script>
+```
+
 **Categoria:** Componentes
 
 ## Prévia visual

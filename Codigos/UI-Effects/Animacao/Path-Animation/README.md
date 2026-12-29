@@ -1,5 +1,12 @@
 # Path Animation
 
+## Uso direto
+
+```html
+<div data-path-animation><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Path-Animation.js"></script>
+```
+
 **Categoria:** Animação
 
 ## Prévia visual

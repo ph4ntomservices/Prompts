@@ -1,5 +1,12 @@
 # Icon Menu to Close
 
+## Uso direto
+
+```html
+<button type="button" data-icon-menu-close aria-label="Icon Menu to Close"></button>
+<script defer src="./Icon-Menu-Close.js"></script>
+```
+
 **Categoria:** Interação — microinterações de ícones
 
 ## Prévia visual

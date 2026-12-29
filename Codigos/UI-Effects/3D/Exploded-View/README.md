@@ -1,5 +1,14 @@
 # Exploded View
 
+## Uso direto
+
+```html
+<div data-exploded-view><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Exploded-View.js"></script>
+```
+
+Use elementos HTML separados para as peças. Esta versão usa transformações CSS 3D.
+
 **Categoria:** 3D
 
 ## Prévia visual

@@ -1,5 +1,12 @@
 # Volumetric Clouds
 
+## Uso direto
+
+```html
+<div data-volumetric-clouds><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Volumetric-Clouds.js"></script>
+```
+
 **Categoria:** 3D
 
 ## Prévia visual

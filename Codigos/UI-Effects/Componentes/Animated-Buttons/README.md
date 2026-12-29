@@ -1,5 +1,12 @@
 # Animated Buttons
 
+## Uso direto
+
+```html
+<button data-animated-buttons>Salvar</button>
+<script defer src="./Animated-Buttons.js"></script>
+```
+
 **Categoria:** Componente
 
 ## Prévia visual

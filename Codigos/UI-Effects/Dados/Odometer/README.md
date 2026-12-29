@@ -1,5 +1,12 @@
 # Odometer
 
+## Uso direto
+
+```html
+<strong data-odometer>1234</strong>
+<script defer src="./Odometer.js"></script>
+```
+
 **Categoria:** Dados
 
 ## Prévia visual

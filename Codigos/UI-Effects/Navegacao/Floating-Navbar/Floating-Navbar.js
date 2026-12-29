@@ -1,15 +1,31 @@
-// SYNTEX UI Effects | Floating Glass Navbar — contexto para IA
-// Anexe este arquivo ao agente de programação; não é um runtime visual.
-// Pode também ser carregado em Node.js com require() em contexto CommonJS.
-"use strict";
-const effect = {
-  "version": "1.0.0",
-  "id": "Floating-Navbar",
-  "name": "Floating Glass Navbar",
-  "category": "Navegação",
-  "objective": "Criar navegação flutuante legível sem cobrir conteúdo.",
-  "implementation": "Use sticky ou fixed com safe-area e espaçamento compensatório; aplique blur com fallback; preserve links reais, menu mobile e foco; destaque rota ativa.",
-  "validation": "Teste âncoras, rolagem, celular, Escape e navegação por teclado.",
-  "prompt": "# FLOATING GLASS NAVBAR — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nCriar navegação flutuante legível sem cobrir conteúdo.\n\n## Implementação específica\nUse sticky ou fixed com safe-area e espaçamento compensatório; aplique blur com fallback; preserve links reais, menu mobile e foco; destaque rota ativa.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste âncoras, rolagem, celular, Escape e navegação por teclado.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-};
-if (typeof module !== "undefined" && module.exports) module.exports = effect;
+// Floating Glass Navbar • <div data-floating-navbar><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    Object.assign(el.style, {
+      backdropFilter: "blur(16px) saturate(155%)",
+      background: "linear-gradient(135deg,#ffffff50,#ffffff12)",
+      boxShadow: "inset 0 1px 2px #fffa,0 10px 28px #0002",
+      borderRadius: "18px",
+    });
+    Object.assign(el.style, {
+      position: "sticky",
+      top: "12px",
+      zIndex: 10,
+      marginInline: "auto",
+      width: "fit-content",
+      padding: "12px 24px",
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-floating-navbar]")) {
+      const mounted = Symbol.for("syntex.Floating-Navbar");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();

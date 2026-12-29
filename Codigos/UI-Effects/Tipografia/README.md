@@ -2,7 +2,7 @@
 
 Efeitos classificados nesta categoria.
 
-| Efeito | Prompt | Referência JS | Prévia |
+| Efeito | Prompt | JavaScript | Prévia |
 | --- | --- | --- | --- |
 | [Kinetic Typography](./Kinetic-Typography/README.md) | [TXT](./Kinetic-Typography/Kinetic-Typography.txt) | [JS](./Kinetic-Typography/Kinetic-Typography.js) | [GIF](./Kinetic-Typography/preview.gif) |
 | [Text Reveal](./Text-Reveal/README.md) | [TXT](./Text-Reveal/Text-Reveal.txt) | [JS](./Text-Reveal/Text-Reveal.js) | [GIF](./Text-Reveal/preview.gif) |

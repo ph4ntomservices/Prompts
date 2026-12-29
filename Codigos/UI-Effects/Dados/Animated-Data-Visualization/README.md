@@ -1,5 +1,12 @@
 # Animated Data Visualization
 
+## Uso direto
+
+```html
+<div data-animated-data-visualization><span data-value="65">65%</span><span data-value="90">90%</span></div>
+<script defer src="./Animated-Data-Visualization.js"></script>
+```
+
 **Categoria:** Dados
 
 ## Prévia visual

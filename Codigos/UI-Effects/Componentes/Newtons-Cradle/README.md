@@ -1,5 +1,12 @@
 # Newton’s Cradle
 
+## Uso direto
+
+```html
+<div data-newtons-cradle role="status" aria-label="Carregando"></div>
+<script defer src="./Newtons-Cradle.js"></script>
+```
+
 **Categoria:** Componentes
 
 ## Prévia visual

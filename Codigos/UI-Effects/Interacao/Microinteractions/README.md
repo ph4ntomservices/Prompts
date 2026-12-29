@@ -1,5 +1,12 @@
 # Microinteractions
 
+## Uso direto
+
+```html
+<div data-microinteractions><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Microinteractions.js"></script>
+```
+
 **Categoria:** Interação
 
 ## Prévia visual

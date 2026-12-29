@@ -1,5 +1,12 @@
 # Text Reveal
 
+## Uso direto
+
+```html
+<div data-text-reveal><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Text-Reveal.js"></script>
+```
+
 **Categoria:** Tipografia
 
 ## Prévia visual

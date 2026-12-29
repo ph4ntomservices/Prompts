@@ -1,5 +1,12 @@
 # Text Morphing
 
+## Uso direto
+
+```html
+<div data-text-morphing><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Text-Morphing.js"></script>
+```
+
 **Categoria:** Tipografia
 
 ## Prévia visual

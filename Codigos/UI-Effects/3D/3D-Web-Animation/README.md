@@ -1,5 +1,12 @@
 # 3D Web Animation
 
+## Uso direto
+
+```html
+<div data-3d-web-animation><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./3D-Web-Animation.js"></script>
+```
+
 **Categoria:** 3D
 
 ## Prévia visual

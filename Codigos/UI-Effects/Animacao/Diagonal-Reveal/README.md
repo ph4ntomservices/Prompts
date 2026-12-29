@@ -1,5 +1,12 @@
 # Diagonal Reveal
 
+## Uso direto
+
+```html
+<div data-diagonal-reveal><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Diagonal-Reveal.js"></script>
+```
+
 **Categoria:** Animação
 
 ## Prévia visual

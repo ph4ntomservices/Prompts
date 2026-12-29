@@ -1,5 +1,12 @@
 # Animated Preloader
 
+## Uso direto
+
+```html
+<div data-animated-preloader>SYNTEX</div>
+<script defer src="./Animated-Preloader.js"></script>
+```
+
 **Categoria:** Apresentação
 
 ## Prévia visual

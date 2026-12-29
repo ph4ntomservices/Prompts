@@ -1,5 +1,12 @@
 # Liquid Glass Controls
 
+## Uso direto
+
+```html
+<div data-liquid-glass-controls><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Liquid-Glass-Controls.js"></script>
+```
+
 **Categoria:** Design
 
 ## Prévia visual

@@ -1,5 +1,12 @@
 # Icon Show to Hide
 
+## Uso direto
+
+```html
+<button type="button" data-icon-visibility-toggle aria-label="Icon Show to Hide"></button>
+<script defer src="./Icon-Visibility-Toggle.js"></script>
+```
+
 **Categoria:** Interação — microinterações de ícones
 
 ## Prévia visual

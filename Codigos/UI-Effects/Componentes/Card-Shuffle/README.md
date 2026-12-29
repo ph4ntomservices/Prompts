@@ -1,5 +1,12 @@
 # Card Shuffle
 
+## Uso direto
+
+```html
+<div data-card-shuffle role="status" aria-label="Carregando"></div>
+<script defer src="./Card-Shuffle.js"></script>
+```
+
 **Categoria:** Componentes
 
 ## Prévia visual

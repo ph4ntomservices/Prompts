@@ -1,5 +1,12 @@
 # Spiral Gallery
 
+## Uso direto
+
+```html
+<div data-spiral-gallery><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Spiral-Gallery.js"></script>
+```
+
 **Categoria:** 3D
 
 ## Prévia visual

@@ -2,7 +2,7 @@
 
 Efeitos classificados nesta categoria.
 
-| Efeito | Prompt | Referência JS | Prévia |
+| Efeito | Prompt | JavaScript | Prévia |
 | --- | --- | --- | --- |
 | [Particle Animation](./Particle-Animation/README.md) | [TXT](./Particle-Animation/Particle-Animation.txt) | [JS](./Particle-Animation/Particle-Animation.js) | [GIF](./Particle-Animation/preview.gif) |
 | [Neon Glow](./Neon-Glow/README.md) | [TXT](./Neon-Glow/Neon-Glow.txt) | [JS](./Neon-Glow/Neon-Glow.js) | [GIF](./Neon-Glow/preview.gif) |

@@ -1,5 +1,12 @@
 # Icon Bookmark Toggle
 
+## Uso direto
+
+```html
+<button type="button" data-icon-bookmark-toggle aria-label="Icon Bookmark Toggle"></button>
+<script defer src="./Icon-Bookmark-Toggle.js"></script>
+```
+
 **Categoria:** Interação — microinterações de ícones
 
 ## Prévia visual

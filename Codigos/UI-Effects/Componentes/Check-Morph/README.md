@@ -1,5 +1,14 @@
 # Check Morph
 
+## Uso direto
+
+```html
+<div data-check-morph role="status" aria-label="Carregando"></div>
+<script defer src="./Check-Morph.js"></script>
+```
+
+Após a operação real concluir com sucesso, use elemento.dispatchEvent(new Event('complete')).
+
 **Categoria:** Componentes
 
 ## Prévia visual

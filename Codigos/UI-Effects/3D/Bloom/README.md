@@ -1,5 +1,14 @@
 # Bloom
 
+## Uso direto
+
+```html
+<div data-bloom><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Bloom.js"></script>
+```
+
+Aplique a uma camada emissiva isolada. Esta versão usa filtros CSS.
+
 **Categoria:** 3D
 
 ## Prévia visual

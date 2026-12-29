@@ -1,14 +1,50 @@
-// SYNTEX UI Effects | Origin Expanding Menu — contexto para IA
-// Referência estruturada; não é um runtime visual.
-"use strict";
-const effect = {
-  "version": "1.0.0",
-  "id": "Origin-Expanding-Menu",
-  "name": "Origin Expanding Menu",
-  "category": "Navegação",
-  "objective": "Menu que se expande a partir do botão acionador.",
-  "implementation": "Ancore o popover ao botão, anime clip-path/scale com transform-origin alinhado; use Escape, foco e fechamento externo.",
-  "validation": "Teste bordas da tela e navegação com teclado.",
-  "prompt": "# ORIGIN EXPANDING MENU — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nMenu que se expande a partir do botão acionador.\n\n## Implementação específica\nAncore o popover ao botão, anime clip-path/scale com transform-origin alinhado; use Escape, foco e fechamento externo.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis (ativação, intensidade, duração, escopo, modo econômico e cores derivadas dos tokens). Documente defaults e intervalos seguros.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste bordas da tela e navegação com teclado.\n- O conteúdo permanece utilizável com efeito desativado, teclado/toque e movimento reduzido.\n- Não altere áreas não solicitadas; explique limitações e decisões.\n- Verifique console, build e tamanhos suportados; informe o que não conseguiu testar.\n\n## Entrega\nImplemente no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, personalização, desativação e resultados dos testes disponíveis. Se não houver acesso ao projeto, solicite os arquivos ou entregue integração separada identificada.\n"
-};
-if (typeof module !== "undefined" && module.exports) module.exports = effect;
+// Origin Expanding Menu • <div data-origin-expanding-menu><button>Abrir</button><nav tabindex="-1">Menu</nav></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    function animate(node, frames, duration = 540, options = {}) {
+      if (!reduce)
+        return node.animate(frames, {
+          duration,
+          easing: "ease-out",
+          ...options,
+        });
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const [button, panel] = items;
+    if (!panel) return;
+    panel.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    function toggle() {
+      panel.hidden = !panel.hidden;
+      button.setAttribute("aria-expanded", !panel.hidden);
+      if (!panel.hidden) {
+        panel.style.transformOrigin = "top left";
+        animate(
+          panel,
+          { transform: ["scale(.1)", "scale(1)"], opacity: [0, 1] },
+          320,
+        );
+        panel.focus();
+      } else button.focus();
+    }
+    button.addEventListener("click", toggle);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.hidden) toggle();
+    });
+  }
+  function mount() {
+    for (const el of document.querySelectorAll(
+      "[data-origin-expanding-menu]",
+    )) {
+      const mounted = Symbol.for("syntex.Origin-Expanding-Menu");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();

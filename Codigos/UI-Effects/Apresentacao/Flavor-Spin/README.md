@@ -1,5 +1,12 @@
 # Flavor Spin
 
+## Uso direto
+
+```html
+<div data-flavor-spin><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+<script defer src="./Flavor-Spin.js"></script>
+```
+
 **Categoria:** Apresentação
 
 ## Prévia visual

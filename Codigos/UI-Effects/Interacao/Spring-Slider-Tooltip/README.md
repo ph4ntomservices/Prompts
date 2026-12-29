@@ -1,5 +1,12 @@
 # Spring Slider Tooltip
 
+## Uso direto
+
+```html
+<div data-spring-slider-tooltip><input type="range" aria-label="Valor"></div>
+<script defer src="./Spring-Slider-Tooltip.js"></script>
+```
+
 **Categoria:** Interação
 
 ## Prévia visual

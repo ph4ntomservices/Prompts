@@ -1,15 +1,25 @@
-// SYNTEX UI Effects | Bento Grid — contexto para IA
-// Anexe este arquivo ao agente de programação; não é um runtime visual.
-// Pode também ser carregado em Node.js com require() em contexto CommonJS.
-"use strict";
-const effect = {
-  "version": "1.0.0",
-  "id": "Bento-Grid",
-  "name": "Bento Grid",
-  "category": "Design",
-  "objective": "Organizar conteúdo real em grade modular responsiva.",
-  "implementation": "Use CSS Grid com áreas proporcionais ao conteúdo, ordem DOM semântica, breakpoints e alturas flexíveis. Não crie cards sem função para preencher espaço.",
-  "validation": "Teste 320 px, 768 px, 1440 px, zoom e textos extensos.",
-  "prompt": "# BENTO GRID — PROMPT UNIVERSAL DE IMPLEMENTAÇÃO\n\nAtue como desenvolvedor frontend sênior especializado em interfaces originais, animações, acessibilidade e desempenho.\n\n## Objetivo\nOrganizar conteúdo real em grade modular responsiva.\n\n## Implementação específica\nUse CSS Grid com áreas proporcionais ao conteúdo, ordem DOM semântica, breakpoints e alturas flexíveis. Não crie cards sem função para preencher espaço.\n\n## Integração e requisitos obrigatórios\n1. Inspecione os arquivos, stack, design tokens, componentes existentes, rotas e estados antes de alterar o projeto. Use a identidade visual original (CSS variables, tema, cores, tipografia); não imponha uma paleta fixa. \n2. Integre no projeto real, sem substituir funcionalidades, rotas, dados, acessos, formulários ou conteúdo existente. Não crie uma demonstração separada nem copie uma interface proprietária.\n3. Prefira CSS e APIs nativas; reutilize dependências já instaladas. Se precisar de uma biblioteca, confirme a compatibilidade da versão e documente a instalação. Não invente APIs.\n4. Preserve semântica, contraste, foco visível, navegação por teclado, toque e leitores de tela. Respeite prefers-reduced-motion e ofereça estado estático útil. Elementos decorativos não podem interceptar cliques nem receber foco.\n5. Evite loops permanentes sem necessidade; pause fora da tela ou em aba oculta, limite DPR e quantidade de elementos, limpe listeners/observers/RAF e recursos GPU ao desmontar. Busque fluidez, não prometa FPS sem medir.\n6. Mantenha responsividade de 320 px a desktop, sem overflow horizontal, layout shift ou efeitos que prejudiquem legibilidade. Permita configuração e desativação, com valores conservadores.\n7. Entregue código completo e integrado, sem placeholders em funcionalidade pedida. Execute lint/build e testes disponíveis; diferencie testes realizados de recomendações. Liste arquivos alterados, configurações e limitações.\n\n## Configuração\nExponha somente parâmetros aplicáveis ao efeito (ativação, intensidade, duração, cores derivadas dos tokens, seletor/escopo e modo econômico). Documente defaults e intervalos seguros. Não adicione controles de configuração à interface final se o usuário não os solicitar.\n\n## Critérios de aceitação\n- O efeito corresponde ao objetivo e está integrado aos elementos reais do projeto.\n- Teste 320 px, 768 px, 1440 px, zoom e textos extensos.\n- O conteúdo permanece utilizável com efeito desativado, em teclado/toque e com movimento reduzido.\n- Não altere áreas não solicitadas; explique qualquer decisão incompatível com o projeto.\n- Verifique console, build e comportamento nos tamanhos suportados; informe honestamente o que não conseguiu testar.\n\n## Entrega\nImplemente agora no projeto atual. Apresente arquivos criados/modificados, dependências necessárias, opções de personalização, instruções para desativar e resultados dos testes. Se não houver acesso ao projeto, solicite os arquivos ou entregue uma integração separada claramente identificada, sem afirmar que foi aplicada."
-};
-if (typeof module !== "undefined" && module.exports) module.exports = effect;
+// Bento Grid • <div data-bento-grid><div>Alpha</div><div>Beta</div><div>Gamma</div></div>
+(() => {
+  "use strict";
+  function init(el) {
+    const items = Array.from(el.children);
+    Object.assign(el.style, {
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,180px),1fr))",
+      gap: "16px",
+      gridAutoFlow: "dense",
+    });
+    if (items.length) items[0].style.gridRow = "span 2";
+  }
+  function mount() {
+    for (const el of document.querySelectorAll("[data-bento-grid]")) {
+      const mounted = Symbol.for("syntex.Bento-Grid");
+      if (el[mounted]) continue;
+      el[mounted] = true;
+      init(el);
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();

@@ -8,10 +8,21 @@ Repositório de efeitos e referências para interfaces web da SYNTEX SYSTEMS. O 
 - [Circuit Flow](./Codigos/Circuit-Flow/README.md)
 - [Cursor Swarm](./Codigos/Cursor-Swarm/README.md)
 - [Catálogo JSON](./catalog.json) — metadados dos efeitos.
-- [Referência JS universal](./Codigos/UI-Effects/SYNTEX-UI-Effects.js)
+- [Pacote JS universal](./Codigos/UI-Effects/SYNTEX-UI-Effects.js)
 - [Prompt mestre](./Codigos/UI-Effects/PROMPT-MESTRE.txt)
 
-Cada efeito possui prompt, documentação, referência JS para IA e GIF demonstrativo. O JS é contexto para implementação, e não um motor visual executável.
+## Executar um efeito
+
+```html
+<section data-scroll-reveal>Conteúdo</section>
+<script defer src="./Codigos/UI-Effects/Animacao/Scroll-Reveal/Scroll-Reveal.js"></script>
+```
+
+Copie o exemplo do README do efeito e ajuste o caminho do script. Para usar vários, carregue apenas `Codigos/UI-Effects/SYNTEX-UI-Effects.js` com `defer` e mantenha os atributos dos exemplos. Os scripts procuram os elementos presentes na inicialização. Para conteúdo inserido depois, carregue o script individual após montar os elementos.
+
+O [Cursor Swarm](./Codigos/Cursor-Swarm/README.md) individual inicia sozinho e cobre a página. No pacote universal, ele exige `data-cursor-swarm` no body.
+
+Os demais efeitos são implementações iniciais independentes em JavaScript para navegador. Os prompts e GIFs descrevem objetivos de design e podem incluir recursos adicionais. Os efeitos 3D usam CSS e elementos HTML. Ações de negócio como envio e exclusão ficam a cargo da aplicação.
 
 ## Projeto independente
 
