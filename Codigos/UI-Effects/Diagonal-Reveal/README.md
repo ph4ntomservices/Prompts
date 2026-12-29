@@ -2,6 +2,12 @@
 
 **Categoria:** Animação
 
+## Prévia visual
+
+![Demonstração animada de Diagonal Reveal](./preview.gif)
+
+*GIF ilustrativo do comportamento visual esperado. A aparência final varia de acordo com o projeto; esta prévia não é uma implementação web executável.*
+
 ## O que faz
 Revelar conteúdo com máscara ou faixa diagonal cinematográfica.
 

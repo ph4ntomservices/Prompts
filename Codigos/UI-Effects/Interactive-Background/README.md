@@ -2,6 +2,12 @@
 
 **Categoria:** Efeito visual
 
+## Prévia visual
+
+![Demonstração animada de Interactive Background](./preview.gif)
+
+*GIF ilustrativo do comportamento visual esperado. A aparência final varia de acordo com o projeto; esta prévia não é uma implementação web executável.*
+
 ## O que faz
 Criar reação visual ambiental ao ponteiro ou toque sem interferir na interface.
 

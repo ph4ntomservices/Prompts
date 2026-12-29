@@ -2,6 +2,12 @@
 
 **Categoria:** Componente
 
+## Prévia visual
+
+![Demonstração animada de 3D Cards](./preview.gif)
+
+*GIF ilustrativo do comportamento visual esperado. A aparência final varia de acordo com o projeto; esta prévia não é uma implementação web executável.*
+
 ## O que faz
 Criar cartões com inclinação e profundidade local.
 

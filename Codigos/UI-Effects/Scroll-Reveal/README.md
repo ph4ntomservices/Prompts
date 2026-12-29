@@ -2,6 +2,12 @@
 
 **Categoria:** Animação
 
+## Prévia visual
+
+![Demonstração animada de Scroll Reveal](./preview.gif)
+
+*GIF ilustrativo do comportamento visual esperado. A aparência final varia de acordo com o projeto; esta prévia não é uma implementação web executável.*
+
 ## O que faz
 Revelar seções quando entram na área visível, sem esconder conteúdo antes de o JavaScript inicializar.
 

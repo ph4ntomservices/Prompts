@@ -2,6 +2,12 @@
 
 **Categoria:** 3D
 
+## Prévia visual
+
+![Demonstração animada de 3D Web Animation](./preview.gif)
+
+*GIF ilustrativo do comportamento visual esperado. A aparência final varia de acordo com o projeto; esta prévia não é uma implementação web executável.*
+
 ## O que faz
 Exibir objeto tridimensional original e animado em uma seção de destaque.
 

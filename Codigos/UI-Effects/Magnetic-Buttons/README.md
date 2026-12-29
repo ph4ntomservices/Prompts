@@ -2,6 +2,12 @@
 
 **Categoria:** Componente
 
+## Prévia visual
+
+![Demonstração animada de Magnetic Buttons](./preview.gif)
+
+*GIF ilustrativo do comportamento visual esperado. A aparência final varia de acordo com o projeto; esta prévia não é uma implementação web executável.*
+
 ## O que faz
 Criar atração sutil de botões ao ponteiro local, preservando clique.
 

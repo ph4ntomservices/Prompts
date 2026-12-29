@@ -2,6 +2,12 @@
 
 **Categoria:** Efeito visual
 
+## Prévia visual
+
+![Demonstração animada de Neon Glow](./preview.gif)
+
+*GIF ilustrativo do comportamento visual esperado. A aparência final varia de acordo com o projeto; esta prévia não é uma implementação web executável.*
+
 ## O que faz
 Adicionar halo luminoso discreto em bordas e objetos de destaque.
 

@@ -2,6 +2,12 @@
 
 **Categoria:** Apresentação
 
+## Prévia visual
+
+![Demonstração animada de Product Showcase](./preview.gif)
+
+*GIF ilustrativo do comportamento visual esperado. A aparência final varia de acordo com o projeto; esta prévia não é uma implementação web executável.*
+
 ## O que faz
 Destacar produto com composição em camadas e movimento de entrada sutil.
 

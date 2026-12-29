@@ -2,6 +2,12 @@
 
 **Categoria:** Design
 
+## Prévia visual
+
+![Demonstração animada de Animated Mesh Gradients](./preview.gif)
+
+*GIF ilustrativo do comportamento visual esperado. A aparência final varia de acordo com o projeto; esta prévia não é uma implementação web executável.*
+
 ## O que faz
 Criar fundo com manchas de cor orgânicas e movimento discreto.
 

@@ -2,6 +2,12 @@
 
 **Categoria:** Tipografia
 
+## Prévia visual
+
+![Demonstração animada de Kinetic Typography](./preview.gif)
+
+*GIF ilustrativo do comportamento visual esperado. A aparência final varia de acordo com o projeto; esta prévia não é uma implementação web executável.*
+
 ## O que faz
 Criar títulos com movimento expressivo, mantendo sua leitura.
 

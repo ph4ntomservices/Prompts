@@ -2,6 +2,12 @@
 
 **Categoria:** Navegação
 
+## Prévia visual
+
+![Demonstração animada de Floating Glass Navbar](./preview.gif)
+
+*GIF ilustrativo do comportamento visual esperado. A aparência final varia de acordo com o projeto; esta prévia não é uma implementação web executável.*
+
 ## O que faz
 Criar navegação flutuante legível sem cobrir conteúdo.
 

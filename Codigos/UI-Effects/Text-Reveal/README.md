@@ -2,6 +2,12 @@
 
 **Categoria:** Tipografia
 
+## Prévia visual
+
+![Demonstração animada de Text Reveal](./preview.gif)
+
+*GIF ilustrativo do comportamento visual esperado. A aparência final varia de acordo com o projeto; esta prévia não é uma implementação web executável.*
+
 ## O que faz
 Revelar texto por máscara suave, sem mudar seu conteúdo.
 
